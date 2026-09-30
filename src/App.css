@@ -1,0 +1,25 @@
+#root {
+  width: 100%;
+}
+
+.temporary-section {
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  padding: 80px max(30px, calc((100% - 1250px) / 2));
+}
+
+.temporary-section-grey {
+  background: #f6f8f8;
+}
+
+.temporary-section h2 {
+  font-size: clamp(30px, 4vw, 48px);
+}
+
+@media (max-width: 600px) {
+  .temporary-section {
+    min-height: 400px;
+    padding: 60px 20px;
+  }
+}

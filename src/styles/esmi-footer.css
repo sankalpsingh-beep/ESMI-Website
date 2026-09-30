@@ -1,0 +1,252 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap");
+
+.esmi-footer,
+.esmi-footer * {
+  box-sizing: border-box;
+}
+
+.esmi-footer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 64px clamp(32px, 6vw, 96px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(circle at 0% 100%, rgba(13, 129, 130, 0.32), transparent 38%),
+    radial-gradient(circle at 100% 0%, rgba(13, 129, 130, 0.24), transparent 36%),
+    #064f50;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+}
+
+.esmi-footer__inner {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(260px, 1.25fr) minmax(150px, 0.65fr) minmax(220px, 0.9fr) minmax(250px, 0.9fr);
+  gap: clamp(34px, 5vw, 72px);
+  padding-bottom: 52px;
+}
+
+.esmi-footer__brand {
+  max-width: 360px;
+}
+
+.esmi-footer__identity {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.esmi-footer__identity img {
+  display: block;
+  width: min(230px, 100%);
+  max-height: 72px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.esmi-footer__wordmark {
+  font-family: "DM Serif Display", serif;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.esmi-footer__brand-name {
+  margin: 13px 0 0;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.esmi-footer__summary {
+  margin: 17px 0 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.esmi-footer__appointment {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 11px 18px;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #064f50;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.esmi-footer__appointment:hover {
+  transform: translateY(-2px);
+}
+
+.esmi-footer__column h2 {
+  margin: 0 0 19px;
+  color: #ffffff;
+  font-family: "DM Serif Display", serif;
+  font-size: 1.42rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.esmi-footer__column ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.esmi-footer__column a,
+.esmi-footer__visit address {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.esmi-footer__column a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.esmi-footer__column a:hover,
+.esmi-footer__column a:focus-visible {
+  color: #ffffff;
+}
+
+.esmi-footer__column a:focus-visible,
+.esmi-footer__appointment:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.esmi-footer__visit address {
+  margin: 0;
+  font-style: normal;
+}
+
+.esmi-footer__timing {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.esmi-footer__timing p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 7px 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+}
+
+.esmi-footer__timing strong {
+  color: #ffffff;
+  font-weight: 600;
+  text-align: right;
+}
+
+.esmi-footer__directions {
+  display: inline-block;
+  margin-top: 15px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.esmi-footer__bottom {
+  width: min(100%, 1240px);
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-inline: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.82rem;
+}
+
+.esmi-footer__bottom p {
+  margin: 0;
+}
+
+.esmi-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.esmi-footer__legal a {
+  color: rgba(255, 255, 255, 0.68);
+  text-decoration: none;
+}
+
+.esmi-footer__legal a:hover,
+.esmi-footer__legal a:focus-visible {
+  color: #ffffff;
+}
+
+@media (max-width: 1050px) {
+  .esmi-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .esmi-footer__brand {
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 640px) {
+  .esmi-footer {
+    padding: 48px 24px 0;
+  }
+
+  .esmi-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-bottom: 38px;
+  }
+
+  .esmi-footer__brand {
+    max-width: none;
+  }
+
+  .esmi-footer__column h2 {
+    margin-bottom: 14px;
+  }
+
+  .esmi-footer__column ul {
+    gap: 10px;
+  }
+
+  .esmi-footer__appointment {
+    width: 100%;
+  }
+
+  .esmi-footer__bottom {
+    min-height: auto;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px 0 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esmi-footer__appointment,
+  .esmi-footer__column a {
+    transition: none;
+  }
+}

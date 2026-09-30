@@ -1,0 +1,245 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap");
+
+.esmi-final-cta,
+.esmi-final-cta * {
+  box-sizing: border-box;
+}
+
+.esmi-final-cta {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(48px, 5vw, 72px) clamp(40px, 7vw, 112px);
+  background:
+    radial-gradient(circle at 0% 0%, #064f50 0%, rgba(6, 79, 80, 0.94) 15%, transparent 46%),
+    radial-gradient(circle at 100% 0%, #064f50 0%, rgba(6, 79, 80, 0.9) 14%, transparent 45%),
+    radial-gradient(circle at 0% 100%, #064f50 0%, rgba(6, 79, 80, 0.96) 16%, transparent 48%),
+    radial-gradient(circle at 100% 100%, #064f50 0%, rgba(6, 79, 80, 0.96) 16%, transparent 48%),
+    #0d8182;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+}
+
+.esmi-final-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.esmi-final-cta__inner {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 64px);
+}
+
+.esmi-final-cta__content {
+  max-width: 800px;
+}
+
+.esmi-final-cta__eyebrow {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.esmi-final-cta h2 {
+  max-width: 16ch;
+  margin: 0;
+  color: #ffffff;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(2.3rem, 4vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.esmi-final-cta__description {
+  max-width: 66ch;
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+  line-height: 1.6;
+}
+
+.esmi-final-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.esmi-final-cta__actions button,
+.esmi-final-cta__actions a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease, border-color 0.2s ease;
+}
+
+.esmi-final-cta__actions button {
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #064f50;
+}
+
+.esmi-final-cta__actions a {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+}
+
+.esmi-final-cta__actions button:hover,
+.esmi-final-cta__actions a:hover {
+  transform: translateY(-2px);
+}
+
+.esmi-final-cta__actions a:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.esmi-final-cta__actions button:focus-visible,
+.esmi-final-cta__actions a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.esmi-final-cta__visit {
+  padding: clamp(24px, 2.5vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 24px 60px rgba(6, 79, 80, 0.3);
+  backdrop-filter: blur(18px);
+}
+
+.esmi-final-cta__visit-label {
+  margin: 0 0 9px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.esmi-final-cta__visit h3 {
+  margin: 0;
+  color: #ffffff;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.14;
+}
+
+.esmi-final-cta__visit > p:not(.esmi-final-cta__visit-label) {
+  margin: 13px 0 18px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.esmi-final-cta__hours {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.9rem;
+}
+
+.esmi-final-cta__hours strong {
+  color: #ffffff;
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .esmi-final-cta__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .esmi-final-cta h2 {
+    max-width: 15ch;
+  }
+
+  .esmi-final-cta__visit {
+    max-width: 620px;
+  }
+}
+
+@media (max-width: 600px) {
+  .esmi-final-cta {
+    padding: 46px 24px;
+  }
+
+  .esmi-final-cta h2 {
+    font-size: clamp(2.1rem, 9.5vw, 2.9rem);
+    line-height: 1.02;
+  }
+
+  .esmi-final-cta__description {
+    margin-top: 16px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .esmi-final-cta__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .esmi-final-cta__actions button,
+  .esmi-final-cta__actions a {
+    width: 100%;
+  }
+
+  .esmi-final-cta__visit {
+    padding: 22px 20px;
+    border-radius: 14px;
+  }
+
+  .esmi-final-cta__hours {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .esmi-final-cta__hours strong {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esmi-final-cta__actions button,
+  .esmi-final-cta__actions a {
+    transition: none;
+  }
+}

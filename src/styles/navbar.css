@@ -1,0 +1,1003 @@
+/* ========================================
+   COMPACT MODERN ESMI NAVBAR
+======================================== */
+
+.esmi-announcement,
+.esmi-header,
+.esmi-header * {
+  box-sizing: border-box;
+}
+
+.esmi-announcement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 24px;
+  padding: 4px 20px;
+  background: #111827;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.esmi-announcement-separator {
+  color: #d7b56d;
+  font-size: 11px;
+}
+
+.esmi-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  padding: 7px 0;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.07);
+  box-shadow: 0 5px 18px rgba(17, 24, 39, 0.07);
+  font-family: "Montserrat", sans-serif;
+  backdrop-filter: blur(14px);
+}
+
+.esmi-container {
+  width: min(calc(100% - 40px), 1320px);
+  margin-inline: auto;
+}
+
+.esmi-navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 4px 7px 4px 13px;
+  border: 1px solid rgba(13, 129, 130, 0.15);
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow:
+    0 6px 22px rgba(17, 24, 39, 0.06),
+    0 1px 2px rgba(17, 24, 39, 0.05);
+}
+
+/* ========================================
+   LOGO
+======================================== */
+
+.esmi-logo-button {
+  display: block;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.esmi-logo {
+  display: block;
+  width: 145px;
+  height: 42px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* ========================================
+   DESKTOP NAVIGATION
+======================================== */
+
+.esmi-desktop-navigation {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  justify-content: center;
+  min-width: 0;
+  margin: 0 10px;
+}
+
+.esmi-desktop-menu {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.esmi-navigation-item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.esmi-navigation-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 100%;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #374151;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.esmi-navigation-link:hover {
+  background: rgba(13, 129, 130, 0.07);
+  color: #0d8182;
+}
+
+.esmi-navigation-link-active,
+.esmi-navigation-link-open {
+  background: rgba(13, 129, 130, 0.09);
+  color: #0d8182;
+}
+
+.esmi-navigation-link-active::after,
+.esmi-navigation-link-open::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: 3px;
+  left: 9px;
+  height: 2px;
+  border-radius: 999px;
+  background: #0d8182;
+}
+
+.esmi-chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.esmi-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   DESKTOP ACTIONS
+======================================== */
+
+.esmi-navbar-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.esmi-call-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(13, 129, 130, 0.22);
+  border-radius: 8px;
+  background: rgba(13, 129, 130, 0.06);
+  color: #0d8182;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.esmi-call-button:hover {
+  background: #0d8182;
+  color: #ffffff;
+}
+
+.esmi-appointment-button {
+  min-height: 35px;
+  padding: 8px 14px;
+  border: 1px solid #0d8182;
+  border-radius: 8px;
+  background: #0d8182;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(13, 129, 130, 0.18);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.esmi-appointment-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(13, 129, 130, 0.25);
+}
+
+/* ========================================
+   DESKTOP DROPDOWNS
+======================================== */
+
+.esmi-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 11px);
+  left: 50%;
+  z-index: 1100;
+  padding: 18px;
+  border: 1px solid rgba(13, 129, 130, 0.18);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 18px 45px rgba(17, 24, 39, 0.16);
+  transform: translateX(-50%);
+  animation: esmiDropdownOpen 0.18s ease;
+}
+
+.esmi-dropdown-panel::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-top: 1px solid rgba(13, 129, 130, 0.18);
+  border-left: 1px solid rgba(13, 129, 130, 0.18);
+  background: #ffffff;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.esmi-dropdown-centres {
+  width: min(560px, calc(100vw - 40px));
+}
+
+.esmi-dropdown-surgeries {
+  width: min(760px, calc(100vw - 40px));
+}
+
+.esmi-dropdown-team {
+  width: min(390px, calc(100vw - 40px));
+}
+
+.esmi-dropdown-header {
+  margin-bottom: 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.esmi-dropdown-header p {
+  margin: 0 0 3px;
+  color: #0d8182;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.esmi-dropdown-header h3 {
+  margin: 0;
+  color: #111827;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.esmi-dropdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 13px;
+  max-height: 365px;
+  overflow-y: auto;
+}
+
+.esmi-dropdown-team .esmi-dropdown-grid {
+  grid-template-columns: 1fr;
+}
+
+.esmi-dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #374151;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.esmi-dropdown-item:hover {
+  background: rgba(13, 129, 130, 0.08);
+  color: #0d8182;
+}
+
+.esmi-dropdown-dot {
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #d7b56d;
+}
+
+@keyframes esmiDropdownOpen {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ========================================
+   MOBILE CONTROLS
+======================================== */
+
+.esmi-mobile-controls,
+.esmi-mobile-navigation {
+  display: none;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1280px) {
+  .esmi-desktop-navigation,
+  .esmi-navbar-actions {
+    display: none;
+  }
+
+  .esmi-navbar {
+    justify-content: space-between;
+    min-height: 52px;
+  }
+
+  .esmi-mobile-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .esmi-mobile-call-button,
+  .esmi-menu-button {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    padding: 0;
+    border: 1px solid rgba(13, 129, 130, 0.2);
+    border-radius: 8px;
+    background: rgba(13, 129, 130, 0.06);
+    color: #0d8182;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .esmi-mobile-navigation {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+    z-index: 1200;
+    display: block;
+    max-height: calc(100svh - 80px);
+    overflow-y: auto;
+    border-top: 1px solid #e5e7eb;
+    background: #ffffff;
+    box-shadow: 0 18px 35px rgba(17, 24, 39, 0.17);
+    animation: esmiMobileMenuOpen 0.22s ease;
+  }
+
+  .esmi-mobile-navigation-inner {
+    width: min(calc(100% - 36px), 720px);
+    margin: 0 auto;
+    padding: 9px 0 25px;
+  }
+
+  .esmi-mobile-navigation-item {
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .esmi-mobile-navigation-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 4px;
+    border: 0;
+    background: transparent;
+    color: #111827;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 550;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .esmi-mobile-navigation-link-open {
+    color: #0d8182;
+  }
+
+  .esmi-mobile-dropdown {
+    display: grid;
+    gap: 2px;
+    margin: 0 0 10px;
+    padding: 7px;
+    border-radius: 9px;
+    background: rgba(13, 129, 130, 0.07);
+  }
+
+  .esmi-mobile-dropdown-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 8px;
+    border: 0;
+    border-bottom: 1px solid rgba(13, 129, 130, 0.1);
+    background: transparent;
+    color: #374151;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .esmi-mobile-dropdown-item:last-child {
+    border-bottom: 0;
+  }
+
+  .esmi-mobile-dropdown-dot {
+    flex-shrink: 0;
+    width: 5px;
+    height: 5px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: #d7b56d;
+  }
+
+  .esmi-mobile-contact {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .esmi-mobile-contact a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  .esmi-mobile-contact a svg {
+    flex-shrink: 0;
+    color: #0d8182;
+  }
+
+  .esmi-mobile-contact button {
+    min-height: 43px;
+    padding: 10px 15px;
+    border: 1px solid #0d8182;
+    border-radius: 8px;
+    background: #0d8182;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+}
+
+@keyframes esmiMobileMenuOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .esmi-announcement {
+    min-height: 22px;
+    padding: 4px 12px;
+    font-size: 8px;
+  }
+
+  .esmi-announcement span:nth-child(3),
+  .esmi-announcement-separator {
+    display: none;
+  }
+
+  .esmi-header {
+    padding: 5px 0;
+  }
+
+  .esmi-container {
+    width: calc(100% - 20px);
+  }
+
+  .esmi-navbar {
+    min-height: 49px;
+    padding: 3px 5px 3px 10px;
+    border-radius: 9px;
+  }
+
+  .esmi-logo {
+    width: 132px;
+    height: 39px;
+  }
+
+  .esmi-mobile-call-button,
+  .esmi-menu-button {
+    width: 35px;
+    height: 35px;
+  }
+
+  .esmi-mobile-navigation-inner {
+    width: calc(100% - 28px);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.esmi-navigation-link:focus-visible,
+.esmi-dropdown-item:focus-visible,
+.esmi-appointment-button:focus-visible,
+.esmi-call-button:focus-visible,
+.esmi-menu-button:focus-visible,
+.esmi-mobile-navigation-link:focus-visible,
+.esmi-mobile-dropdown-item:focus-visible {
+  outline: 2px solid #d7b56d;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esmi-chevron,
+  .esmi-navigation-link,
+  .esmi-dropdown-item,
+  .esmi-appointment-button,
+  .esmi-call-button {
+    transition: none;
+  }
+
+  .esmi-dropdown-panel,
+  .esmi-mobile-navigation {
+    animation: none;
+  }
+}
+/* ========================================
+   NAVBAR VISIBILITY SIZE UPDATE
+   Paste at the bottom of navbar.css
+======================================== */
+
+.esmi-announcement {
+  min-height: 30px;
+  padding: 6px 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.esmi-header {
+  padding: 8px 0;
+}
+
+.esmi-navbar {
+  min-height: 64px;
+  padding: 6px 8px 6px 16px;
+  border-radius: 12px;
+}
+
+/* Larger visible logo */
+
+.esmi-logo {
+  width: 185px;
+  height: 50px;
+}
+
+/* Larger desktop menu text */
+
+.esmi-navigation-link {
+  padding: 0 11px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* Larger navigation arrows */
+
+.esmi-navigation-link .esmi-chevron {
+  width: 15px;
+  height: 15px;
+}
+
+/* Larger call button */
+
+.esmi-call-button {
+  width: 39px;
+  height: 39px;
+}
+
+.esmi-call-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Larger appointment button */
+
+.esmi-appointment-button {
+  min-height: 41px;
+  padding: 10px 17px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Larger dropdown */
+
+.esmi-dropdown-panel {
+  padding: 21px;
+}
+
+.esmi-dropdown-header p {
+  font-size: 10px;
+}
+
+.esmi-dropdown-header h3 {
+  font-size: 18px;
+}
+
+.esmi-dropdown-item {
+  padding: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.esmi-dropdown-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 7px;
+}
+
+/* Move mobile view slightly earlier because desktop text is bigger */
+
+@media (max-width: 1280px) {
+  .esmi-desktop-navigation,
+  .esmi-navbar-actions {
+    display: none;
+  }
+
+  .esmi-mobile-controls {
+    display: flex;
+  }
+
+  .esmi-navbar {
+    justify-content: space-between;
+  }
+}
+
+/* Tablet and mobile sizes */
+
+@media (max-width: 600px) {
+  .esmi-announcement {
+    min-height: 27px;
+    padding: 5px 12px;
+    font-size: 9.5px;
+  }
+
+  .esmi-header {
+    padding: 6px 0;
+  }
+
+  .esmi-navbar {
+    min-height: 58px;
+    padding: 4px 6px 4px 12px;
+  }
+
+  .esmi-logo {
+    width: 155px;
+    height: 45px;
+  }
+
+  .esmi-mobile-call-button,
+  .esmi-menu-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .esmi-mobile-navigation-link {
+    min-height: 53px;
+    font-size: 14px;
+  }
+
+  .esmi-mobile-dropdown-item {
+    padding: 11px 9px;
+    font-size: 13px;
+  }
+
+  .esmi-mobile-contact a,
+  .esmi-mobile-contact button {
+    min-height: 46px;
+    font-size: 13px;
+  }
+}
+/*
+  Add this at the END of src/styles/navbar.css.
+  These rules only enhance the Centre of Excellence dropdown.
+*/
+
+.esmi-dropdown-centre-of-excellence {
+  width: min(760px, calc(100vw - 48px));
+  padding: 22px;
+}
+
+.esmi-dropdown-centre-of-excellence .esmi-dropdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.esmi-dropdown-item-centre {
+  min-height: 98px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px 18px;
+  border: 1px solid rgba(13, 129, 130, 0.15);
+  border-radius: 10px;
+  background: #ffffff;
+  color: inherit;
+  font-family: inherit;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.esmi-dropdown-item-centre:hover,
+.esmi-dropdown-item-centre:focus-visible {
+  border-color: rgba(13, 129, 130, 0.48);
+  background: rgba(13, 129, 130, 0.055);
+  box-shadow: 0 10px 24px rgba(5, 70, 71, 0.09);
+  transform: translateY(-2px);
+}
+
+.esmi-dropdown-item-centre:focus-visible {
+  outline: 2px solid #0d8182;
+  outline-offset: 2px;
+}
+
+.esmi-dropdown-item-centre .esmi-dropdown-dot,
+.esmi-mobile-dropdown-item-centre .esmi-mobile-dropdown-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #d7b56d;
+  box-shadow: 0 0 0 4px rgba(215, 181, 109, 0.16);
+}
+
+.esmi-dropdown-item-copy {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.esmi-dropdown-item-copy strong {
+  color: #075d5e;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.esmi-dropdown-item-copy small {
+  color: #5e6f6f;
+  font-size: 0.79rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.esmi-mobile-dropdown-item-centre {
+  min-height: 76px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 15px;
+  border-bottom: 1px solid rgba(13, 129, 130, 0.12);
+  background: #ffffff;
+  color: inherit;
+  font-family: inherit;
+  text-decoration: none;
+  text-align: left;
+}
+
+.esmi-mobile-dropdown-item-centre:last-child {
+  border-bottom: 0;
+}
+
+.esmi-mobile-dropdown-item-centre .esmi-dropdown-item-copy strong {
+  font-size: 0.91rem;
+}
+
+.esmi-mobile-dropdown-item-centre .esmi-dropdown-item-copy small {
+  font-size: 0.79rem;
+}
+
+@media (max-width: 900px) {
+  .esmi-dropdown-centre-of-excellence {
+    width: min(680px, calc(100vw - 32px));
+  }
+}
+
+@media (max-width: 720px) {
+  .esmi-dropdown-centre-of-excellence .esmi-dropdown-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esmi-dropdown-item-centre {
+    transition: none;
+  }
+}
+
+/* Keep all desktop panels inside the navbar width. */
+@media (min-width: 1281px) {
+  .esmi-navigation-item { position: static; }
+  .esmi-dropdown-panel { top: calc(100% + 8px); max-width: calc(100vw - 48px); }
+  .esmi-dropdown-panel::before { display: none; }
+}
+.esmi-header a { text-decoration: none; }
+.esmi-dropdown-panel { width: min(620px, calc(100vw - 48px)); }
+.esmi-dropdown-centre-of-excellence,
+.esmi-dropdown-surgeries { width: min(760px, calc(100vw - 48px)); }
+.esmi-dropdown-team { width: min(390px, calc(100vw - 48px)); }
+.esmi-dropdown-grid { max-height: min(440px, calc(100dvh - 220px)); overscroll-behavior: contain; padding: 3px; }
+.esmi-dropdown-surgeries { background: #0d8182; border-color: rgba(255,255,255,.22); }
+.esmi-dropdown-surgeries .esmi-dropdown-header { border-color: rgba(255,255,255,.24); }
+.esmi-dropdown-surgeries .esmi-dropdown-header p { color: #d7b56d; }
+.esmi-dropdown-surgeries .esmi-dropdown-header h3,
+.esmi-dropdown-surgeries .esmi-dropdown-item { color: #fff; }
+.esmi-dropdown-surgeries .esmi-dropdown-item { min-height: 48px; font-size: .95rem; padding: 12px; }
+.esmi-dropdown-surgeries .esmi-dropdown-item:hover { background: rgba(255,255,255,.13); }
+.esmi-mobile-dropdown-item:focus-visible,
+.esmi-mobile-dropdown-item-centre:focus-visible,
+.esmi-logo-button:focus-visible { outline: 2px solid #d7b56d; outline-offset: 2px; }
+.esmi-mobile-navigation-link[aria-current="page"] { color: #0d8182; font-weight: 700; }
+@media (min-width: 601px) and (max-width: 1280px) {
+  .esmi-mobile-navigation-link { font-size: 15px; }
+  .esmi-mobile-dropdown-item { font-size: 14px; min-height: 44px; }
+}
+
+/* Core Sports Surgery: distinct, easy-to-scan procedure cards. */
+.esmi-dropdown-surgeries .esmi-dropdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(76px, auto);
+  align-items: stretch;
+  gap: 12px;
+  padding: 4px 8px 4px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #d7b56d transparent;
+}
+
+.esmi-dropdown-surgeries .esmi-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 76px;
+  height: 100%;
+  padding: 15px 17px;
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .10);
+  color: #fff;
+  font-size: .94rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.esmi-dropdown-surgeries .esmi-dropdown-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 0;
+  background: #d7b56d;
+}
+
+.esmi-dropdown-surgeries .esmi-dropdown-item:hover,
+.esmi-dropdown-surgeries .esmi-dropdown-item:focus-visible {
+  border-color: #d7b56d;
+  background: rgba(255, 255, 255, .19);
+  color: #fff;
+}
+
+#esmi-mobile-dropdown-surgeries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px;
+  background: #0d8182;
+  border-radius: 12px;
+}
+
+#esmi-mobile-dropdown-surgeries .esmi-mobile-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 68px;
+  padding: 13px;
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .10);
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+#esmi-mobile-dropdown-surgeries .esmi-mobile-dropdown-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 0;
+}
+
+#esmi-mobile-dropdown-surgeries .esmi-mobile-dropdown-item:hover,
+#esmi-mobile-dropdown-surgeries .esmi-mobile-dropdown-item:focus-visible {
+  border-color: #d7b56d;
+  background: rgba(255, 255, 255, .19);
+}
+
+@media (max-width: 600px) {
+  #esmi-mobile-dropdown-surgeries { grid-template-columns: 1fr; gap: 9px; }
+  #esmi-mobile-dropdown-surgeries .esmi-mobile-dropdown-item { min-height: 54px; }
+}

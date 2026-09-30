@@ -1,0 +1,563 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import {
+  ChevronDown,
+  Mail,
+  Menu,
+  Phone,
+  X,
+} from "lucide-react";
+
+import { navigationItems } from "../../data/navigation";
+import "../../styles/navbar.css";
+
+const centreOfExcellencePages = {
+  "Core Sports Medicine Surgery": {
+    description: "Advanced Arthroscopic Care",
+    path: "/core-sports-medicine-surgery",
+  },
+  "Non-Surgical Sports Medicine": {
+    description: "Advanced Sports Injury Care",
+    path: "/non-surgical-sports-medicine",
+  },
+  "Orthobiologics & Regenerative Therapies": {
+    description: "Biologic Healing Solutions",
+    path: "/orthobiologics",
+  },
+  "Rehabilitation & Performance": {
+    description: "Return-to-Sport Rehabilitation",
+    path: "/rehabilitation",
+  },
+};
+
+const centreOfExcellenceItems = Object.entries(
+  centreOfExcellencePages
+).map(([title, details]) => ({
+  title,
+  ...details,
+}));
+
+// Individual core-surgery procedure pages that have been built out.
+// Any procedure not listed here still falls back to the general
+// /core-sports-medicine-surgery overview page.
+const coreSportsSurgeryPages = {
+  "Shoulder Arthroscopy — Latarjet / Bone Block":
+    "/shoulder-arthroscopy-latarjet-bone-block",
+};
+
+function isCentreOfExcellence(item) {
+  const normalizedLabel = String(item.label || "")
+    .toLowerCase()
+    .replace(/centers|centres|center/g, "centre")
+    .replace("excellance", "excellence");
+
+  return normalizedLabel.includes("centre of excellence");
+}
+
+// Register /about with <Route path="/about" element={<AboutPage />} />
+// in the application's existing router (AboutPage: src/pages/AboutPage.jsx).
+function isAboutPageItem(item) {
+  const label = String(item.label || "").trim().toLowerCase();
+  const target = String(item.target || "").trim().toLowerCase();
+  return /^about(?:\s|$)/.test(label) || target === "about";
+}
+
+function isCoreSportsSurgery(item) {
+  return /core.*sports.*surger/i.test(String(item.label || "")) ||
+    item.dropdown === "surgeries";
+}
+
+const coreSportsSurgeryItems = [
+  "Shoulder Arthroscopy — Latarjet / Bone Block",
+  "AC Joint Reconstruction",
+  "SLAP Repair & Biceps Tenodesis",
+  "Rotator Cuff Repair — Arthroscopic",
+  "Osteotomy Around the Knee (HTO / DFO)",
+  "Meniscus Surgery — Repair and Partial Meniscectomy",
+  "Ankle Arthroscopy",
+  "Elbow Arthroscopy",
+  "Hip Arthroscopy",
+  "ACL Reconstruction — Arthroscopic",
+  "Shoulder Arthroscopy — Bankart Repair",
+  "Patellar & Quadriceps Tendon Repair",
+  "Patellofemoral Stabilisation — MPFL Reconstruction",
+  "Cartilage Restoration",
+];
+
+function getDropdownItems(item) {
+  if (isCentreOfExcellence(item)) return centreOfExcellenceItems;
+  const suppliedItems = Array.isArray(item.items) ? item.items : [];
+  if (isCoreSportsSurgery(item)) {
+    return suppliedItems.length ? suppliedItems : coreSportsSurgeryItems;
+  }
+  return suppliedItems;
+}
+
+function getItemDestination(item) {
+  if (isAboutPageItem(item)) return "/about";
+  if (item.path || item.to || item.href) return item.path || item.to || item.href;
+  if (isCoreSportsSurgery(item)) return "/core-sports-medicine-surgery";
+  const page = centreOfExcellencePages[item.label || item.title];
+  if (page) return page.path;
+  const target = String(item.target || "home").replace(/^#/, "");
+  return target === "home" ? "/" : `/#${target}`;
+}
+
+function getDropdownDestination(parent, child) {
+  if (typeof child === "object" && child) {
+    if (child.path || child.to || child.href) return child.path || child.to || child.href;
+    if (child.target && !isCoreSportsSurgery(parent)) return getItemDestination(child);
+  }
+  const title = typeof child === "string" ? child : child.title || child.label;
+  if (centreOfExcellencePages[title]) return centreOfExcellencePages[title].path;
+  if (isCoreSportsSurgery(parent)) {
+    // Individual procedure pages are added to coreSportsSurgeryPages as
+    // they're built; everything else still opens the general surgery page.
+    return coreSportsSurgeryPages[title] || "/core-sports-medicine-surgery";
+  }
+  return getItemDestination(parent);
+}
+
+function Navbar() {
+  const [desktopDropdown, setDesktopDropdown] = useState(null);
+  const [mobileDropdown, setMobileDropdown] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const headerRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  function closeNavigation() {
+    setDesktopDropdown(null);
+    setMobileDropdown(null);
+    setMobileMenuOpen(false);
+  }
+
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setDesktopDropdown(null);
+        setMobileDropdown(null);
+        setMobileMenuOpen(false);
+      }
+    }
+
+    function handleEscape(event) {
+      if (event.key === "Escape") {
+        setDesktopDropdown(null);
+        setMobileDropdown(null);
+        setMobileMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  useEffect(() => {
+    setDesktopDropdown(null);
+    setMobileDropdown(null);
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  function scrollToSection(sectionId) {
+    const target = String(sectionId || "home").replace(/^#/, "");
+    navigate(target === "home" ? "/" : `/#${target}`);
+    closeNavigation();
+  }
+
+  function toggleDesktopDropdown(dropdownName) {
+    setDesktopDropdown((currentDropdown) =>
+      currentDropdown === dropdownName ? null : dropdownName
+    );
+  }
+
+  function toggleMobileDropdown(dropdownName) {
+    setMobileDropdown((currentDropdown) =>
+      currentDropdown === dropdownName ? null : dropdownName
+    );
+  }
+
+  return (
+    <>
+      <div className="esmi-announcement">
+        <span>
+          Advanced Sports Medicine, Arthroscopy and Joint
+          Preservation
+        </span>
+        <span className="esmi-announcement-separator">•</span>
+        <span>Excelcare Hospital, Banashankari</span>
+      </div>
+
+      <header className="esmi-header" ref={headerRef}>
+        <div className="esmi-container">
+          <div className="esmi-navbar">
+            {/* Logo */}
+            <button
+              type="button"
+              className="esmi-logo-button"
+              onClick={() => scrollToSection("home")}
+              aria-label="Go to ESMI homepage"
+            >
+              <img
+                src="/images/logo/esmi-logo.jpg"
+                alt="ESMI – Excelcare Sports Medicine Institute"
+                className="esmi-logo"
+              />
+            </button>
+
+            {/* Desktop navigation */}
+            <nav
+              className="esmi-desktop-navigation"
+              aria-label="Main navigation"
+            >
+              <ul className="esmi-desktop-menu">
+                {navigationItems.map((item) => {
+                  const isCentreDropdown =
+                    isCentreOfExcellence(item);
+                  const dropdownItems = getDropdownItems(item);
+                  const hasDropdown = !isAboutPageItem(item) && Boolean(
+                    isCentreDropdown ||
+                    item.dropdown ||
+                    dropdownItems.length > 0
+                  );
+                  const dropdownName = isCentreDropdown
+                    ? "centre-of-excellence"
+                    : isCoreSportsSurgery(item) ? "surgeries" : item.dropdown ||
+                      item.label
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, "-")
+                        .replace(/(^-|-$)/g, "");
+
+                  const isOpen = desktopDropdown === dropdownName;
+
+                  return (
+                    <li
+                      key={item.label}
+                      className="esmi-navigation-item"
+                    >
+                      {hasDropdown ? (
+                        <>
+                          <button
+                            type="button"
+                            className={`esmi-navigation-link ${
+                              isOpen
+                                ? "esmi-navigation-link-open"
+                                : ""
+                            }`}
+                            onClick={() =>
+                              toggleDesktopDropdown(dropdownName)
+                            }
+                            aria-expanded={isOpen}
+                            aria-haspopup="true"
+                            aria-controls={`esmi-dropdown-${dropdownName}`}
+                          >
+                            <span>{item.label}</span>
+                            <ChevronDown
+                              size={13}
+                              strokeWidth={2}
+                              className={`esmi-chevron ${
+                                isOpen ? "esmi-chevron-open" : ""
+                              }`}
+                            />
+                          </button>
+
+                          {isOpen && (
+                            <div
+                              className={`esmi-dropdown-panel esmi-dropdown-${dropdownName}${
+                                isCentreDropdown
+                                  ? " esmi-dropdown-centre-of-excellence"
+                                  : ""
+                              }`}
+                              id={`esmi-dropdown-${dropdownName}`}
+                            >
+                              <div className="esmi-dropdown-header">
+                                <p>Explore</p>
+                                <h3>{item.label}</h3>
+                              </div>
+
+                              <div className="esmi-dropdown-grid">
+                                {dropdownItems.map((dropdownItem) => {
+                                  const itemTitle =
+                                    dropdownItem.title || dropdownItem.label || dropdownItem;
+                                  const centrePage = isCentreDropdown
+                                    ? dropdownItem
+                                    : centreOfExcellencePages[itemTitle];
+
+                                  if (centrePage) {
+                                    return (
+                                      <Link
+                                        to={centrePage.path}
+                                        key={itemTitle}
+                                        className="esmi-dropdown-item-centre"
+                                        onClick={closeNavigation}
+                                      >
+                                        <span className="esmi-dropdown-dot" />
+                                        <span className="esmi-dropdown-item-copy">
+                                          <strong>{itemTitle}</strong>
+                                          <small>
+                                            {centrePage.description}
+                                          </small>
+                                        </span>
+                                      </Link>
+                                    );
+                                  }
+
+                                  return (
+                                    <Link
+                                      key={itemTitle}
+                                      to={getDropdownDestination(item, dropdownItem)}
+                                      className="esmi-dropdown-item"
+                                      onClick={closeNavigation}
+                                    >
+                                      <span className="esmi-dropdown-dot" />
+                                      <span>{itemTitle}</span>
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      ) : isAboutPageItem(item) ? (
+                        <Link
+                          to="/about"
+                          aria-current={location.pathname === "/about" ? "page" : undefined}
+                          className={`esmi-navigation-link${location.pathname === "/about" ? " esmi-navigation-link-active" : ""}`}
+                          onClick={closeNavigation}
+                        >
+                          {item.label}
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          className={`esmi-navigation-link ${
+                            item.target === "home" && location.pathname === "/" && !location.hash
+                              ? "esmi-navigation-link-active"
+                              : ""
+                          }`}
+                          onClick={() => { navigate(getItemDestination(item)); closeNavigation(); }}
+                        >
+                          {item.label}
+                        </button>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            {/* Desktop actions */}
+            <div className="esmi-navbar-actions">
+              <a
+                href="tel:6362496493"
+                className="esmi-call-button"
+                aria-label="Call ESMI"
+                title="Call 6362496493"
+              >
+                <Phone size={17} strokeWidth={1.9} />
+              </a>
+
+              <button
+                type="button"
+                className="esmi-appointment-button"
+                onClick={() => scrollToSection("appointment")}
+              >
+                Book Appointment
+              </button>
+            </div>
+
+            {/* Mobile controls */}
+            <div className="esmi-mobile-controls">
+              <a
+                href="tel:6362496493"
+                className="esmi-mobile-call-button"
+                aria-label="Call ESMI"
+              >
+                <Phone size={18} />
+              </a>
+
+              <button
+                type="button"
+                className="esmi-menu-button"
+                onClick={() =>
+                  setMobileMenuOpen((currentState) => !currentState)
+                }
+                aria-label={
+                  mobileMenuOpen
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
+                }
+                aria-expanded={mobileMenuOpen}
+                aria-controls="esmi-mobile-navigation"
+              >
+                {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile navigation */}
+        {mobileMenuOpen && (
+          <nav
+            className="esmi-mobile-navigation"
+            id="esmi-mobile-navigation"
+            aria-label="Mobile navigation"
+          >
+            <div className="esmi-mobile-navigation-inner">
+              {navigationItems.map((item) => {
+                const isCentreDropdown =
+                  isCentreOfExcellence(item);
+                const dropdownItems = getDropdownItems(item);
+                const hasDropdown = !isAboutPageItem(item) && Boolean(
+                  isCentreDropdown ||
+                  item.dropdown ||
+                  dropdownItems.length > 0
+                );
+                const dropdownName = isCentreDropdown
+                  ? "centre-of-excellence"
+                  : isCoreSportsSurgery(item) ? "surgeries" : item.dropdown ||
+                    item.label
+                      .toLowerCase()
+                      .replace(/[^a-z0-9]+/g, "-")
+                      .replace(/(^-|-$)/g, "");
+
+                const isOpen = mobileDropdown === dropdownName;
+
+                return (
+                  <div
+                    key={item.label}
+                    className="esmi-mobile-navigation-item"
+                  >
+                    {hasDropdown ? (
+                      <>
+                        <button
+                          type="button"
+                          className={`esmi-mobile-navigation-link ${
+                            isOpen
+                              ? "esmi-mobile-navigation-link-open"
+                              : ""
+                          }`}
+                          onClick={() =>
+                            toggleMobileDropdown(dropdownName)
+                          }
+                          aria-expanded={isOpen}
+                          aria-haspopup="true"
+                          aria-controls={`esmi-mobile-dropdown-${dropdownName}`}
+                        >
+                          <span>{item.label}</span>
+                          <ChevronDown
+                            size={17}
+                            className={`esmi-chevron ${
+                              isOpen ? "esmi-chevron-open" : ""
+                            }`}
+                          />
+                        </button>
+
+                        {isOpen && (
+                          <div
+                            className="esmi-mobile-dropdown"
+                            id={`esmi-mobile-dropdown-${dropdownName}`}
+                          >
+                            {dropdownItems.map((dropdownItem) => {
+                              const itemTitle =
+                                dropdownItem.title || dropdownItem.label || dropdownItem;
+                              const centrePage = isCentreDropdown
+                                ? dropdownItem
+                                : centreOfExcellencePages[itemTitle];
+
+                              if (centrePage) {
+                                return (
+                                  <Link
+                                    to={centrePage.path}
+                                    key={itemTitle}
+                                    className="esmi-mobile-dropdown-item-centre"
+                                    onClick={closeNavigation}
+                                  >
+                                    <span className="esmi-mobile-dropdown-dot" />
+                                    <span className="esmi-dropdown-item-copy">
+                                      <strong>{itemTitle}</strong>
+                                      <small>
+                                        {centrePage.description}
+                                      </small>
+                                    </span>
+                                  </Link>
+                                );
+                              }
+
+                              return (
+                                <Link
+                                      key={itemTitle}
+                                      to={getDropdownDestination(item, dropdownItem)}
+                                      className="esmi-mobile-dropdown-item"
+                                      onClick={closeNavigation}
+                                    >
+                                  <span className="esmi-mobile-dropdown-dot" />
+                                  <span>{itemTitle}</span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </>
+                    ) : isAboutPageItem(item) ? (
+                      <Link
+                        to="/about"
+                        aria-current={location.pathname === "/about" ? "page" : undefined}
+                        className="esmi-mobile-navigation-link"
+                        onClick={closeNavigation}
+                      >
+                        {item.label}
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        className="esmi-mobile-navigation-link"
+                        onClick={() => { navigate(getItemDestination(item)); closeNavigation(); }}
+                      >
+                        {item.label}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+
+              <div className="esmi-mobile-contact">
+                <a href="tel:6362496493">
+                  <Phone size={18} />
+                  <span>6362496493</span>
+                </a>
+
+                <a href="mailto:esmi.excelcare@gmail.com">
+                  <Mail size={18} />
+                  <span>esmi.excelcare@gmail.com</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("appointment")}
+                >
+                  Book an Appointment
+                </button>
+              </div>
+            </div>
+          </nav>
+        )}
+      </header>
+    </>
+  );
+}
+
+export default Navbar;
