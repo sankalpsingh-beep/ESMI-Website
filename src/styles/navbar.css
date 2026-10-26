@@ -622,7 +622,7 @@
 }
 
 .esmi-navbar {
-  min-height: 64px;
+  min-height: 90px;
   padding: 6px 8px 6px 16px;
   border-radius: 12px;
 }
@@ -630,8 +630,8 @@
 /* Larger visible logo */
 
 .esmi-logo {
-  width: 185px;
-  height: 50px;
+  width: 200px;
+  height: 80px;
 }
 
 /* Larger desktop menu text */
@@ -727,13 +727,13 @@
   }
 
   .esmi-navbar {
-    min-height: 58px;
+    min-height: 72px;
     padding: 4px 6px 4px 12px;
   }
 
   .esmi-logo {
-    width: 155px;
-    height: 45px;
+    width: 160px;
+    height: 64px;
   }
 
   .esmi-mobile-call-button,
@@ -1002,4 +1002,9 @@
 @media (max-width: 600px) {
   #esmi-mobile-dropdown-surgeries { grid-template-columns: 1fr; gap: 9px; }
   #esmi-mobile-dropdown-surgeries .esmi-mobile-dropdown-item { min-height: 54px; }
+}
+
+/* Match the full-width first hero section. */
+.esmi-container {
+  width: 100%;
 }
