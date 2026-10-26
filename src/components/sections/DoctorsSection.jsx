@@ -1,58 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { doctors } from "../../data/doctors";
 import "../../styles/doctors.css";
-
-const doctors = [
-  {
-    id: 1,
-    name: "Dr. Barath Suresh",
-    role: "Arthroscopy & Sports Medicine Surgeon",
-    image: "/images/doctors/dr-barath-suresh.jpeg",
-    href: "/team/dr-barath-suresh",
-  },
-  {
-    id: 2,
-    name: "Dr. Akshay Dhanda",
-    role: "Arthroscopy & Orthopaedic Surgeon",
-    image: "/images/doctors/dr-akshay-dhanda.png",
-    href: "/team/dr-akshay-dhanda",
-  },
-  {
-    id: 3,
-    name: "Dr. Shekar Mudramaiah",
-    role: "Orthopaedic & Arthroscopic Surgeon",
-    image: "/images/doctors/dr-shekar-mudramaiah.jpeg",
-    href: "/team/dr-shekar-mudramaiah",
-  },
-  {
-    id: 4,
-    name: "Dr. Prajna Poonacha M",
-    role: "Sports Physiotherapist",
-    image: "/images/doctors/dr-prajna-poonacha.jpeg",
-    href: "/team/dr-prajna-poonacha",
-  },
-  {
-    id: 5,
-    name: "Dr. Sathya Vamsi Krishna",
-    role: "Orthopaedic Surgeon",
-    image: "/images/doctors/dr-sathya-vamsi-krishna.jpeg",
-    href: "/team/dr-sathya-vamsi-krishna",
-  },
-  {
-    id: 6,
-    name: "Dr. Kavana Acharya",
-    role: "Sports Physiotherapist",
-    image: "/images/doctors/dr-kavana-acharya.jpeg",
-    href: "/team/dr-kavana-acharya",
-  },
-  {
-    id: 7,
-    name: "Dr. Gopakumar",
-    role: "Sports & Neurological Physiotherapist",
-    image: "/images/doctors/dr-gopakumar.jpeg",
-    href: "/team/dr-gopakumar",
-  },
-];
 
 const AUTOPLAY_DELAY = 3600;
 

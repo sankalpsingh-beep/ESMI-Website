@@ -152,11 +152,11 @@ function Orthobiologics() {
 
               <div className="orthobio-hero__actions">
               <a
-                  href="/appointment"
+                  href="/contact"
                   type="button"
                   className="orthobio-button orthobio-button--gold"
                 >
-                  Book an Appointment
+                  Request Appointment
                   <ArrowRight size={19} aria-hidden="true" />
                 </a>
                 <button
@@ -261,8 +261,8 @@ function Orthobiologics() {
                 Bengaluru.
               </p>
             </div>
-            <a className="orthobio-button orthobio-button--gold" href="/appointment">
-              Book an Appointment
+            <a className="orthobio-button orthobio-button--gold" href="/contact">
+              Request Appointment
               <ArrowRight size={19} aria-hidden="true" />
             </a>
           </div>

@@ -19,11 +19,13 @@ const centreLinks = [
   { label: "Diagnostics & Imaging", href: "#diagnostics" },
 ];
 
-function ESMIFooter({ logoSrc }) {
+function ESMIFooter({
+  logoSrc = "/images/services/core-surgery/ESMI%20ExcelCare%20Sports%20Medicine%20Logo.png",
+}) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="esmi-footer" id="contact">
+    <footer className="esmi-footer">
       <div className="esmi-footer__inner">
         <div className="esmi-footer__brand">
           <a className="esmi-footer__identity" href="#home" aria-label="ESMI home">
@@ -43,8 +45,8 @@ function ESMIFooter({ logoSrc }) {
             rehabilitation and performance care under one roof.
           </p>
 
-          <a className="esmi-footer__appointment" href="#appointment">
-            Book an Appointment
+          <a className="esmi-footer__appointment" href="/contact">
+            Request Appointment
           </a>
         </div>
 

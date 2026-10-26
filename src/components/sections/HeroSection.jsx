@@ -66,44 +66,26 @@ const slides = [
 
 const doctors = [
   {
-    id: 1,
-    image: drBarath,
-    name: "Dr. Barath Suresh",
-    role: "Clinical Co-Lead, ESMI",
-    qualifications: [
-      "MBBS",
-      "MS Orthopaedics",
-      "FIAS – ISAKOS Fellow in Arthroscopy & Sports Medicine",
-      "Assistant Medical Director – Excelcare",
-    ],
-  },
-  {
     id: 2,
     image: drAkshay,
     name: "Dr. Akshay Dhanda",
     role: "Consultant, Arthroscopy & Orthopaedics",
-    qualifications: [
-      "MS Ortho, DNB, MNAMS",
-      "Fellowship in Arthroscopy & Sports Medicine",
-      "Fellowship in Upper Limb Arthroscopy",
-      "FIFA Diploma in Football Medicine",
-      "1000+ ACL Reconstructions",
-    ],
+  },
+  {
+    id: 1,
+    image: drBarath,
+    name: "Dr. Barath Suresh",
+    role: "Clinical Co-Lead, ESMI",
   },
 ];
 
 function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   const activeSlide = slides[currentSlide];
   const isDoctorSlide = activeSlide.type === "doctors";
 
   useEffect(() => {
-    if (isPaused) {
-      return undefined;
-    }
-
     const sliderInterval = window.setInterval(() => {
       setCurrentSlide((previousSlide) =>
         previousSlide === slides.length - 1
@@ -115,7 +97,7 @@ function HeroSection() {
     return () => {
       window.clearInterval(sliderInterval);
     };
-  }, [isPaused]);
+  }, []);
 
   function showPreviousSlide() {
     setCurrentSlide((previousSlide) =>
@@ -150,8 +132,6 @@ function HeroSection() {
         isDoctorSlide ? "hero-slider-doctors" : ""
       }`}
       aria-label="ESMI services"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
     >
       <div key={activeSlide.id} className="hero-slide">
         <div className="hero-background">
@@ -201,16 +181,6 @@ function HeroSection() {
                       <p className="hero-doctor-role">
                         {doctor.role}
                       </p>
-
-                      <ul>
-                        {doctor.qualifications.map(
-                          (qualification) => (
-                            <li key={qualification}>
-                              {qualification}
-                            </li>
-                          )
-                        )}
-                      </ul>
                     </div>
                   </article>
                 ))}
@@ -221,10 +191,10 @@ function HeroSection() {
                   type="button"
                   className="hero-primary-button"
                   onClick={() =>
-                    scrollToSection("appointment")
+                    window.location.assign("/contact")
                   }
                 >
-                  Book an Appointment
+                  Request Appointment
                 </button>
 
                 <button

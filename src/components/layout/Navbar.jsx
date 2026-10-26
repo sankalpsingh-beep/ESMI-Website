@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 import {
   ChevronDown,
+  MapPin,
   Mail,
   Menu,
   Phone,
@@ -34,6 +35,8 @@ const centreOfExcellencePages = {
   },
 };
 
+const hospitalMapUrl = "https://www.google.com/maps/search/?api=1&query=Excelcare%20Hospital%2C%203%2F2%2C%2027th%20Cross%2C%20Banashankari%202nd%20Stage%2C%20Bengaluru%20560070%2C%20Karnataka";
+
 const centreOfExcellenceItems = Object.entries(
   centreOfExcellencePages
 ).map(([title, details]) => ({
@@ -47,6 +50,21 @@ const centreOfExcellenceItems = Object.entries(
 const coreSportsSurgeryPages = {
   "Shoulder Arthroscopy — Latarjet / Bone Block":
     "/shoulder-arthroscopy-latarjet-bone-block",
+  "AC Joint Reconstruction": "/ac-joint-reconstruction",
+  "SLAP Repair & Biceps Tenodesis": "/slap-repair-biceps-tenodesis",
+  "Rotator Cuff Repair — Arthroscopic": "/rotator-cuff-repair-arthroscopic",
+  "Osteotomy Around the Knee (HTO / DFO)": "/osteotomy-around-the-knee-hto-dfo",
+  "Meniscus Surgery — Repair and Partial Meniscectomy": "/meniscus-surgery-repair-partial-meniscectomy",
+  "Ankle Arthroscopy": "/ankle-arthroscopy",
+  "Elbow Arthroscopy": "/elbow-arthroscopy",
+  "Hip Arthroscopy": "/hip-arthroscopy",
+  "ACL Reconstruction — Arthroscopic": "/acl-reconstruction-arthroscopic",
+  "Shoulder Arthroscopy — Bankart Repair": "/shoulder-arthroscopy-bankart-repair",
+  "Patellar & Quadriceps Tendon Repair": "/patellar-quadriceps-tendon-repair",
+  "Patellofemoral Stabilisation — MPFL Reconstruction": "/patellofemoral-stabilisation-mpfl-reconstruction",
+  "Cartilage Restoration": "/cartilage-restoration",
+  "Meniscus Transplant (Allograft)": "/meniscus-transplant-allograft",
+  "Multi-ligament Knee Reconstruction": "/multi-ligament-knee-reconstruction",
 };
 
 function isCentreOfExcellence(item) {
@@ -88,9 +106,17 @@ const coreSportsSurgeryItems = [
   "Cartilage Restoration",
 ];
 
+const visibleNavigationItems = navigationItems.filter(({ label }) =>
+  !["testimonial", "location"].includes(String(label || "").trim().toLowerCase())
+);
+
 function getDropdownItems(item) {
   if (isCentreOfExcellence(item)) return centreOfExcellenceItems;
-  const suppliedItems = Array.isArray(item.items) ? item.items : [];
+  const suppliedItems = Array.isArray(item.items)
+    ? item.items
+    : Array.isArray(item.children)
+      ? item.children
+      : [];
   if (isCoreSportsSurgery(item)) {
     return suppliedItems.length ? suppliedItems : coreSportsSurgeryItems;
   }
@@ -103,14 +129,21 @@ function getItemDestination(item) {
   if (isCoreSportsSurgery(item)) return "/core-sports-medicine-surgery";
   const page = centreOfExcellencePages[item.label || item.title];
   if (page) return page.path;
-  const target = String(item.target || "home").replace(/^#/, "");
+
+  const target = String(item.sectionId || item.target || "home").replace(/^#/, "");
+  if (target === "team") return "/#team";
+  if (target === "about") return "/#about";
   return target === "home" ? "/" : `/#${target}`;
 }
 
 function getDropdownDestination(parent, child) {
   if (typeof child === "object" && child) {
     if (child.path || child.to || child.href) return child.path || child.to || child.href;
-    if (child.target && !isCoreSportsSurgery(parent)) return getItemDestination(child);
+    if (child.target && !isCoreSportsSurgery(parent)) {
+      const target = String(child.target).replace(/^#/, "");
+      if (target === "team" || target === "about") return `/#${target}`;
+      return getItemDestination(child);
+    }
   }
   const title = typeof child === "string" ? child : child.title || child.label;
   if (centreOfExcellencePages[title]) return centreOfExcellencePages[title].path;
@@ -192,15 +225,6 @@ function Navbar() {
 
   return (
     <>
-      <div className="esmi-announcement">
-        <span>
-          Advanced Sports Medicine, Arthroscopy and Joint
-          Preservation
-        </span>
-        <span className="esmi-announcement-separator">•</span>
-        <span>Excelcare Hospital, Banashankari</span>
-      </div>
-
       <header className="esmi-header" ref={headerRef}>
         <div className="esmi-container">
           <div className="esmi-navbar">
@@ -212,7 +236,7 @@ function Navbar() {
               aria-label="Go to ESMI homepage"
             >
               <img
-                src="/images/logo/esmi-logo.jpg"
+                src="/images/services/core-surgery/ESMI%20ExcelCare%20Sports%20Medicine%20Logo.png"
                 alt="ESMI – Excelcare Sports Medicine Institute"
                 className="esmi-logo"
               />
@@ -224,13 +248,14 @@ function Navbar() {
               aria-label="Main navigation"
             >
               <ul className="esmi-desktop-menu">
-                {navigationItems.map((item) => {
+                {visibleNavigationItems.map((item) => {
                   const isCentreDropdown =
                     isCentreOfExcellence(item);
                   const dropdownItems = getDropdownItems(item);
-                  const hasDropdown = !isAboutPageItem(item) && Boolean(
+                  const hasDropdown = Boolean(
                     isCentreDropdown ||
                     item.dropdown ||
+                    item.children?.length ||
                     dropdownItems.length > 0
                   );
                   const dropdownName = isCentreDropdown
@@ -246,7 +271,11 @@ function Navbar() {
                   return (
                     <li
                       key={item.label}
-                      className="esmi-navigation-item"
+                      className={`esmi-navigation-item${
+                        dropdownName === "about-us"
+                          ? " esmi-navigation-item-about"
+                          : ""
+                      }`}
                     >
                       {hasDropdown ? (
                         <>
@@ -362,6 +391,17 @@ function Navbar() {
             {/* Desktop actions */}
             <div className="esmi-navbar-actions">
               <a
+                href={hospitalMapUrl}
+                className="esmi-call-button"
+                aria-label="View ESMI at Excelcare Hospital on Google Maps"
+                title="View location on Google Maps"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MapPin size={17} strokeWidth={1.9} />
+              </a>
+
+              <a
                 href="tel:6362496493"
                 className="esmi-call-button"
                 aria-label="Call ESMI"
@@ -373,14 +413,25 @@ function Navbar() {
               <button
                 type="button"
                 className="esmi-appointment-button"
-                onClick={() => scrollToSection("appointment")}
+                onClick={() => navigate("/contact")}
               >
-                Book Appointment
+                Request Appointment
               </button>
             </div>
 
             {/* Mobile controls */}
             <div className="esmi-mobile-controls">
+              <a
+                href={hospitalMapUrl}
+                className="esmi-mobile-call-button"
+                aria-label="View ESMI at Excelcare Hospital on Google Maps"
+                title="View location on Google Maps"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MapPin size={18} />
+              </a>
+
               <a
                 href="tel:6362496493"
                 className="esmi-mobile-call-button"
@@ -417,13 +468,14 @@ function Navbar() {
             aria-label="Mobile navigation"
           >
             <div className="esmi-mobile-navigation-inner">
-              {navigationItems.map((item) => {
+              {visibleNavigationItems.map((item) => {
                 const isCentreDropdown =
                   isCentreOfExcellence(item);
                 const dropdownItems = getDropdownItems(item);
-                const hasDropdown = !isAboutPageItem(item) && Boolean(
+                const hasDropdown = Boolean(
                   isCentreDropdown ||
                   item.dropdown ||
+                  item.children?.length ||
                   dropdownItems.length > 0
                 );
                 const dropdownName = isCentreDropdown
@@ -547,9 +599,9 @@ function Navbar() {
 
                 <button
                   type="button"
-                  onClick={() => scrollToSection("appointment")}
+                  onClick={() => navigate("/contact")}
                 >
-                  Book an Appointment
+                  Request Appointment
                 </button>
               </div>
             </div>

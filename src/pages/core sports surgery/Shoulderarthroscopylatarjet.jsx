@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowLeft, Check, CheckCircle2, ChevronDown, MapPin, CalendarCheck } from "lucide-react";
 import Navbar from "../../components/layout/Navbar";
+import CoreSurgeryOverviewCards from "../../components/sections/CoreSurgeryOverviewCards";
 import Footer from "../../components/layout/Footer";
 import heroImage from "../../assets/Core sports surgery/Shoulder Arthroscopy.png";
 import "../../styles/core sports surgery/Shoulderarthroscopylatarjet.css";
@@ -190,8 +191,8 @@ export default function ShoulderArthroscopyLatarjet() {
                 Advanced shoulder reconstruction for complex instability and significant bone loss.
               </p>
               <div className="latarjet-hero__actions">
-                <button type="button" className="latarjet-button latarjet-button--gold" onClick={() => scrollToSection("appointment")}>
-                  Book an Appointment <ArrowRight size={18} aria-hidden="true" />
+                <button type="button" className="latarjet-button latarjet-button--gold" onClick={() => window.location.assign("/contact")}>
+                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button type="button" className="latarjet-button latarjet-button--outline" onClick={() => scrollToSection("latarjet-understanding")}>
                   Understand the Procedure
@@ -220,15 +221,7 @@ export default function ShoulderArthroscopyLatarjet() {
               <p className="latarjet-kicker">The ESMI approach</p>
               <h2 id="latarjet-overview-title">Restoring the socket, not just the soft tissue.</h2>
             </div>
-            <div className="latarjet-overview__grid">
-              {overviewCards.map(({ label, title, text }) => (
-                <article className="latarjet-overview__card" key={title}>
-                  <span className="latarjet-overview__label">{label}</span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </article>
-              ))}
-            </div>
+            <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
         </section>
 
@@ -325,8 +318,8 @@ export default function ShoulderArthroscopyLatarjet() {
                   Consult the ESMI team at Excelcare Hospital, Banashankari, Bengaluru.
                 </p>
               </div>
-              <a className="latarjet-button latarjet-button--gold" href="/appointment">
-                <CalendarCheck size={18} aria-hidden="true" /> Book an Appointment
+              <a className="latarjet-button latarjet-button--gold" href="/contact">
+                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
               </a>
             </div>
           </div>

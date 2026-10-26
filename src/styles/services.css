@@ -618,7 +618,7 @@
 }
 /* Match the About Us typography */
 .services-section {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 .services-section button {
@@ -629,7 +629,7 @@
 
 
 .service-card h3 {
-  font-family: "DM Sans", sans-serif;
+  font-family: inherit;
   font-weight: 700;
 }
 /* Services typography and refined cards */
@@ -637,13 +637,13 @@
 .services-section p,
 .services-section span,
 .services-section button {
-  font-family: "DM Sans", sans-serif;
+  font-family: inherit;
 }
 
 .services-header h2,
 
 .service-card h3 {
-  font-family: "DM Sans", sans-serif;
+  font-family: inherit;
   font-weight: 700;
 }
 .services-header p {

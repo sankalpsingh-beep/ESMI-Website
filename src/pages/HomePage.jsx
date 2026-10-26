@@ -9,6 +9,8 @@ import FAQSection from "../components/sections/FAQSection";
 import LocationSection from "../components/sections/LocationSection";
 import FinalCTASection from "../components/sections/FinalCTASection";
 import ESMIFooter from "../components/sections/ESMIFooter";
+import { Phone } from "lucide-react";
+import "../styles/home.css";
 
 
 
@@ -40,6 +42,16 @@ function HomePage() {
 
         
       </main>
+
+      <a
+        className="home-floating-call"
+        href="tel:+916362496493"
+        aria-label="Call ESMI at 63624 96493"
+        title="Call ESMI"
+      >
+        <Phone size={20} aria-hidden="true" />
+        <span>Call ESMI</span>
+      </a>
     </div>
   );
 }

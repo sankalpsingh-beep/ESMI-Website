@@ -113,9 +113,9 @@ function AboutESMI() {
                 <button
                   type="button"
                   className="about-button about-button--gold"
-                  onClick={() => scrollToSection("appointment")}
+                  onClick={() => window.location.assign("/contact")}
                 >
-                  Book an Appointment
+                  Request Appointment
                   <ArrowRight size={19} aria-hidden="true" />
                 </button>
                 <button
@@ -341,8 +341,8 @@ function AboutESMI() {
                 Bengaluru.
               </p>
             </div>
-            <a className="about-button about-button--gold" href="/appointment">
-              Book an Appointment
+            <a className="about-button about-button--gold" href="/contact">
+              Request Appointment
               <ArrowRight size={19} aria-hidden="true" />
             </a>
           </div>

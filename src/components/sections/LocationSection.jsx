@@ -6,9 +6,8 @@ import {
   Navigation,
   Phone,
 } from "lucide-react";
+import { LOCATION_MAP_URL } from "../../data/navigation";
 import "../../styles/location.css";
-
-const MAP_LINK = "https://maps.app.goo.gl/rtmz2CEBRgNmAYLw5";
 
 const MAP_EMBED =
   "https://www.google.com/maps?q=Excelcare%20Hospital%2C%203%2F2%2C%2027th%20Cross%2C%20Banashankari%202nd%20Stage%2C%20Bengaluru%20560070%2C%20Karnataka&output=embed";
@@ -44,7 +43,7 @@ function LocationSection() {
 
             <a
               className="location-map-button"
-              href={MAP_LINK}
+              href={LOCATION_MAP_URL}
               target="_blank"
               rel="noreferrer"
             >
@@ -112,7 +111,7 @@ function LocationSection() {
             <div className="location-actions">
               <a
                 className="location-primary-action"
-                href={MAP_LINK}
+                href={LOCATION_MAP_URL}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -122,10 +121,10 @@ function LocationSection() {
 
               <a
                 className="location-secondary-action"
-                href="#appointment"
+                href="/contact"
               >
                 <CalendarDays size={18} />
-                Book appointment
+                Request Appointment
               </a>
             </div>
           </div>

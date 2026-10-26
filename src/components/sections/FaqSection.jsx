@@ -163,7 +163,7 @@ function FAQSection() {
               Clear answers about ESMI treatments, consultations, surgery,
               rehabilitation, and returning safely to activity.
             </p>
-            <a href="#appointment">
+            <a href="/contact">
               Ask our team <ArrowRight size={17} />
             </a>
           </div>

@@ -1,11 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap");
-
 .location-section {
   padding: 94px 0;
   overflow: hidden;
   background: #f7faf9;
   color: #142235;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 .location-container {
@@ -35,7 +33,7 @@
   max-width: 760px;
   margin: 0;
   color: #142235;
-  font-family: "DM Serif Display", serif;
+  font-family: inherit;
   font-size: clamp(43px, 5vw, 68px);
   font-weight: 400;
   line-height: 1;
@@ -129,7 +127,7 @@
 .location-details-top > span {
   display: block;
   color: #ffffff;
-  font-family: "DM Serif Display", serif;
+  font-family: inherit;
   font-size: 48px;
   line-height: 0.95;
 }

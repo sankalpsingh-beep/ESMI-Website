@@ -119,9 +119,9 @@ export default function NonSurgical() {
                 <button
                   type="button"
                   className="nonsurg-button nonsurg-button--gold"
-                  onClick={() => scrollToSection("appointment")}
+                  onClick={() => window.location.assign("/contact")}
                 >
-                  Book an Appointment{" "}
+                  Request Appointment{" "}
                   <ArrowRight size={19} aria-hidden="true" />
                 </button>
                 <button
@@ -345,9 +345,9 @@ export default function NonSurgical() {
 
             <a
               className="nonsurg-button nonsurg-button--gold"
-              href="/appointment"
+              href="/contact"
             >
-              Book an Appointment <ArrowRight size={19} aria-hidden="true" />
+              Request Appointment <ArrowRight size={19} aria-hidden="true" />
             </a>
           </div>
         </section>

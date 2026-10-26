@@ -4,15 +4,7 @@ const MAP_URL = "https://maps.app.goo.gl/rtmz2CEBRgNmAYLw5";
 
 function FinalCTASection({ onBookAppointment }) {
   function handleBookAppointment() {
-    if (onBookAppointment) {
-      onBookAppointment();
-      return;
-    }
-
-    document.getElementById("appointment")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    window.location.assign("/contact");
   }
 
   return (
@@ -33,7 +25,7 @@ function FinalCTASection({ onBookAppointment }) {
 
           <div className="esmi-final-cta__actions">
             <button type="button" onClick={handleBookAppointment}>
-              Book an Appointment
+              Request Appointment
             </button>
 
             <a href={MAP_URL} target="_blank" rel="noreferrer">

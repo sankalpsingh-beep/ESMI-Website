@@ -162,6 +162,7 @@
 
 .esmi-chevron {
   flex-shrink: 0;
+  color: #0d8182;
   transition: transform 0.2s ease;
 }
 
@@ -323,18 +324,17 @@
     color 0.2s ease;
 }
 
+.esmi-dropdown-about-us .esmi-dropdown-item {
+  color: #0d8182;
+}
+
 .esmi-dropdown-item:hover {
   background: rgba(13, 129, 130, 0.08);
   color: #0d8182;
 }
 
 .esmi-dropdown-dot {
-  flex-shrink: 0;
-  width: 5px;
-  height: 5px;
-  margin-top: 6px;
-  border-radius: 50%;
-  background: #d7b56d;
+  display: none;
 }
 
 @keyframes esmiDropdownOpen {
@@ -468,17 +468,16 @@
     cursor: pointer;
   }
 
+  #esmi-mobile-dropdown-about-us .esmi-mobile-dropdown-item {
+    color: #0d8182;
+  }
+
   .esmi-mobile-dropdown-item:last-child {
     border-bottom: 0;
   }
 
   .esmi-mobile-dropdown-dot {
-    flex-shrink: 0;
-    width: 5px;
-    height: 5px;
-    margin-top: 6px;
-    border-radius: 50%;
-    background: #d7b56d;
+    display: none;
   }
 
   .esmi-mobile-contact {
@@ -892,6 +891,9 @@
 }
 .esmi-header a { text-decoration: none; }
 .esmi-dropdown-panel { width: min(620px, calc(100vw - 48px)); }
+.esmi-dropdown-about-us { width: min(390px, calc(100vw - 48px)); }
+.esmi-dropdown-about-us .esmi-dropdown-grid { grid-template-columns: 1fr; }
+.esmi-navigation-item-about { position: relative; }
 .esmi-dropdown-centre-of-excellence,
 .esmi-dropdown-surgeries { width: min(760px, calc(100vw - 48px)); }
 .esmi-dropdown-team { width: min(390px, calc(100vw - 48px)); }

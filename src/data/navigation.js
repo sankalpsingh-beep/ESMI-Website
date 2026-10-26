@@ -22,9 +22,6 @@ export const surgeryItems = [
   "Cartilage Restoration",
   "Meniscus Transplant (Allograft)",
   "Multi-ligament Knee Reconstruction",
-  "Synthetic Graft ACL Reconstruction (Jewel ACL & Similar)",
-  "PCL Reconstruction",
-  "Paediatric Sports Orthopaedics",
 ];
 
 export const teamItems = [
@@ -37,14 +34,21 @@ export const teamItems = [
   "Dr. Gopakumar",
 ];
 
+export const LOCATION_MAP_URL = "https://maps.app.goo.gl/rtmz2CEBRgNmAYLw5";
+
 export const navigationItems = [
   {
     label: "Home",
     sectionId: "home",
   },
   {
-    label: "About Institute",
+    label: "About Us",
     sectionId: "about",
+    dropdownId: "about",
+    children: [
+      { title: "What We Do", target: "about" },
+      { title: "Our Team", path: "/team" },
+    ],
   },
   {
     label: "Centre Of Excellence",
@@ -59,21 +63,8 @@ export const navigationItems = [
     children: surgeryItems,
   },
   {
-    label: "Team",
-    sectionId: "team",
-    dropdownId: "team",
-    children: teamItems,
-  },
-  {
-    label: "Testimonial",
-    sectionId: "testimonials",
-  },
-  {
-    label: "Location",
-    sectionId: "location",
-  },
-  {
     label: "Contact Us",
     sectionId: "contact",
+    path: "/contact",
   },
 ];

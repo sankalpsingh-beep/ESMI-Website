@@ -165,9 +165,9 @@ export default function CoreSportsMedicineSurgery() {
                 <button
                   type="button"
                   className="core-surgery-button core-surgery-button--gold"
-                  onClick={() => scrollToSection("appointment")}
+                  onClick={() => window.location.assign("/contact")}
                 >
-                  Book an Appointment
+                  Request Appointment
                   <ArrowRight size={19} aria-hidden="true" />
                 </button>
                 <button
@@ -309,8 +309,8 @@ export default function CoreSportsMedicineSurgery() {
                 Bengaluru.
               </p>
             </div>
-            <a className="core-surgery-button core-surgery-button--gold" href="/appointment">
-              Book an Appointment
+            <a className="core-surgery-button core-surgery-button--gold" href="/contact">
+              Request Appointment
               <ArrowRight size={19} aria-hidden="true" />
             </a>
           </div>

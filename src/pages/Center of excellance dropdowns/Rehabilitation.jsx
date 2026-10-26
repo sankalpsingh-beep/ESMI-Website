@@ -207,9 +207,9 @@ function Rehabilitation() {
                 <button
                   type="button"
                   className="rehab-button rehab-button--gold"
-                  onClick={() => scrollToSection("appointment")}
+                  onClick={() => window.location.assign("/contact")}
                 >
-                  Book an Appointment
+                  Request Appointment
                   <ArrowRight size={19} aria-hidden="true" />
                 </button>
                 <button
@@ -361,8 +361,8 @@ function Rehabilitation() {
                 Banashankari, Bengaluru.
               </p>
             </div>
-            <a className="rehab-button rehab-button--gold" href="/appointment">
-              Book an Appointment
+            <a className="rehab-button rehab-button--gold" href="/contact">
+              Request Appointment
               <ArrowRight size={19} aria-hidden="true" />
             </a>
           </div>

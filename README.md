@@ -76,6 +76,10 @@ Keep navigation labels and destinations in sync with the application's router. P
 
 The supplied reference contains a navigation component, not the full repository or package manifest. Exact scripts, dependency versions, build tooling, and deployment configuration have not been verified.
 
+## Contact form submissions
+
+The contact form sends submissions through Web3Forms. Copy `.env.example` to `.env.local`, set `VITE_WEB3FORMS_ACCESS_KEY` to the access key from your Web3Forms dashboard, then restart the Vite development server. `.env.local` is ignored by Git. Configure the notification recipient in the Web3Forms dashboard.
+
 ## Updating the website
 
 Before committing, review changes and ensure dependency folders, generated output, and private environment files are excluded by `.gitignore`.

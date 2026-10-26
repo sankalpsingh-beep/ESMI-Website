@@ -36,7 +36,7 @@
 
 .doctors-heading h2 em {
   color: #0d8182;
-  font-family: "Playfair Display", serif;
+  font-family: inherit;
   font-weight: 600;
 }
 
