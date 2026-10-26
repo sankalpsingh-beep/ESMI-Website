@@ -13,6 +13,12 @@ function DoctorsSection() {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [selectedTeamType, setSelectedTeamType] = useState("doctors");
+  const teamMembers = doctors.filter((doctor) =>
+    selectedTeamType === "physio"
+      ? doctor.role.toLocaleLowerCase().includes("physiotherapist")
+      : !doctor.role.toLocaleLowerCase().includes("physiotherapist")
+  );
 
   const scrollToDoctor = useCallback((index, behavior = "smooth") => {
     const track = trackRef.current;
@@ -46,18 +52,18 @@ function DoctorsSection() {
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [scrollToDoctor]);
+  }, [scrollToDoctor, selectedTeamType]);
 
   useEffect(() => {
     if (isPaused) return undefined;
 
     const timer = window.setTimeout(() => {
-      const next = (activeIndex + 1) % doctors.length;
+      const next = (activeIndex + 1) % teamMembers.length;
       scrollToDoctor(next);
     }, AUTOPLAY_DELAY);
 
     return () => window.clearTimeout(timer);
-  }, [activeIndex, isPaused, scrollToDoctor]);
+  }, [activeIndex, isPaused, scrollToDoctor, selectedTeamType, teamMembers.length]);
 
   useEffect(() => {
     function keepActiveCardCentred() {
@@ -103,13 +109,13 @@ function DoctorsSection() {
   function showPreviousDoctor() {
     pauseTemporarily();
     const previous =
-      activeIndex === 0 ? doctors.length - 1 : activeIndex - 1;
+      activeIndex === 0 ? teamMembers.length - 1 : activeIndex - 1;
     scrollToDoctor(previous);
   }
 
   function showNextDoctor() {
     pauseTemporarily();
-    const next = (activeIndex + 1) % doctors.length;
+    const next = (activeIndex + 1) % teamMembers.length;
     scrollToDoctor(next);
   }
 
@@ -129,6 +135,31 @@ function DoctorsSection() {
         </p>
       </div>
 
+      <div className="doctors-type-toggle" role="group" aria-label="Team category">
+        <button
+          type="button"
+          className={selectedTeamType === "doctors" ? "is-active" : ""}
+          aria-pressed={selectedTeamType === "doctors"}
+          onClick={() => {
+            setSelectedTeamType("doctors");
+            setActiveIndex(0);
+          }}
+        >
+          Doctors
+        </button>
+        <button
+          type="button"
+          className={selectedTeamType === "physio" ? "is-active" : ""}
+          aria-pressed={selectedTeamType === "physio"}
+          onClick={() => {
+            setSelectedTeamType("physio");
+            setActiveIndex(0);
+          }}
+        >
+          Physiotherapists
+        </button>
+      </div>
+
       <div className="doctors-carousel">
         <div
           ref={trackRef}
@@ -140,9 +171,9 @@ function DoctorsSection() {
           onTouchStart={pauseTemporarily}
           onFocusCapture={() => setIsPaused(true)}
           onBlurCapture={() => setIsPaused(false)}
-          aria-label="ESMI doctor profiles"
+          aria-label={`ESMI ${selectedTeamType === "doctors" ? "doctor" : "physiotherapist"} profiles`}
         >
-          {doctors.map((doctor, index) => {
+          {teamMembers.map((doctor, index) => {
             const isActive = index === activeIndex;
 
             return (
@@ -185,7 +216,7 @@ function DoctorsSection() {
           <div className="doctors-progress" aria-live="polite">
             <strong>{String(activeIndex + 1).padStart(2, "0")}</strong>
             <span />
-            <small>{String(doctors.length).padStart(2, "0")}</small>
+            <small>{String(teamMembers.length).padStart(2, "0")}</small>
           </div>
 
           <div className="doctors-arrows">

@@ -48,6 +48,43 @@
   line-height: 1.75;
 }
 
+.doctors-type-toggle {
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  gap: 4px;
+  justify-content: center;
+  margin: 0 auto -24px;
+  padding: 4px;
+  border: 1px solid #dce8e6;
+  border-radius: 9px;
+  background: #f4f8f7;
+}
+
+.doctors-type-toggle button {
+  min-width: 112px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #53616e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.doctors-type-toggle button.is-active {
+  background: #0d8182;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(13, 129, 130, 0.2);
+}
+
+.doctors-type-toggle button:focus-visible {
+  outline: 2px solid #0d8182;
+  outline-offset: 2px;
+}
+
 .doctors-carousel {
   position: relative;
   width: 100%;
@@ -308,6 +345,18 @@
 
   .doctors-heading p {
     font-size: 13px;
+  }
+
+  .doctors-type-toggle {
+    width: min(100% - 28px, 360px);
+    max-width: none;
+    margin-bottom: -18px;
+  }
+
+  .doctors-type-toggle button {
+    min-width: 0;
+    flex: 1;
+    padding: 10px 12px;
   }
 
   .doctors-track {
