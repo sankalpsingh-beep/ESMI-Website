@@ -5,7 +5,7 @@ import CentresSection from "../components/sections/CentresSection";
 import ServicesSection from "../components/sections/ServicesSection";
 import DoctorsSection from "../components/sections/DoctorsSection";
 import ReviewsSection from "../components/sections/ReviewsSection";
-import FAQSection from "../components/sections/FAQSection";
+import FAQSection from "../components/sections/FaqSection";
 import LocationSection from "../components/sections/LocationSection";
 import FinalCTASection from "../components/sections/FinalCTASection";
 import ESMIFooter from "../components/sections/ESMIFooter";
