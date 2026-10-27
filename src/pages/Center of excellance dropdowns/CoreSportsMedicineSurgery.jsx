@@ -186,7 +186,7 @@ export default function CoreSportsMedicineSurgery() {
             <div className="core-surgery-section-heading">
               <p className="core-surgery-kicker core-surgery-kicker--teal">Why ESMI</p>
               <h2 id="core-surgery-intro-title">
-                Precision surgery, built around your recovery.
+                Precision surgery focused at rapid recovery
               </h2>
             </div>
             <div className="core-surgery-intro__experience">

@@ -34,7 +34,10 @@ export const teamItems = [
   "Dr. Gopakumar",
 ];
 
-export const LOCATION_MAP_URL = "https://maps.app.goo.gl/rtmz2CEBRgNmAYLw5";
+const LOCATION_QUERY = encodeURIComponent("Excelcare Sports Medicine Institute (ESMI)");
+
+export const LOCATION_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${LOCATION_QUERY}`;
+export const LOCATION_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${LOCATION_QUERY}`;
 
 export const navigationItems = [
   {

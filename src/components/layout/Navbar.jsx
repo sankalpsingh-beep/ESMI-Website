@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 
-import { navigationItems } from "../../data/navigation";
+import { LOCATION_MAP_URL, navigationItems } from "../../data/navigation";
 import "../../styles/navbar.css";
 
 const centreOfExcellencePages = {
@@ -34,8 +34,6 @@ const centreOfExcellencePages = {
     path: "/rehabilitation",
   },
 };
-
-const hospitalMapUrl = "https://www.google.com/maps/search/?api=1&query=Excelcare%20Hospital%2C%203%2F2%2C%2027th%20Cross%2C%20Banashankari%202nd%20Stage%2C%20Bengaluru%20560070%2C%20Karnataka";
 
 const centreOfExcellenceItems = Object.entries(
   centreOfExcellencePages
@@ -391,7 +389,7 @@ function Navbar() {
             {/* Desktop actions */}
             <div className="esmi-navbar-actions">
               <a
-                href={hospitalMapUrl}
+                href={LOCATION_MAP_URL}
                 className="esmi-call-button"
                 aria-label="View ESMI at Excelcare Hospital on Google Maps"
                 title="View location on Google Maps"
@@ -422,7 +420,7 @@ function Navbar() {
             {/* Mobile controls */}
             <div className="esmi-mobile-controls">
               <a
-                href={hospitalMapUrl}
+                href={LOCATION_MAP_URL}
                 className="esmi-mobile-call-button"
                 aria-label="View ESMI at Excelcare Hospital on Google Maps"
                 title="View location on Google Maps"

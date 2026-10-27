@@ -1,6 +1,5 @@
 import "../../styles/esmi-footer.css";
-
-const MAP_URL = "https://maps.app.goo.gl/rtmz2CEBRgNmAYLw5";
+import { LOCATION_DIRECTIONS_URL } from "../../data/navigation";
 
 const exploreLinks = [
   { label: "Home", href: "#home" },
@@ -93,7 +92,7 @@ function ESMIFooter({
             </p>
           </div>
 
-          <a className="esmi-footer__directions" href={MAP_URL} target="_blank" rel="noreferrer">
+          <a className="esmi-footer__directions" href={LOCATION_DIRECTIONS_URL} target="_blank" rel="noreferrer">
             Get Directions
           </a>
         </div>

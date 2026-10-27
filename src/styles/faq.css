@@ -184,17 +184,10 @@
 }
 
 .faq-answer {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
-  gap: 13px;
+  display: block;
   margin: 0 20px;
-  padding: 5px 52px 23px 49px;
+  padding: 5px 52px 23px 84px;
   border-top: 1px solid rgba(255, 255, 255, 0.13);
-}
-
-.faq-answer svg {
-  margin-top: 18px;
-  color: #d7b56d;
 }
 
 .faq-answer p {
@@ -291,8 +284,6 @@
   }
 
   .faq-answer {
-    grid-template-columns: 18px minmax(0, 1fr);
-    gap: 9px;
     margin: 0 10px;
     padding: 4px 9px 19px 34px;
   }

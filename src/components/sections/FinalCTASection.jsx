@@ -1,6 +1,5 @@
 import "../../styles/final-cta.css";
-
-const MAP_URL = "https://maps.app.goo.gl/rtmz2CEBRgNmAYLw5";
+import { LOCATION_DIRECTIONS_URL } from "../../data/navigation";
 
 function FinalCTASection({ onBookAppointment }) {
   function handleBookAppointment() {
@@ -28,7 +27,7 @@ function FinalCTASection({ onBookAppointment }) {
               Request Appointment
             </button>
 
-            <a href={MAP_URL} target="_blank" rel="noreferrer">
+            <a href={LOCATION_DIRECTIONS_URL} target="_blank" rel="noreferrer">
               Get Directions
             </a>
           </div>

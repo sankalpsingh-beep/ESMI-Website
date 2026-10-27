@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, HelpCircle, Minus, Plus } from "lucide-react";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import "../../styles/faq.css";
 
 const faqs = [
@@ -207,7 +207,6 @@ function FAQSection() {
                     aria-hidden={!isOpen}
                   >
                     <div className="faq-answer">
-                      <HelpCircle size={18} aria-hidden="true" />
                       <p>{faq.answer}</p>
                     </div>
                   </div>

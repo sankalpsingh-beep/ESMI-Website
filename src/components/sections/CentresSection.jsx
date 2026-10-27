@@ -1,12 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
-
-import centre1 from "../../assets/Centers of excellance/core-sports-surgery.png";
-import centre2 from "../../assets/Centers of excellance/orthobiologics.png";
-import centre3 from "../../assets/Centers of excellance/non-surgical-sports-medicine.png";
-import centre4 from "../../assets/Centers of excellance/rehabilitation-performance.png";
-import centre5 from "../../assets/Centers of excellance/diagnostics-imaging.png";
-
 import "../../styles/centres.css";
+import { Link } from "react-router-dom";
 
 const centres = [
   {
@@ -14,52 +7,33 @@ const centres = [
     title: "Core Sports Medicine Surgery",
     shortTitle: "Core Surgery",
     description: "Advanced Arthroscopic Care",
-    image: centre1,
-    target: "core-sports-surgery",
+    href: "/core-sports-medicine-surgery",
     featured: true,
   },
   {
     id: 2,
-    title: "Orthobiologics & Regenerative Therapies",
-    shortTitle: "Orthobiologics",
+    title: "Regenerative Therapy",
+    shortTitle: "Regenerative Therapy",
     description: "Biologic Healing Solutions",
-    image: centre2,
-    target: "orthobiologics",
+    href: "/orthobiologics",
   },
   {
     id: 3,
-    title: "Non-Surgical Sports Medicine",
-    shortTitle: "Non-Surgical Care",
-    description: "Advanced Sports Injury Care",
-    image: centre3,
-    target: "non-surgical-sports-medicine",
-  },
-  {
-    id: 4,
     title: "Rehabilitation & Performance",
     shortTitle: "Rehabilitation",
     description: "Return-to-Sport Programmes",
-    image: centre4,
-    target: "rehabilitation",
+    href: "/rehabilitation",
   },
   {
-    id: 5,
+    id: 4,
     title: "Diagnostics & Imaging",
     shortTitle: "Diagnostics",
     description: "Precision Musculoskeletal Diagnosis",
-    image: centre5,
-    target: "diagnostics",
+    href: "/#centres",
   },
 ];
 
 function CentresSection() {
-  function scrollToSection(sectionId) {
-    document.getElementById(sectionId)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }
-
   return (
     <section className="centres-section" id="centres">
       <div className="centres-container">
@@ -75,9 +49,8 @@ function CentresSection() {
             </div>
 
             <p>
-              Integrated centres delivering specialist surgery,
-              orthobiologics, rehabilitation, sports injury care and
-              diagnostic excellence under one roof.
+              Integrated centres delivering specialist surgery, regenerative
+              therapy, rehabilitation and diagnostic excellence under one roof.
             </p>
           </div>
 
@@ -89,15 +62,6 @@ function CentresSection() {
                 }`}
                 key={centre.id}
               >
-                <div className="centre-card-media">
-                  <img
-                    src={centre.image}
-                    alt={centre.title}
-                    className="centre-card-image"
-                    loading="lazy"
-                  />
-                </div>
-
                 <div className="centre-card-panel">
                   <p>{centre.description}</p>
 
@@ -105,14 +69,13 @@ function CentresSection() {
                     {centre.featured ? centre.title : centre.shortTitle}
                   </h3>
 
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection(centre.target)}
+                  <Link
+                    to={centre.href}
+                    className="centre-card-explore"
                     aria-label={`Explore ${centre.title}`}
                   >
                     Explore
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </button>
+                  </Link>
                 </div>
               </article>
             ))}

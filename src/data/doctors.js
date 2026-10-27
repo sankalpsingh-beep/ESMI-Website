@@ -128,7 +128,7 @@ export const doctors = [
 	},
 	{
 		id: 4,
-		name: "Prajna Poonacha PT",
+		name: "Prajna Poonacha",
 		role: "Sports Physiotherapist",
 		image: "/images/doctors/dr-prajna-poonacha.jpeg",
 		href: "/team/dr-prajna-poonacha",
@@ -179,7 +179,7 @@ export const doctors = [
 	},
 	{
 		id: 6,
-		name: "Kavana Acharya PT",
+		name: "Kavana Acharya",
 		role: "Sports Physiotherapist",
 		image: "/images/doctors/dr-kavana-acharya.jpeg",
 		href: "/team/dr-kavana-acharya",
@@ -202,7 +202,7 @@ export const doctors = [
 	},
 	{
 		id: 7,
-		name: "Gopakumar PT",
+		name: "Gopakumar",
 		role: "Sports Physiotherapist, Neurological Physiotherapist",
 		image: "/images/doctors/dr-gopakumar.jpeg",
 		href: "/team/dr-gopakumar",

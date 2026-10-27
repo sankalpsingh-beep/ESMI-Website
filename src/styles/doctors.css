@@ -104,6 +104,11 @@
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x pan-y;
+  cursor: grab;
+}
+
+.doctors-track:active {
+  cursor: grabbing;
 }
 
 .doctors-track::-webkit-scrollbar {
@@ -427,6 +432,69 @@
   .doctor-details p {
     font-size: 0.95rem;
     line-height: 1.45;
+  }
+}
+
+/* Static team grid: show every profile without carousel scrolling. */
+.doctors-track {
+  width: min(100% - 40px, 1320px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 26px;
+  margin: 0 auto;
+  padding: 42px 0 12px;
+  overflow: visible;
+  scroll-snap-type: none;
+  touch-action: auto;
+  cursor: default;
+}
+
+.doctor-card,
+.doctor-card.is-active,
+.doctor-card:not(.is-active) {
+  flex: 0 1 clamp(245px, 22vw, 300px);
+  min-width: min(100%, 245px);
+  opacity: 1;
+  transform: none;
+  cursor: default;
+  transition: none;
+}
+
+.doctor-card .doctor-photo::after {
+  transform: scaleX(0);
+}
+
+.doctor-profile-link {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+  .doctors-track {
+    gap: 20px;
+  }
+
+  .doctor-card,
+  .doctor-card.is-active,
+  .doctor-card:not(.is-active) {
+    flex-basis: clamp(245px, 40vw, 320px);
+  }
+}
+
+@media (max-width: 600px) {
+  .doctors-track {
+    width: min(100% - 28px, 420px);
+    gap: 18px;
+    padding-top: 28px;
+  }
+
+  .doctor-card,
+  .doctor-card.is-active,
+  .doctor-card:not(.is-active) {
+    flex-basis: 100%;
   }
 }
 .doctors-section {

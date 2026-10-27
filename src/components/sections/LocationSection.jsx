@@ -6,11 +6,11 @@ import {
   Navigation,
   Phone,
 } from "lucide-react";
-import { LOCATION_MAP_URL } from "../../data/navigation";
+import { LOCATION_DIRECTIONS_URL, LOCATION_MAP_URL } from "../../data/navigation";
 import "../../styles/location.css";
 
 const MAP_EMBED =
-  "https://www.google.com/maps?q=Excelcare%20Hospital%2C%203%2F2%2C%2027th%20Cross%2C%20Banashankari%202nd%20Stage%2C%20Bengaluru%20560070%2C%20Karnataka&output=embed";
+  "https://www.google.com/maps?q=Excelcare%20Sports%20Medicine%20Institute%20%28ESMI%29&output=embed";
 
 function LocationSection() {
   return (
@@ -111,7 +111,7 @@ function LocationSection() {
             <div className="location-actions">
               <a
                 className="location-primary-action"
-                href={LOCATION_MAP_URL}
+                href={LOCATION_DIRECTIONS_URL}
                 target="_blank"
                 rel="noreferrer"
               >
