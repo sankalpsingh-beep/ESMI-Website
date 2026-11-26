@@ -1,6 +1,6 @@
 .services-section {
-  --teal: #0d8182;
-  --gold: #d7b56d;
+  --teal: #036467;
+  --gold: #D0A44C;
   --ink: #142235;
   padding: 96px 0;
   background:
@@ -89,7 +89,7 @@
 /* ---------- Cards ---------- */
 
 .service-card {
-  --accent: #d7b56d;
+  --accent: #D0A44C;
   --ring: rgba(215, 181, 109, 0.6);
   --glow: rgba(13, 129, 130, 0.4);
   position: relative;
@@ -379,8 +379,8 @@
     ),
     linear-gradient(
       145deg,
-      #0d8182 0%,
-      #0d8182 55%,
+      #036467 0%,
+      #036467 55%,
       #075f60 100%
     );
 
@@ -398,7 +398,7 @@
 /* Header colours */
 
 .services-label {
-  color: #d7b56d;
+  color: #D0A44C;
 }
 
 .services-header h2 {
@@ -429,16 +429,16 @@
 .service-card--blue,
 .service-card--gold,
 .service-card--rose {
-  --accent: #0d8182;
+  --accent: #036467;
   --ring: rgba(215, 181, 109, 0.9);
   --glow: rgba(3, 44, 45, 0.24);
 
   border: 1px solid rgba(255, 255, 255, 0.7);
-  border-top: 3px solid #d7b56d;
+  border-top: 3px solid #D0A44C;
   border-radius: 20px;
 
   background: #ffffff;
-  color: #0d8182;
+  color: #036467;
 
   box-shadow:
     0 12px 28px rgba(3, 52, 53, 0.18),
@@ -476,7 +476,7 @@
 .service-card.is-active,
 .service-card:hover,
 .service-card:focus-visible {
-  border-color: #d7b56d;
+  border-color: #D0A44C;
 
   box-shadow:
     0 24px 44px rgba(3, 44, 45, 0.26),
@@ -486,7 +486,7 @@
 /* Number */
 
 .service-number {
-  background: #d7b56d;
+  background: #D0A44C;
   color: #073f40;
 
   box-shadow:
@@ -507,11 +507,11 @@
 /* Card text */
 
 .service-category {
-  color: #0d8182;
+  color: #036467;
 }
 
 .service-category::before {
-  background: #d7b56d;
+  background: #D0A44C;
   box-shadow: 0 0 0 3px rgba(215, 181, 109, 0.25);
 }
 
@@ -521,7 +521,7 @@
 }
 
 .service-link {
-  color: #0d8182;
+  color: #036467;
   border-top-color: rgba(13, 129, 130, 0.16);
 }
 
@@ -530,13 +530,13 @@
 .services-playpause {
   border-color: rgba(255, 255, 255, 0.7);
   background: #ffffff;
-  color: #0d8182;
+  color: #036467;
 }
 
 .services-playpause:hover,
 .services-playpause:focus-visible {
-  border-color: #d7b56d;
-  background: #d7b56d;
+  border-color: #D0A44C;
+  background: #D0A44C;
   color: #073f40;
 }
 
@@ -545,7 +545,7 @@
 }
 
 .services-progress-fill {
-  background: #d7b56d;
+  background: #D0A44C;
 }
 
 /* Tablet */
@@ -591,8 +591,8 @@
   overflow: hidden;
   background: linear-gradient(
     145deg,
-    #0d8182 0%,
-    #0d8182 55%,
+    #036467 0%,
+    #036467 55%,
     #075f60 100%
   );
 }
@@ -696,7 +696,7 @@
   width: 34px;
   height: 34px;
   background: #f5eee0;
-  color: #0d8182;
+  color: #036467;
   box-shadow: none;
   font-size: 12px;
 }
@@ -724,7 +724,7 @@
 
 .service-category {
   margin-bottom: 8px;
-  color: #0d8182;
+  color: #036467;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -744,7 +744,7 @@
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid rgba(13, 129, 130, 0.14);
-  color: #0d8182;
+  color: #036467;
   font-size: 13px;
   font-weight: 700;
 }

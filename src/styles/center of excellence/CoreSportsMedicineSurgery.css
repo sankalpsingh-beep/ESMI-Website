@@ -1,6 +1,6 @@
 .core-surgery-page {
-  --csm-teal: #0d8182;
-  --csm-gold: #d7b56d;
+  --csm-teal: #036467;
+  --csm-gold: #D0A44C;
   --csm-ink: #15383d;
   --csm-muted: #587176;
   --csm-white: #ffffff;
@@ -265,7 +265,7 @@
 .core-surgery-intro__tab:hover > svg { transform: translateX(3px); }
 .core-surgery-intro__tab.is-active {
   border-color: rgba(255,255,255,.35);
-  background: linear-gradient(115deg,#075e62,#0d8182 62%,#289697);
+  background: linear-gradient(115deg,#075e62,#036467 62%,#289697);
   box-shadow: 0 17px 34px rgba(6,89,91,.25), inset 0 1px 0 rgba(255,255,255,.35);
   color: #fff;
 }
@@ -283,7 +283,7 @@
   border: 1px solid rgba(255,255,255,.42);
   border-radius: 26px;
   background: radial-gradient(circle at 90% 0%,rgba(215,181,109,.28),transparent 34%),
-    linear-gradient(135deg,#073e43,#0b6267 55%,#0d8182);
+    linear-gradient(135deg,#073e43,#0b6267 55%,#036467);
   box-shadow: 0 26px 55px rgba(5,69,72,.26), inset 0 1px 0 rgba(255,255,255,.32);
   color: #fff;
   animation: coreSurgeryFeatureIn .3s ease both;
@@ -360,7 +360,7 @@
   background:
     linear-gradient(115deg, rgba(255, 255, 255, 0.08), transparent 34%),
     linear-gradient(300deg, rgba(215, 181, 109, 0.2), transparent 42%),
-    linear-gradient(145deg, rgba(3, 45, 48, 0.98), #0d8182 62%, rgba(6, 72, 75, 0.98));
+    linear-gradient(145deg, rgba(3, 45, 48, 0.98), #036467 62%, rgba(6, 72, 75, 0.98));
 }
 .core-surgery-categories::before {
   content: "";
@@ -533,7 +533,7 @@
 .core-surgery-cta {
   padding: 68px 0;
   background:
-    linear-gradient(125deg, rgba(3, 45, 48, 0.99), #0d8182 68%, rgba(6, 72, 75, 0.99));
+    linear-gradient(125deg, rgba(3, 45, 48, 0.99), #036467 68%, rgba(6, 72, 75, 0.99));
 }
 .core-surgery-cta__inner {
   position: relative;

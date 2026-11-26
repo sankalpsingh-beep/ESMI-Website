@@ -11,11 +11,11 @@ const overviewCards = [
   {
     label: "Overview",
     title: "Advanced Multi-Ligament Knee Reconstruction for Complex Knee Injuries",
-    text: "Multi-ligament knee injuries are among the most severe orthopaedic injuries, involving damage to two or more major knee ligaments, including the ACL, PCL, MCL, or Posterolateral Corner (PLC). These injuries commonly occur following high-impact sports trauma, road traffic accidents, or knee dislocations. At ESMI – Excelcare Sports Medicine Institute, we perform advanced arthroscopic and reconstructive procedures to restore knee stability, protect joint function, and help patients return safely to active living through personalized treatment and rehabilitation. ESMI manages combined ACL, PCL, PLC, and MCL injuries, including knee dislocations and high-energy sports trauma.",
+    text: "Multi-ligament knee injuries are among the most severe orthopaedic injuries, involving damage to two or more major knee ligaments, including the ACL, PCL, MCL, or Posterolateral Corner (PLC). These injuries commonly occur following high-impact sports trauma, road traffic accidents, or knee dislocations. At ESMI – Excelcare Sports Medicine Institute, we perform advanced arthroscopic and reconstructive procedures to restore knee stability, protect joint function, and help patients return safely to active living through personalised treatment and rehabilitation. ESMI manages combined ACL, PCL, PLC, and MCL injuries, including knee dislocations and high-energy sports trauma.",
   },
   {
     label: "Surgical planning",
-    title: "Comprehensive Knee Ligament Reconstruction with Personalized Surgical Care",
+    title: "Comprehensive Knee Ligament Reconstruction with Personalised Surgical Care",
     text: "Every multi-ligament knee injury is unique and requires a carefully planned treatment strategy. Our experienced sports medicine surgeons perform comprehensive ligament reconstruction using advanced arthroscopic and open surgical techniques, depending on the injury pattern. Treatment focuses on restoring knee stability, alignment, strength, and normal biomechanics while preserving long-term joint health. Combined with structured physiotherapy and evidence-based rehabilitation, we help patients regain confidence and safely return to work, sports, and everyday activities.",
   },
   {
@@ -64,7 +64,7 @@ const understandingPanels = [
       "Support a safer return to activity with rehabilitation",
     ],
     answer:
-      "Multi-ligament knee reconstruction restores knee stability, improves joint alignment, reduces pain, and protects the cartilage and meniscus from further damage. Advanced reconstruction techniques help patients regain strength, mobility, and functional independence while lowering the risk of recurrent instability and long-term joint degeneration. Combined with personalized rehabilitation, surgery supports a safer return to work, recreational activities, and competitive sports whenever appropriate.",
+      "Multi-ligament knee reconstruction restores knee stability, improves joint alignment, reduces pain, and protects the cartilage and meniscus from further damage. Advanced reconstruction techniques help patients regain strength, mobility, and functional independence while lowering the risk of recurrent instability and long-term joint degeneration. Combined with personalised rehabilitation, surgery supports a safer return to work, recreational activities, and competitive sports whenever appropriate.",
   },
   {
     short: "How it's done",
@@ -193,7 +193,7 @@ export default function MultiLigamentKneeReconstruction() {
               </p>
               <div className="latarjet-hero__actions">
                 <button type="button" className="latarjet-button latarjet-button--gold" onClick={() => window.location.assign("/contact")}>
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button type="button" className="latarjet-button latarjet-button--outline" onClick={() => scrollToSection("latarjet-understanding")}>
                   Understand the Procedure
@@ -220,7 +220,7 @@ export default function MultiLigamentKneeReconstruction() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">Complex knee ligament care</p>
-              <h2 id="latarjet-overview-title">Personalized care from diagnosis through return to activity.</h2>
+              <h2 id="latarjet-overview-title">Personalised care from diagnosis through return to activity.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -321,7 +321,7 @@ export default function MultiLigamentKneeReconstruction() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

@@ -17,17 +17,17 @@ const overviewCards = [
   {
     label: "Overview",
     title: "Minimally invasive hip preservation",
-    text: "Hip arthroscopy uses small keyhole incisions to diagnose and treat persistent hip pain, sports injuries, femoroacetabular impingement (FAI), labral tears, and other intra-articular problems. ESMI specializes in arthroscopy for FAI, labral repair, and cam or pincer resection to preserve the natural hip joint.",
+    text: "Hip arthroscopy uses small keyhole incisions to diagnose and treat persistent hip pain, sports injuries, femoroacetabular impingement (FAI), labral tears, and other intra-articular problems. ESMI specialises in arthroscopy for FAI, labral repair, and cam or pincer resection to preserve the natural hip joint.",
   },
   {
-    label: "Personalized care",
+    label: "Personalised care",
     title: "Treatment guided by careful assessment",
     text: "Clinical assessment and advanced imaging help identify the cause of pain and restricted movement. Hip arthroscopy may allow precise treatment of labral tears, cartilage damage, impingement, and loose bodies while preserving healthy joint structures.",
   },
   {
     label: "Rehabilitation",
     title: "A supported return to movement and activity",
-    text: "Personalized physiotherapy focuses on restoring hip strength, mobility, balance, and functional movement. Rehabilitation is tailored to the procedure, protects repaired tissues, and gradually prepares patients to return to work, recreation, and sport.",
+    text: "Personalised physiotherapy focuses on restoring hip strength, mobility, balance, and functional movement. Rehabilitation is tailored to the procedure, protects repaired tissues, and gradually prepares patients to return to work, recreation, and sport.",
   },
 ];
 
@@ -81,7 +81,7 @@ const understandingPanels = [
       "Abnormal cam/pincer bone and loose bodies may be addressed",
     ],
     answer:
-      "The surgeon examines the hip using an arthroscope and specialized instruments inserted through small keyhole incisions. Depending on the findings, labral tears may be repaired, abnormal bone causing impingement reshaped, loose bodies removed, and cartilage injuries treated. This minimally invasive approach provides visualization while limiting tissue damage.",
+      "The surgeon examines the hip using an arthroscope and specialised instruments inserted through small keyhole incisions. Depending on the findings, labral tears may be repaired, abnormal bone causing impingement reshaped, loose bodies removed, and cartilage injuries treated. This minimally invasive approach provides visualization while limiting tissue damage.",
   },
 ];
 
@@ -213,7 +213,7 @@ export default function HipArthroscopy() {
                   className="latarjet-button latarjet-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -242,7 +242,7 @@ export default function HipArthroscopy() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">The ESMI approach</p>
-              <h2 id="hip-overview-title">Personalized care to preserve hip function.</h2>
+              <h2 id="hip-overview-title">Personalised care to preserve hip function.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -343,7 +343,7 @@ export default function HipArthroscopy() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

@@ -22,7 +22,7 @@
 .reviews-heading > div > span {
   display: block;
   margin-bottom: 13px;
-  color: #0d8182;
+  color: #036467;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -39,7 +39,7 @@
 }
 
 .reviews-heading h2 em {
-  color: #0d8182;
+  color: #036467;
   font-family: inherit;
   font-weight: 400;
 }
@@ -122,7 +122,7 @@
 
 .reviews-feature-copy svg {
   margin-bottom: 14px;
-  color: #d7b56d;
+  color: #D0A44C;
 }
 
 .reviews-feature-copy h3 {
@@ -162,7 +162,7 @@
 .reviews-google-label {
   display: block;
   margin-bottom: 6px;
-  color: #0d8182;
+  color: #036467;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -186,7 +186,7 @@
 }
 
 .reviews-count strong {
-  color: #0d8182;
+  color: #036467;
   font-size: 17px;
 }
 
@@ -230,7 +230,7 @@
 .review-stars {
   display: flex;
   gap: 3px;
-  color: #d7b56d;
+  color: #D0A44C;
 }
 
 .review-text {
@@ -252,7 +252,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #0d8182;
+  background: #036467;
   color: #ffffff;
   font-size: 9px;
   font-weight: 800;
@@ -288,14 +288,14 @@
   place-items: center;
   border: 1px solid #dbe5e4;
   border-radius: 50%;
-  color: #0d8182;
+  color: #036467;
   text-decoration: none;
   transition: 180ms ease;
 }
 
 .review-author a:hover {
-  border-color: #0d8182;
-  background: #0d8182;
+  border-color: #036467;
+  background: #036467;
   color: #ffffff;
 }
 
@@ -319,7 +319,7 @@
 
 .reviews-dots button.is-active {
   width: 24px;
-  background: #0d8182;
+  background: #036467;
 }
 
 @media (max-width: 1050px) {

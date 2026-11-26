@@ -29,7 +29,7 @@ These paths are referenced by the navigation; each requires a matching route and
 | Non-Surgical Sports Medicine | `/non-surgical-sports-medicine` |
 | Orthobiologics & Regenerative Therapies | `/orthobiologics` |
 | Rehabilitation & Performance | `/rehabilitation` |
-| Shoulder Arthroscopy — Latarjet / Bone Block | `/shoulder-arthroscopy-latarjet-bone-block` |
+| Latarjet Procedure | `/shoulder-arthroscopy-latarjet-bone-block` |
 
 The supplied component maps the Latarjet / Bone Block procedure to a dedicated page. Other surgery entries fall back to the general surgery overview unless an explicit destination is supplied.
 

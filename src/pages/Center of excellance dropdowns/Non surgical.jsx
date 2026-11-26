@@ -20,7 +20,7 @@ const introPoints = [
     text: "Many sports injuries can be effectively treated without surgery. At ESMI – Excelcare Sports Medicine Institute, we provide comprehensive non-surgical solutions for athletes and active individuals experiencing muscle, tendon, ligament and joint injuries, focused on reducing pain and restoring movement.",
   },
   {
-    title: "Personalized Sports Injury Treatment Without Surgery",
+    title: "Personalised Sports Injury Treatment Without Surgery",
     text: "Our non-surgical sports medicine specialists combine advanced diagnostics with evidence-based treatments to manage acute injuries, chronic pain, overuse conditions and musculoskeletal disorders. From ultrasound-guided injections and regenerative therapies to therapeutic modalities, every treatment is tailored to your injury and goals.",
   },
   {
@@ -41,7 +41,7 @@ const treatments = [
       "Dynamic musculoskeletal ultrasound for real-time injury assessment",
       "Precise joint and tendon injections for faster pain relief",
       "Minimally invasive procedures with enhanced safety and effectiveness",
-      "Accurate diagnosis supporting personalized sports injury management",
+      "Accurate diagnosis supporting personalised sports injury management",
     ],
   },
   {
@@ -68,7 +68,7 @@ const treatments = [
       "Comprehensive return-to-play assessments before resuming sporting activities",
       "Objective movement analysis reducing risk of recurrent injuries",
       "Functional performance testing ensuring safe return to competition",
-      "Personalized clearance based on strength, balance, and function",
+      "Personalised clearance based on strength, balance, and function",
     ],
   },
 ];
@@ -106,7 +106,7 @@ export default function NonSurgical() {
 
           <div className="nonsurg-shell nonsurg-hero__grid">
             <div className="nonsurg-hero__content">
-              <p className="nonsurg-kicker">Center of Excellence</p>
+              <p className="nonsurg-kicker">ESMI CENTRE OF EXCELLENCE</p>
               <h1 id="nonsurg-title">
                 Non-Surgical<span> Sports Medicine.</span>
               </h1>
@@ -121,7 +121,7 @@ export default function NonSurgical() {
                   className="nonsurg-button nonsurg-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment{" "}
+                  Book a consultation{" "}
                   <ArrowRight size={19} aria-hidden="true" />
                 </button>
                 <button
@@ -347,7 +347,7 @@ export default function NonSurgical() {
               className="nonsurg-button nonsurg-button--gold"
               href="/contact"
             >
-              Request Appointment <ArrowRight size={19} aria-hidden="true" />
+              Book a consultation <ArrowRight size={19} aria-hidden="true" />
             </a>
           </div>
         </section>

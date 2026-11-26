@@ -10,17 +10,17 @@ const overviewCards = [
   {
     label: "Overview",
     title: "Advanced Latarjet Surgery for Recurrent Shoulder Instability",
-    text: "Recurrent shoulder dislocations can cause significant bone loss from the shoulder socket, making conventional soft tissue repair less effective. The Latarjet or Bone Block procedure is an advanced shoulder stabilization surgery designed to restore bone support and prevent repeated dislocations, helping restore joint stability, reduce pain, and enable a safe return to sports, work and everyday activities.",
+    text: "Recurrent shoulder dislocations can cause significant bone loss from the shoulder socket, making conventional soft tissue repair less effective. The Latarjet or Bone Block procedure is an advanced shoulder stabilisation surgery designed to restore bone support and prevent repeated dislocations, helping restore joint stability, reduce pain, and enable a safe return to sports, work and everyday activities.",
   },
   {
     label: "Evaluation",
-    title: "Personalized Bone Block Reconstruction for Complex Shoulder Injuries",
+    title: "Personalised Bone Block Reconstruction for Complex Shoulder Injuries",
     text: "Every patient with shoulder instability requires a comprehensive evaluation to determine the extent of bone loss and soft tissue injury. Our specialists use advanced imaging and clinical assessment to develop individualized treatment plans. The procedure transfers a small section of bone to the front of the shoulder socket, restoring stability and improving joint mechanics.",
   },
   {
     label: "Rehabilitation",
-    title: "Comprehensive Shoulder Stabilization with Expert Rehabilitation",
-    text: "Successful shoulder stabilization extends beyond surgery. Our multidisciplinary team provides complete care from diagnosis and surgical planning to rehabilitation and return-to-sport assessment, focused on restoring mobility, strength, flexibility and dynamic stability while protecting the repaired structures.",
+    title: "Comprehensive Shoulder Stabilisation with Expert Rehabilitation",
+    text: "Successful shoulder stabilisation extends beyond surgery. Our multidisciplinary team provides complete care from diagnosis and surgical planning to rehabilitation and return-to-sport assessment, focused on restoring mobility, strength, flexibility and dynamic stability while protecting the repaired structures.",
   },
 ];
 
@@ -37,11 +37,11 @@ const understandingPanels = [
     question: "Why is the Latarjet procedure done?",
     points: [
       "Treats recurrent dislocations with bone loss",
-      "Used when earlier stabilization surgery has failed",
+      "Used when earlier stabilisation surgery has failed",
       "Restores bone anatomy and joint stability",
     ],
     answer:
-      "The Latarjet procedure treats recurrent shoulder dislocations associated with significant bone loss or failed previous stabilization surgery. When the shoulder socket loses bone, soft tissue repairs alone may not provide sufficient stability. The procedure restores the bony anatomy, improves joint stability, reduces the risk of recurrent dislocations, and protects the shoulder from further damage.",
+      "The Latarjet procedure treats recurrent shoulder dislocations associated with significant bone loss or failed previous stabilisation surgery. When the shoulder socket loses bone, soft tissue repairs alone may not provide sufficient stability. The procedure restores the bony anatomy, improves joint stability, reduces the risk of recurrent dislocations, and protects the shoulder from further damage.",
   },
   {
     short: "When it's advised",
@@ -71,10 +71,10 @@ const understandingPanels = [
     points: [
       "A small piece of coracoid bone is transferred",
       "Placed at the front of the socket where bone is lost",
-      "Secured with specialized fixation, then structured rehab",
+      "Secured with specialised fixation, then structured rehab",
     ],
     answer:
-      "The procedure involves transferring a small piece of the coracoid bone, along with its attached tendon, to the front of the shoulder socket where bone loss has occurred. The graft is secured with specialized fixation techniques to increase socket stability, followed by a structured rehabilitation programme to restore strength and function safely.",
+      "The procedure involves transferring a small piece of the coracoid bone, along with its attached tendon, to the front of the shoulder socket where bone loss has occurred. The graft is secured with specialised fixation techniques to increase socket stability, followed by a structured rehabilitation programme to restore strength and function safely.",
   },
 ];
 
@@ -185,14 +185,14 @@ export default function ShoulderArthroscopyLatarjet() {
             <div className="latarjet-hero__content">
               <p className="latarjet-kicker latarjet-kicker--gold">Core Sports Medicine Surgery</p>
               <h1 id="latarjet-title">
-                Shoulder Arthroscopy <span>— Latarjet / Bone Block</span>
+                Latarjet Procedure
               </h1>
               <p className="latarjet-hero__lead">
                 Advanced shoulder reconstruction for complex instability and significant bone loss.
               </p>
               <div className="latarjet-hero__actions">
                 <button type="button" className="latarjet-button latarjet-button--gold" onClick={() => window.location.assign("/contact")}>
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button type="button" className="latarjet-button latarjet-button--outline" onClick={() => scrollToSection("latarjet-understanding")}>
                   Understand the Procedure
@@ -312,14 +312,14 @@ export default function ShoulderArthroscopyLatarjet() {
             <div className="latarjet-cta__card">
               <div className="latarjet-cta__text">
                 <p className="latarjet-kicker latarjet-kicker--gold">Expert care starts here</p>
-                <h2 id="latarjet-cta-title">Ready to discuss shoulder stabilization surgery?</h2>
+                <h2 id="latarjet-cta-title">Ready to discuss shoulder stabilisation surgery?</h2>
                 <p className="latarjet-cta__loc">
                   <MapPin size={18} aria-hidden="true" />
                   Consult the ESMI team at Excelcare Hospital, Banashankari, Bengaluru.
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

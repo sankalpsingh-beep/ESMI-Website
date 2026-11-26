@@ -22,7 +22,7 @@ const overviewCards = [
   {
     label: "Joint preservation",
     title: "Preserve healthy meniscus whenever possible",
-    text: "Each tear is assessed individually. When feasible, the team prioritizes meniscus repair to preserve this natural shock absorber. If a tear cannot be repaired, partial meniscectomy removes only the damaged portion while retaining as much healthy tissue as possible.",
+    text: "Each tear is assessed individually. When feasible, the team prioritises meniscus repair to preserve this natural shock absorber. If a tear cannot be repaired, partial meniscectomy removes only the damaged portion while retaining as much healthy tissue as possible.",
   },
   {
     label: "Rehabilitation",
@@ -77,11 +77,11 @@ const understandingPanels = [
     question: "How is arthroscopic meniscus surgery performed?",
     points: [
       "A high-definition camera enters through small incisions",
-      "Repair uses specialized fixation devices",
+      "Repair uses specialised fixation devices",
       "Meniscectomy trims only the damaged portion",
     ],
     answer:
-      "The surgeon uses an arthroscope and specialized instruments through small keyhole incisions. Based on the type and location of the tear, the meniscus is repaired with fixation devices or the damaged portion is removed with a partial meniscectomy. This minimally invasive approach allows targeted treatment while limiting surgical trauma.",
+      "The surgeon uses an arthroscope and specialised instruments through small keyhole incisions. Based on the type and location of the tear, the meniscus is repaired with fixation devices or the damaged portion is removed with a partial meniscectomy. This minimally invasive approach allows targeted treatment while limiting surgical trauma.",
   },
 ];
 
@@ -203,7 +203,7 @@ export default function MeniscusSurgery() {
           <div className="latarjet-shell latarjet-hero__grid">
             <div className="latarjet-hero__content">
               <p className="latarjet-kicker latarjet-kicker--gold">Core Sports Medicine Surgery</p>
-              <h1 id="meniscus-title"><span>Meniscus Surgery — Repair and Partial Meniscectomy</span></h1>
+              <h1 id="meniscus-title"><span>Meniscus Repair</span></h1>
               <p className="latarjet-hero__lead">
                 Joint-preserving arthroscopic surgery to relieve knee symptoms and restore function.
               </p>
@@ -213,7 +213,7 @@ export default function MeniscusSurgery() {
                   className="latarjet-button latarjet-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -242,7 +242,7 @@ export default function MeniscusSurgery() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">The ESMI approach</p>
-              <h2 id="meniscus-overview-title">Personalized treatment with joint preservation in mind.</h2>
+              <h2 id="meniscus-overview-title">Personalised treatment with joint preservation in mind.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -343,7 +343,7 @@ export default function MeniscusSurgery() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

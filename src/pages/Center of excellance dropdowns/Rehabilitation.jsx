@@ -23,15 +23,15 @@ const heroImage = "/images/esmi-rehabilitation.png";
 
 const introPoints = [
   {
-    title: "Comprehensive Sports Rehabilitation for Faster Recovery",
-    text: "Recovering from an injury requires more than rest—it requires expert rehabilitation. Every rehabilitation plan at ESMI is personalized and supervised by experienced sports physiotherapists working closely with orthopaedic surgeons for the best possible outcomes.",
+    title: "Rehab led by sports physiotherapists",
+    text: "Recovering from an injury requires more than rest—it requires expert rehabilitation. Every rehabilitation plan at ESMI is personalised and supervised by experienced sports physiotherapists working closely with orthopaedic surgeons for the best possible outcomes.",
   },
   {
-    title: "Advanced Performance Rehabilitation for Athletes and Active Individuals",
+    title: "Built for athletes and active people",
     text: "Whether recovering from surgery, managing a sports injury, or improving athletic performance, our team uses evidence-based techniques and advanced technology—strength training, movement analysis, functional testing, sports taping and sport-specific rehabilitation—to help patients regain confidence and prevent re-injury.",
   },
   {
-    title: "Personalized Rehabilitation Programs for Every Stage of Recovery",
+    title: "A plan for every stage",
     text: "Rehabilitation begins even before surgery and continues until you return to your desired activity level, with prehabilitation, post-operative physiotherapy, return-to-sport assessments, movement screening, nutrition guidance and performance conditioning under one integrated plan.",
   },
 ];
@@ -41,48 +41,48 @@ const programs = [
     icon: Activity,
     key: "sports-physio",
     title: "Sports Physiotherapy",
-    subtitle: "Specialized rehabilitation restoring movement, strength, and athletic performance",
+    subtitle: "Specialised rehabilitation restoring movement, strength and athletic performance",
     points: [
-      "Sports-trained physiotherapists delivering personalized rehabilitation for every patient",
-      "Advanced rehabilitation using force plates and isokinetic strength testing",
-      "Surgeon and physiotherapist coordinated care throughout complete recovery journey",
-      "Sport-specific rehabilitation improving performance and preventing recurrent injuries",
+      "Sports-trained physiotherapists",
+      "Force plates and isokinetic dynamometry",
+      "Surgeon and physiotherapist coordination",
+      "Sport-specific rehabilitation",
     ],
   },
   {
     icon: Bone,
     key: "post-surgical",
     title: "Post-Surgical Rehabilitation",
-    subtitle: "Structured recovery programs promoting faster healing after orthopaedic surgery",
+    subtitle: "Structured recovery programmes promoting faster healing after orthopaedic surgery",
     points: [
-      "Personalized ACL rehabilitation restoring knee stability and confident movement",
-      "Meniscus repair rehabilitation supporting safe recovery and joint preservation",
-      "Comprehensive rotator cuff rehabilitation improving shoulder strength and mobility",
-      "Cartilage restoration rehabilitation enhancing long-term joint health and function",
-      "Shoulder stabilization programs enabling safe return to sports activities",
+      "Personalised ACL rehabilitation",
+      "Meniscus repair rehabilitation",
+      "Rotator cuff rehabilitation",
+      "Cartilage restoration rehabilitation",
+      "Shoulder stabilisation programmes",
     ],
   },
   {
     icon: ClipboardCheck,
     key: "prehabilitation",
-    title: "Prehabilitation Programs",
-    subtitle: "Pre-surgical conditioning improving strength, recovery, and surgical outcomes",
+    title: "Prehabilitation",
+    subtitle: "Pre-surgical conditioning improving strength, recovery and surgical outcomes",
     points: [
-      "Pre-operative strengthening improving recovery after orthopaedic surgical procedures",
-      "Personalized conditioning reducing complications and enhancing surgical outcomes",
-      "Improving flexibility, endurance, and muscle strength before planned surgery",
-      "Functional exercise programs preparing patients for successful rehabilitation",
+      "Pre-operative strengthening",
+      "Personalised conditioning",
+      "Flexibility and muscle strength before surgery",
+      "Functional exercise programmes",
     ],
   },
   {
     icon: Bandage,
     key: "sports-taping",
     title: "Sports Taping",
-    subtitle: "Professional taping techniques supporting joints, muscles, and sports performance",
+    subtitle: "Professional taping techniques supporting joints, muscles and sports performance",
     points: [
       "Kinesiology taping reducing pain while improving functional movement patterns",
       "Athletic rigid taping providing enhanced joint stability during activities",
-      "McConnell taping improving patellar alignment and knee function effectively",
+      "McConnell taping for kneecap pain",
       "Sports taping supporting injury prevention and confident athletic participation",
     ],
   },
@@ -93,8 +93,8 @@ const programs = [
     subtitle: "Objective performance testing ensuring safe return to competitive sports",
     points: [
       "Comprehensive strength testing before returning to competitive sporting activities",
-      "Hop tests evaluating balance, stability, and lower limb function",
-      "Sport-specific performance assessment minimizing future injury and reinjury risk",
+      "Hop tests evaluating balance, stability and lower limb function",
+      "Sport-specific performance assessment minimising future injury and reinjury risk",
       "Evidence-based return-to-play clearance following injury or surgery",
     ],
   },
@@ -102,10 +102,10 @@ const programs = [
     icon: ScanSearch,
     key: "movement-screening",
     title: "Movement Screening",
-    subtitle: "Functional movement analysis identifying risks and optimizing athletic performance",
+    subtitle: "Functional movement analysis identifying risks and optimising athletic performance",
     points: [
       "Functional Movement Screen identifying injury risks before symptoms develop",
-      "Personalized movement correction improving performance and reducing injury risks",
+      "Personalised movement correction improving performance and reducing injury risks",
       "SFMA assessment evaluating movement limitations causing persistent musculoskeletal pain",
       "Early identification of biomechanical deficits affecting athletic performance",
     ],
@@ -117,8 +117,8 @@ const programs = [
     subtitle: "Comprehensive health assessments ensuring safe participation in competitive sports",
     points: [
       "Pre-participation screening identifying hidden musculoskeletal and cardiac concerns",
-      "Comprehensive athlete evaluations supporting safe sports participation confidently",
-      "Customized screening programs for schools, clubs, and competitive athletes",
+      "Pre-season screening for teams and schools",
+      "Customised screening programmes for schools, clubs and competitive athletes",
       "Early risk assessment helping prevent sports-related injuries effectively",
     ],
   },
@@ -126,33 +126,33 @@ const programs = [
     icon: Dumbbell,
     key: "strength-conditioning",
     title: "Strength & Conditioning",
-    subtitle: "Performance-focused training improving strength, endurance, and injury prevention",
+    subtitle: "Performance-focused training improving strength, endurance and injury prevention",
     points: [
       "Individualized strength training improving athletic performance and resilience",
-      "Conditioning programs enhancing speed, agility, balance, and coordination",
+      "Conditioning programmes enhancing speed, agility, balance and coordination",
       "Performance-focused rehabilitation supporting successful return to competitive sports",
-      "Progressive exercise plans reducing reinjury while maximizing physical performance",
+      "Progressive exercise plans reducing reinjury while maximising physical performance",
     ],
   },
   {
     icon: Apple,
     key: "sports-nutrition",
     title: "Sports Nutrition Consultation",
-    subtitle: "Personalized nutrition plans supporting recovery, healing, and athletic performance",
+    subtitle: "Personalised nutrition plans supporting recovery, healing and athletic performance",
     points: [
       "Dietitian-guided nutrition supporting injury recovery and tissue healing",
-      "Personalized meal plans improving energy, strength, and sports performance",
+      "Personalised meal plans improving energy, strength and sports performance",
       "Evidence-based dietary guidance for active individuals and competitive athletes",
-      "Nutrition strategies optimizing recovery before and after surgical procedures",
+      "Nutrition strategies optimising recovery before and after surgical procedures",
     ],
   },
   {
     icon: HeartPulse,
     key: "functional-medicine",
     title: "Functional Medicine Consultation",
-    subtitle: "Holistic medical care optimizing recovery, health, and long-term performance",
+    subtitle: "Holistic medical care optimising recovery, health and long-term performance",
     points: [
-      "Personalized consultations addressing chronic inflammation and recovery challenges",
+      "Personalised consultations addressing chronic inflammation and recovery challenges",
       "Comprehensive hormonal and metabolic health optimization for active individuals",
       "Gut health assessment supporting improved recovery and athletic performance",
       "Integrative care promoting long-term wellness and performance longevity",
@@ -192,15 +192,14 @@ function Rehabilitation() {
 
           <div className="rehab-shell rehab-hero__grid">
             <div className="rehab-hero__content">
-              <p className="rehab-kicker">Center of Excellence</p>
+              <p className="rehab-kicker">ESMI CENTRE OF EXCELLENCE</p>
               <h1 id="rehab-title">
                 Rehabilitation &amp;
                 <span> Performance.</span>
               </h1>
               <p className="rehab-hero__lead">
-                Personalized rehabilitation and performance programs
-                restoring strength, movement and confidence for athletes and
-                active individuals.
+                Supervised rehabilitation that takes you from injury or surgery
+                back to full training, with objective testing at each stage.
               </p>
 
               <div className="rehab-hero__actions">
@@ -209,7 +208,7 @@ function Rehabilitation() {
                   className="rehab-button rehab-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment
+                  Book a consultation
                   <ArrowRight size={19} aria-hidden="true" />
                 </button>
                 <button
@@ -217,7 +216,7 @@ function Rehabilitation() {
                   className="rehab-button rehab-button--outline"
                   onClick={() => scrollToSection("rehab-programs")}
                 >
-                  View Programs
+                  View programmes
                 </button>
               </div>
             </div>
@@ -298,8 +297,8 @@ function Rehabilitation() {
         <section className="rehab-programs" id="rehab-programs" aria-labelledby="programs-title">
           <div className="rehab-shell">
             <div className="rehab-section-heading rehab-section-heading--light">
-              <p className="rehab-kicker">Our programs</p>
-              <h2 id="programs-title">Complete rehabilitation and performance care.</h2>
+              <p className="rehab-kicker">Rehabilitation and performance</p>
+              <h2 id="programs-title">Our programmes</h2>
             </div>
 
             <div className="rehab-programs__grid">
@@ -362,7 +361,7 @@ function Rehabilitation() {
               </p>
             </div>
             <a className="rehab-button rehab-button--gold" href="/contact">
-              Request Appointment
+              Book a consultation
               <ArrowRight size={19} aria-hidden="true" />
             </a>
           </div>

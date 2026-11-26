@@ -1,7 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600;700&display=swap");
 
 * {
   box-sizing: border-box;
+}
+
+:root {
+  --esmi-teal: #036467;
+  --esmi-gold: #d0a44c;
+  --esmi-cream: #f8f8f4;
+  --esmi-navy: #0f2438;
 }
 
 html {
@@ -12,8 +19,8 @@ body {
   margin: 0;
   min-width: 320px;
   background: #ffffff;
-  color: #111827;
-  font-family: "Montserrat", sans-serif;
+  color: #0f2438;
+  font-family: "DM Sans", sans-serif;
 }
 
 h1,
@@ -22,7 +29,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Montserrat", sans-serif !important;
+  font-family: "Instrument Serif", serif !important;
   font-weight: 700 !important;
 }
 

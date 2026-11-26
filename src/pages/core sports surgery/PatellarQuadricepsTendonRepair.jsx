@@ -15,13 +15,13 @@ const overviewCards = [
   },
   {
     label: "Surgical planning",
-    title: "Expert Tendon Repair with Personalized Rehabilitation",
+    title: "Expert Tendon Repair with Personalised Rehabilitation",
     text: "Successful tendon repair requires precise surgical reconstruction and a carefully planned rehabilitation programme. Our sports medicine specialists evaluate the extent of tendon injury, tissue quality, and functional demands before selecting the most appropriate repair technique. Depending on the injury, treatment may involve primary tendon repair, augmented repair, or tendon reconstruction. Combined with progressive physiotherapy and muscle strengthening, our goal is to restore full knee extension, improve mobility, and help patients safely return to daily activities and sports.",
   },
   {
     label: "Rehabilitation",
     title: "Comprehensive Care for Tendon Injuries and Sports Trauma",
-    text: "At ESMI, tendon repair is delivered through a multidisciplinary approach that combines accurate diagnosis, advanced surgical techniques, evidence-based rehabilitation, and long-term functional assessment. Structured physiotherapy focuses on restoring knee movement, rebuilding quadriceps strength, improving balance, and preventing re-injury. Our personalized recovery programmes help patients regain confidence, restore normal walking mechanics, and safely return to work, recreational activities, and competitive sports.",
+    text: "At ESMI, tendon repair is delivered through a multidisciplinary approach that combines accurate diagnosis, advanced surgical techniques, evidence-based rehabilitation, and long-term functional assessment. Structured physiotherapy focuses on restoring knee movement, rebuilding quadriceps strength, improving balance, and preventing re-injury. Our personalised recovery programmes help patients regain confidence, restore normal walking mechanics, and safely return to work, recreational activities, and competitive sports.",
   },
 ];
 
@@ -64,18 +64,18 @@ const understandingPanels = [
       "Support a guided return to work, recreation, and sport",
     ],
     answer:
-      "Tendon repair restores knee strength, improves stability, and enables patients to regain normal movement and function. Modern surgical techniques reduce the risk of persistent weakness, improve tendon healing, and enhance long-term knee performance. Combined with structured rehabilitation, the procedure helps patients safely return to work, recreational activities, and sports while minimizing the risk of future complications.",
+      "Tendon repair restores knee strength, improves stability, and enables patients to regain normal movement and function. Modern surgical techniques reduce the risk of persistent weakness, improve tendon healing, and enhance long-term knee performance. Combined with structured rehabilitation, the procedure helps patients safely return to work, recreational activities, and sports while minimising the risk of future complications.",
   },
   {
     short: "How it's done",
     question: "How is patellar and quadriceps tendon repair performed?",
     points: [
       "The torn tendon is reattached to the kneecap or nearby bone",
-      "High-strength sutures and specialized fixation secure the repair",
+      "High-strength sutures and specialised fixation secure the repair",
       "Primary repair, augmentation, or reconstruction may be used",
     ],
     answer:
-      "The procedure involves reattaching the torn tendon securely to the kneecap or surrounding bone using high-strength sutures and specialized fixation techniques. Depending on the injury, primary repair, augmented repair, or tendon reconstruction may be performed to restore tendon integrity and knee function. Following surgery, a structured rehabilitation programme is initiated to protect the repair while gradually restoring movement and strength.",
+      "The procedure involves reattaching the torn tendon securely to the kneecap or surrounding bone using high-strength sutures and specialised fixation techniques. Depending on the injury, primary repair, augmented repair, or tendon reconstruction may be performed to restore tendon integrity and knee function. Following surgery, a structured rehabilitation programme is initiated to protect the repair while gradually restoring movement and strength.",
   },
 ];
 
@@ -193,7 +193,7 @@ export default function PatellarQuadricepsTendonRepair() {
               </p>
               <div className="latarjet-hero__actions">
                 <button type="button" className="latarjet-button latarjet-button--gold" onClick={() => window.location.assign("/contact")}>
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button type="button" className="latarjet-button latarjet-button--outline" onClick={() => scrollToSection("latarjet-understanding")}>
                   Understand the Procedure
@@ -220,7 +220,7 @@ export default function PatellarQuadricepsTendonRepair() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">Knee tendon repair</p>
-              <h2 id="latarjet-overview-title">Personalized care from diagnosis through return to activity.</h2>
+              <h2 id="latarjet-overview-title">Personalised care from diagnosis through return to activity.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -321,7 +321,7 @@ export default function PatellarQuadricepsTendonRepair() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

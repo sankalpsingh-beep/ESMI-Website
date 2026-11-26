@@ -20,14 +20,14 @@ const overviewCards = [
     text: "The rotator cuff is a group of muscles and tendons that stabilize the shoulder and support smooth arm movement. Tears can result from sports injuries, repetitive overhead activity, trauma, or age-related degeneration, causing pain, weakness, and limited function. ESMI performs arthroscopic repair for partial- and full-thickness tears using modern fixation techniques.",
   },
   {
-    label: "Personalized care",
+    label: "Personalised care",
     title: "A repair plan based on your shoulder and goals",
     text: "The shoulder team evaluates the tear size, tendon quality, muscle strength, activity level, and functional needs before recommending surgery. Arthroscopic repair reattaches the torn tendon to its natural attachment, aiming to improve shoulder mechanics, strength, mobility, and long-term function.",
   },
   {
     label: "Rehabilitation",
     title: "Comprehensive care through tendon healing",
-    text: "Care may include diagnosis, advanced imaging, minimally invasive surgery, physiotherapy, and a return-to-activity programme. Personalized rehabilitation restores flexibility, strength, stability, and movement while protecting the repaired tendon as it heals.",
+    text: "Care may include diagnosis, advanced imaging, minimally invasive surgery, physiotherapy, and a return-to-activity programme. Personalised rehabilitation restores flexibility, strength, stability, and movement while protecting the repaired tendon as it heals.",
   },
 ];
 
@@ -81,7 +81,7 @@ const understandingPanels = [
       "Suture anchors and modern fixation secure the repair",
     ],
     answer:
-      "An arthroscope and specialized instruments are inserted through small incisions around the shoulder. The torn tendon is carefully mobilized and reattached to bone using suture anchors and modern fixation techniques. When indicated, associated problems such as bone spurs or biceps tendon disorders may also be addressed during the same procedure.",
+      "An arthroscope and specialised instruments are inserted through small incisions around the shoulder. The torn tendon is carefully mobilized and reattached to bone using suture anchors and modern fixation techniques. When indicated, associated problems such as bone spurs or biceps tendon disorders may also be addressed during the same procedure.",
   },
 ];
 
@@ -203,7 +203,7 @@ export default function RotatorCuffRepair() {
           <div className="latarjet-shell latarjet-hero__grid">
             <div className="latarjet-hero__content">
               <p className="latarjet-kicker latarjet-kicker--gold">Core Sports Medicine Surgery</p>
-              <h1 id="rotator-cuff-title"><span>Rotator Cuff Repair — Arthroscopic</span></h1>
+              <h1 id="rotator-cuff-title"><span>Arthroscopic Rotator Cuff Repair</span></h1>
               <p className="latarjet-hero__lead">
                 Arthroscopic tendon repair to relieve pain and restore shoulder strength and mobility.
               </p>
@@ -213,7 +213,7 @@ export default function RotatorCuffRepair() {
                   className="latarjet-button latarjet-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -242,7 +242,7 @@ export default function RotatorCuffRepair() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">The ESMI approach</p>
-              <h2 id="rotator-cuff-overview-title">Personalized care for shoulder strength and movement.</h2>
+              <h2 id="rotator-cuff-overview-title">Personalised care for shoulder strength and movement.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -343,7 +343,7 @@ export default function RotatorCuffRepair() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

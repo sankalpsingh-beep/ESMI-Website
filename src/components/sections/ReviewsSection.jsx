@@ -7,7 +7,7 @@ const reviews = [
     id: 1,
     name: "Siddu MB",
     initials: "SM",
-    text: "Had an excellent experience at Excelcare Hospital for my ACL treatment under Dr. Bharath. The doctor is highly skilled and reassuring. The support staff and nurses were very helpful, and the overall hospital coordination was great. The discharge and insurance process was handled quickly without any delays. I highly recommend Dr. Bharath and Excelcare Hospital Bangalore for orthopedic care.",
+    text: "Had an excellent experience at Excelcare Hospital for my ACL treatment under Dr. Bharath. The doctor is highly skilled and reassuring. The support staff and nurses were very helpful, and the overall hospital coordination was great. The discharge and insurance process was handled quickly without any delays. I highly recommend Dr. Bharath and     Excelcare Hospital Bengaluru for orthopaedic care.",
     url: "https://share.google/hFcLB5CsZDsF3TtrT",
   },
   {
@@ -71,7 +71,7 @@ function ReviewsSection() {
           <div>
             <span>Patient stories</span>
             <h2>
-              Trusted care. <em>Real recoveries.</em>
+              In our patients’ words
             </h2>
           </div>
 
@@ -93,7 +93,7 @@ function ReviewsSection() {
           <article className="reviews-feature">
             <img
               src="/images/reviews/esmi-sports-recovery.png"
-              alt="Athlete receiving guided sports rehabilitation at ESMI"
+              alt="Patient recovery and sports rehabilitation at ESMI"
             />
 
             <div className="reviews-feature-shade" />
@@ -105,8 +105,7 @@ function ReviewsSection() {
 
             <div className="reviews-feature-copy">
               <Quote size={24} aria-hidden="true" />
-              <h3>Helping people return stronger.</h3>
-              <p>Specialist care from treatment through recovery.</p>
+              <h3>Back to the sport you love.</h3>
             </div>
           </article>
 

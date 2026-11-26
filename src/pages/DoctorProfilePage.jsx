@@ -30,11 +30,7 @@ function DoctorProfilePage() {
 
   const profile = doctor.profile;
   const expertise = profile?.areasOfFocus || profile?.specialties || [];
-  const isStaticExpertise = [
-    "/team/dr-kavana-acharya",
-    "/team/dr-prajna-poonacha",
-    "/team/dr-sathya-vamsi-krishna",
-  ].includes(doctor.href);
+  const isStaticExpertise = true;
 
   function renderAccordionHeading(icon, eyebrow, title) {
     const Icon = icon;
@@ -64,7 +60,7 @@ function DoctorProfilePage() {
         <section className="doctor-profile-hero">
           <div className="doctor-profile-container">
             <Link className="doctor-profile-back" to="/team">
-              <ArrowLeft size={17} /> Back to doctors
+              <ArrowLeft size={17} /> Back to team
             </Link>
             <article className="doctor-profile-layout">
               <div className="doctor-profile-photo">
@@ -78,7 +74,7 @@ function DoctorProfilePage() {
               <div className="doctor-profile-copy">
                 <span className="doctor-profile-eyebrow">
                   <BriefcaseBusiness size={14} />
-                  {profile?.title || "ESMI Specialist"}
+                  {profile?.title || "ESMI specialist"}
                 </span>
                 <h1>{doctor.name}</h1>
                 {profile?.credentials?.length > 0 && (
@@ -131,7 +127,7 @@ function DoctorProfilePage() {
                     )}
                     {!profile.opdTime && profile.license && profile.license !== "NA" && (
                       <div>
-                        <span>License number</span>
+                        <span>Licence number</span>
                         <strong>
                           {profile.licenseAuthority
                             ? `${profile.licenseAuthority} — ${profile.license}`
@@ -147,11 +143,11 @@ function DoctorProfilePage() {
                       className="doctor-profile-appointment"
                       href="/contact"
                     >
-                      Request Appointment <ArrowRight size={18} />
+                      Book a consultation <ArrowRight size={18} />
                     </a>
                   ) : (
                     <Link className="doctor-profile-appointment" to="/contact">
-                      <CalendarDays size={18} /> Request Appointment
+                      <CalendarDays size={18} /> Book a consultation
                     </Link>
                   )}
                 </div>
@@ -222,7 +218,7 @@ function DoctorProfilePage() {
 
           {(profile?.achievements?.length > 0 || profile?.philosophy) && (
             <details className="doctor-profile-accordion">
-              {renderAccordionHeading(Award, "Professional recognition", "Achievements & Medical Philosophy")}
+              {renderAccordionHeading(Award, "Professional recognition", "Achievements & Care Approach")}
               <div className="doctor-profile-accordion-content">
                 {profile.philosophy && (
                   <blockquote className="doctor-profile-philosophy">
@@ -250,7 +246,7 @@ function DoctorProfilePage() {
 
           {(profile?.opdTime || profile?.consultation || profile?.languages?.length > 0 || profile?.location) && (
             <details className="doctor-profile-accordion">
-              {renderAccordionHeading(Video, "Consultation", "Consultation Information")}
+              {renderAccordionHeading(Video, "Consultation", "Clinic timings")}
               <div className="doctor-profile-accordion-content">
                 <div className="doctor-profile-consultation-grid">
                   {profile.opdTime && (
@@ -281,7 +277,7 @@ function DoctorProfilePage() {
             </div>
             <div className="doctor-profile-cta-actions">
               <a className="doctor-profile-appointment" href="/contact">
-                Request Appointment <ArrowRight size={18} />
+                Book a consultation <ArrowRight size={18} />
               </a>
               <a className="doctor-profile-call" href={`tel:${profile.hospitalPhone.replace(/\D/g, "")}`}>
                 <Phone size={17} /> Call Hospital
@@ -296,4 +292,3 @@ function DoctorProfilePage() {
 }
 
 export default DoctorProfilePage;
-

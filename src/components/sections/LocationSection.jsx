@@ -25,9 +25,8 @@ function LocationSection() {
           </div>
 
           <p>
-            ESMI is located inside Excelcare Hospital in Banashankari,
-            Bengaluru, with convenient access for patients across South
-            Bengaluru.
+            ESMI is inside Excelcare Hospital, Banashankari II Stage, a short
+            drive from Jayanagar, JP Nagar and Basavanagudi in South Bengaluru.
           </p>
         </header>
 
@@ -63,9 +62,8 @@ function LocationSection() {
               <div>
                 <span>Address</span>
                 <p>
-                  Excelcare Hospital, 3/2, 27th Cross, near Excelcare
-                  Hospital, Banashankari 2nd Stage, Bengaluru – 560070,
-                  Karnataka.
+                  Excelcare Hospital, #3/2, 27th Cross, Monotype Road,
+                  Banashankari II Stage, Bengaluru 560070, Karnataka
                 </p>
               </div>
             </article>
@@ -124,7 +122,7 @@ function LocationSection() {
                 href="/contact"
               >
                 <CalendarDays size={18} />
-                Request Appointment
+                Book a consultation
               </a>
             </div>
           </div>

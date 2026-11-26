@@ -16,15 +16,15 @@ import "../../styles/center of excellence/CoreSportsMedicineSurgery.css";
 const heroImage = "/images/core-sports-surgery-hero.png";
 const introPoints = [
   {
-    title: "Advanced Sports Medicine Surgery for Faster Recovery",
-    text: "At ESMI – Excelcare Sports Medicine Institute, we provide advanced sports medicine surgery to help patients recover from sports injuries, ligament tears, cartilage damage, and joint instability. Our experienced orthopaedic surgeons use minimally invasive arthroscopic surgery to treat knee, shoulder, hip, elbow and ankle conditions with greater precision, less pain and faster recovery.",
+    title: "Smaller incisions, earlier movement",
+    text: "At ESMI – Excelcare Sports Medicine Institute, we provide advanced sports medicine surgery to help patients recover from sports injuries, ligament tears, cartilage damage, and joint instability. Our experienced orthopaedic surgeons use minimally invasive arthroscopic surgery to treat knee, shoulder, hip, elbow and ankle conditions through small incisions, which usually means less pain after surgery and an earlier start to rehabilitation.",
   },
   {
-    title: "Comprehensive Arthroscopic Surgery for Sports Injuries",
+    title: "Every major joint covered",
     text: "We offer complete treatment for a wide range of sports injuries, including ACL reconstruction, PCL reconstruction, meniscus repair, cartilage restoration, shoulder arthroscopy, rotator cuff repair, hip arthroscopy, ankle arthroscopy and multi-ligament knee reconstruction. Every treatment plan is personalised based on your injury, age, activity level and lifestyle.",
   },
   {
-    title: "Personalised Sports Injury Care from Diagnosis to Rehabilitation",
+    title: "One team from diagnosis to rehab",
     text: "Successful recovery requires more than just surgery. Supported by modern imaging, physiotherapy and evidence-based rehabilitation protocols, we help patients regain strength, improve mobility and return to an active, pain-free life with confidence.",
   },
 ];
@@ -32,52 +32,45 @@ const categories = [
   {
     icon: Bone,
     key: "knee",
-    title: "Knee Sports Medicine Surgery",
-    subtitle:
-      "Advanced arthroscopic knee surgery restoring stability, mobility and long-term function",
+    title: "Knee",
     procedures: [
-      "Advanced ACL reconstruction restoring knee stability and athletic performance",
-      "Arthroscopic PCL reconstruction for stable, pain-free knee movement",
-      "Synthetic ACL reconstruction preserving anatomy with faster recovery potential",
-      "Meniscus preservation through advanced repair and partial meniscectomy techniques",
-      "Comprehensive treatment for complex multi-ligament knee injuries",
-      "Meniscus transplantation restoring cushioning in damaged knee joints",
-      "Cartilage restoration promoting joint preservation and improved knee function",
-      "Osteotomy correcting alignment and preserving natural knee function",
+      "Advanced ACL reconstruction",
+      "Arthroscopic PCL reconstruction",
+      "ACL reconstruction with synthetic augmentation",
+      "Meniscus repair and partial meniscectomy",
+      "Complex multi-ligament knee injury treatment",
+      "Meniscus transplantation",
+      "Cartilage restoration",
+      "Alignment osteotomy",
     ],
   },
   {
     icon: Dumbbell,
     key: "shoulder",
-    title: "Shoulder Sports Medicine Surgery",
-    subtitle:
-      "Advanced shoulder procedures restoring strength, stability, movement and athletic performance",
+    title: "Shoulder",
     procedures: [
-      "Arthroscopic Bankart repair restoring shoulder stability after recurrent dislocations",
-      "Latarjet procedure treating complex shoulder instability with bone loss",
-      "Arthroscopic rotator cuff repair relieving pain and restoring movement",
-      "AC joint reconstruction restoring shoulder alignment and stability effectively",
-      "SLAP repair and biceps tenodesis improving shoulder function significantly",
+      "Bankart repair for recurrent shoulder dislocation",
+      "Latarjet procedure",
+      "Arthroscopic rotator cuff repair",
+      "AC joint reconstruction",
+      "SLAP repair and biceps tenodesis",
     ],
   },
   {
     icon: Target,
     key: "hip",
-    title: "Hip Arthroscopy & Preservation Surgery",
-    subtitle:
-      "Minimally invasive hip procedures improving mobility, comfort and joint function",
+    title: "Hip",
     procedures: [
-      "Hip arthroscopy treating painful hip conditions with minimal incisions",
-      "FAI surgery improving hip movement and reducing chronic pain",
-      "Cam and pincer correction improving hip mechanics and mobility",
-      "Labral repair restoring hip stability and protecting joint cartilage",
+      "Hip arthroscopy",
+      "Femoroacetabular impingement surgery",
+      "Cam and pincer correction",
+      "Labral repair",
     ],
   },
   {
     icon: Activity,
     key: "elbow",
-    title: "Elbow Arthroscopy & Sports Injury Surgery",
-    subtitle: "Precision elbow surgery relieving pain and restoring functional movement",
+    title: "Elbow",
     procedures: [
       "Loose body removal improving joint movement and reducing discomfort",
       "Arthroscopic elbow surgery treating pain with minimally invasive techniques",
@@ -89,11 +82,10 @@ const categories = [
   {
     icon: Footprints,
     key: "ankle",
-    title: "Ankle Arthroscopy & Sports Surgery",
-    subtitle: "Advanced ankle procedures restoring stability, mobility and confident movement",
+    title: "Foot & Ankle",
     procedures: [
       "Arthroscopic ankle surgery relieving pain and improving joint mobility",
-      "Anterior impingement treatment restoring smooth ankle movement comfortably",
+      "Anterior ankle impingement",
       "OCD talus treatment preserving cartilage and ankle joint function",
       "Brostrom reconstruction restoring stability after chronic ankle ligament injuries",
     ],
@@ -102,10 +94,9 @@ const categories = [
     icon: Baby,
     key: "paediatric",
     title: "Paediatric Sports Orthopaedics",
-    subtitle: "Specialized sports injury care for growing bones and young athletes",
     procedures: [
       "Growth-friendly ACL reconstruction protecting developing bones during surgery",
-      "Specialized treatment for sports injuries affecting growing children safely",
+      "Sports injuries in children and adolescents",
       "Comprehensive management of Osgood-Schlatter disease in active adolescents",
       "Expert care for Sinding-Larsen-Johansson syndrome and related conditions",
       "Treatment for apophyseal injuries supporting healthy skeletal development",
@@ -151,15 +142,17 @@ export default function CoreSportsMedicineSurgery() {
           <div className="core-surgery-hero__glow core-surgery-hero__glow--two" />
           <div className="core-surgery-shell core-surgery-hero__grid">
             <div className="core-surgery-hero__content">
-              <p className="core-surgery-kicker">Center of Excellence</p>
+              <p className="core-surgery-kicker">Centre of Excellence</p>
               <h1 id="core-surgery-title">
-                Core Sports Medicine
-                <span> Surgery.</span>
+                Sports Medicine Surgery
               </h1>
               <p className="core-surgery-hero__lead">
-                Advanced arthroscopic sports surgery restoring mobility,
-                stability and peak athletic performance across the knee,
-                shoulder, hip, elbow and ankle.
+                Keyhole surgery for sports injuries of the knee, shoulder, hip,
+                elbow and ankle, planned around your return to activity.
+              </p>
+              <p className="core-surgery-hero__lead">
+                Surgery is recommended only when it offers a clear clinical
+                benefit.
               </p>
               <div className="core-surgery-hero__actions">
                 <button
@@ -167,7 +160,7 @@ export default function CoreSportsMedicineSurgery() {
                   className="core-surgery-button core-surgery-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment
+                  Book a consultation
                   <ArrowRight size={19} aria-hidden="true" />
                 </button>
                 <button
@@ -186,7 +179,7 @@ export default function CoreSportsMedicineSurgery() {
             <div className="core-surgery-section-heading">
               <p className="core-surgery-kicker core-surgery-kicker--teal">Why ESMI</p>
               <h2 id="core-surgery-intro-title">
-                Precision surgery focused at rapid recovery
+                Precision surgery focused on rapid recovery
               </h2>
             </div>
             <div className="core-surgery-intro__experience">
@@ -248,11 +241,11 @@ export default function CoreSportsMedicineSurgery() {
         >
           <div className="core-surgery-shell">
             <div className="core-surgery-section-heading core-surgery-section-heading--light">
-              <p className="core-surgery-kicker">Procedures by joint</p>
-              <h2 id="categories-title">Comprehensive arthroscopic surgery.</h2>
+              <p className="core-surgery-kicker">Sports medicine surgery</p>
+              <h2 id="categories-title">Procedures by joint</h2>
             </div>
             <div className="core-surgery-categories__grid">
-              {categories.map(({ icon: Icon, key, title, subtitle, procedures }) => {
+              {categories.map(({ icon: Icon, key, title, procedures }) => {
                 const isExpanded = Boolean(expanded[key]);
                 const collapsedCount = isMobile
                   ? MOBILE_VISIBLE_COUNT
@@ -267,7 +260,6 @@ export default function CoreSportsMedicineSurgery() {
                       <Icon size={26} strokeWidth={1.7} aria-hidden="true" />
                       <div>
                         <h3>{title}</h3>
-                        <p>{subtitle}</p>
                       </div>
                     </div>
                     <ul className="core-surgery-category-card__list">
@@ -303,14 +295,14 @@ export default function CoreSportsMedicineSurgery() {
           <div className="core-surgery-shell core-surgery-cta__inner">
             <div>
               <p className="core-surgery-kicker">Expert care starts here</p>
-              <h2 id="core-surgery-cta-title">Ready to move forward?</h2>
+              <h2 id="core-surgery-cta-title">Not sure if you need surgery? Ask us.</h2>
               <p>
                 Consult the ESMI team at Excelcare Hospital, Banashankari,
                 Bengaluru.
               </p>
             </div>
             <a className="core-surgery-button core-surgery-button--gold" href="/contact">
-              Request Appointment
+              Book a consultation
               <ArrowRight size={19} aria-hidden="true" />
             </a>
           </div>

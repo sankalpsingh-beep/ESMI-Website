@@ -20,7 +20,7 @@ const overviewCards = [
     text: "Elbow arthroscopy uses small keyhole incisions to diagnose and treat conditions such as sports injuries, loose bodies, cartilage damage, posterior impingement, and persistent pain. ESMI performs arthroscopy for loose body removal, posterior impingement, OCD lesions, and resistant tennis or golfer's elbow.",
   },
   {
-    label: "Personalized care",
+    label: "Personalised care",
     title: "Treatment based on the source of your symptoms",
     text: "Clinical assessment and imaging help identify the underlying problem. Depending on the condition, arthroscopy may address cartilage injuries, remove loose fragments, manage impingement, or treat chronic tendon disorders while preserving healthy joint structures.",
   },
@@ -81,7 +81,7 @@ const understandingPanels = [
       "Impingement and selected tendon problems may be addressed",
     ],
     answer:
-      "The surgeon examines the elbow joint using an arthroscope and specialized instruments inserted through small keyhole incisions. Treatment may include removing loose bodies, repairing cartilage damage, relieving impingement, or addressing chronic tendon pathology. The minimally invasive approach provides visualization while limiting surgical trauma.",
+      "The surgeon examines the elbow joint using an arthroscope and specialised instruments inserted through small keyhole incisions. Treatment may include removing loose bodies, repairing cartilage damage, relieving impingement, or addressing chronic tendon pathology. The minimally invasive approach provides visualization while limiting surgical trauma.",
   },
 ];
 
@@ -213,7 +213,7 @@ export default function ElbowArthroscopy() {
                   className="latarjet-button latarjet-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -242,7 +242,7 @@ export default function ElbowArthroscopy() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">The ESMI approach</p>
-              <h2 id="elbow-overview-title">Personalized care for elbow pain and restricted movement.</h2>
+              <h2 id="elbow-overview-title">Personalised care for elbow pain and restricted movement.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -343,7 +343,7 @@ export default function ElbowArthroscopy() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

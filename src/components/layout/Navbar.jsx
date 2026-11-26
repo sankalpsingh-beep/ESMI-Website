@@ -13,7 +13,11 @@ import {
   X,
 } from "lucide-react";
 
-import { LOCATION_MAP_URL, navigationItems } from "../../data/navigation";
+import {
+  LOCATION_MAP_URL,
+  navigationItems,
+  surgeryItems,
+} from "../../data/navigation";
 import "../../styles/navbar.css";
 
 const centreOfExcellencePages = {
@@ -46,20 +50,20 @@ const centreOfExcellenceItems = Object.entries(
 // Any procedure not listed here still falls back to the general
 // /core-sports-medicine-surgery overview page.
 const coreSportsSurgeryPages = {
-  "Shoulder Arthroscopy — Latarjet / Bone Block":
+  "Latarjet Procedure":
     "/shoulder-arthroscopy-latarjet-bone-block",
   "AC Joint Reconstruction": "/ac-joint-reconstruction",
   "SLAP Repair & Biceps Tenodesis": "/slap-repair-biceps-tenodesis",
-  "Rotator Cuff Repair — Arthroscopic": "/rotator-cuff-repair-arthroscopic",
-  "Osteotomy Around the Knee (HTO / DFO)": "/osteotomy-around-the-knee-hto-dfo",
-  "Meniscus Surgery — Repair and Partial Meniscectomy": "/meniscus-surgery-repair-partial-meniscectomy",
+  "Arthroscopic Rotator Cuff Repair": "/rotator-cuff-repair-arthroscopic",
+  "Knee Realignment Osteotomy (HTO / DFO)": "/osteotomy-around-the-knee-hto-dfo",
+  "Meniscus Repair": "/meniscus-surgery-repair-partial-meniscectomy",
   "Ankle Arthroscopy": "/ankle-arthroscopy",
   "Elbow Arthroscopy": "/elbow-arthroscopy",
   "Hip Arthroscopy": "/hip-arthroscopy",
-  "ACL Reconstruction — Arthroscopic": "/acl-reconstruction-arthroscopic",
-  "Shoulder Arthroscopy — Bankart Repair": "/shoulder-arthroscopy-bankart-repair",
+  "Arthroscopic ACL Reconstruction": "/acl-reconstruction-arthroscopic",
+  "Bankart Repair (Shoulder Dislocation)": "/shoulder-arthroscopy-bankart-repair",
   "Patellar & Quadriceps Tendon Repair": "/patellar-quadriceps-tendon-repair",
-  "Patellofemoral Stabilisation — MPFL Reconstruction": "/patellofemoral-stabilisation-mpfl-reconstruction",
+  "MPFL Reconstruction (Kneecap Dislocation)": "/patellofemoral-stabilisation-mpfl-reconstruction",
   "Cartilage Restoration": "/cartilage-restoration",
   "Meniscus Transplant (Allograft)": "/meniscus-transplant-allograft",
   "Multi-ligament Knee Reconstruction": "/multi-ligament-knee-reconstruction",
@@ -87,23 +91,6 @@ function isCoreSportsSurgery(item) {
     item.dropdown === "surgeries";
 }
 
-const coreSportsSurgeryItems = [
-  "Shoulder Arthroscopy — Latarjet / Bone Block",
-  "AC Joint Reconstruction",
-  "SLAP Repair & Biceps Tenodesis",
-  "Rotator Cuff Repair — Arthroscopic",
-  "Osteotomy Around the Knee (HTO / DFO)",
-  "Meniscus Surgery — Repair and Partial Meniscectomy",
-  "Ankle Arthroscopy",
-  "Elbow Arthroscopy",
-  "Hip Arthroscopy",
-  "ACL Reconstruction — Arthroscopic",
-  "Shoulder Arthroscopy — Bankart Repair",
-  "Patellar & Quadriceps Tendon Repair",
-  "Patellofemoral Stabilisation — MPFL Reconstruction",
-  "Cartilage Restoration",
-];
-
 const visibleNavigationItems = navigationItems.filter(({ label }) =>
   !["testimonial", "location"].includes(String(label || "").trim().toLowerCase())
 );
@@ -116,7 +103,7 @@ function getDropdownItems(item) {
       ? item.children
       : [];
   if (isCoreSportsSurgery(item)) {
-    return suppliedItems.length ? suppliedItems : coreSportsSurgeryItems;
+    return suppliedItems.length ? suppliedItems : surgeryItems;
   }
   return suppliedItems;
 }
@@ -400,10 +387,10 @@ function Navbar() {
               </a>
 
               <a
-                href="tel:6362496493"
+                href="tel:+916362496493"
                 className="esmi-call-button"
                 aria-label="Call ESMI"
-                title="Call 6362496493"
+                title="Call +916362496493"
               >
                 <Phone size={17} strokeWidth={1.9} />
               </a>
@@ -413,7 +400,7 @@ function Navbar() {
                 className="esmi-appointment-button"
                 onClick={() => navigate("/contact")}
               >
-                Request Appointment
+                Book a consultation
               </button>
             </div>
 
@@ -431,7 +418,7 @@ function Navbar() {
               </a>
 
               <a
-                href="tel:6362496493"
+                href="tel:+916362496493"
                 className="esmi-mobile-call-button"
                 aria-label="Call ESMI"
               >
@@ -585,7 +572,7 @@ function Navbar() {
               })}
 
               <div className="esmi-mobile-contact">
-                <a href="tel:6362496493">
+                <a href="tel:+916362496493">
                   <Phone size={18} />
                   <span>6362496493</span>
                 </a>
@@ -599,7 +586,7 @@ function Navbar() {
                   type="button"
                   onClick={() => navigate("/contact")}
                 >
-                  Request Appointment
+                  Book a consultation
                 </button>
               </div>
             </div>

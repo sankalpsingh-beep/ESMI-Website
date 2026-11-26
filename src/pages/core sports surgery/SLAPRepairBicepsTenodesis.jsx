@@ -20,14 +20,14 @@ const overviewCards = [
     text: "SLAP (superior labrum anterior to posterior) tears and biceps tendon injuries can cause shoulder pain, especially in athletes, overhead workers, and active people. Repetitive overhead movement, sports trauma, falls, or shoulder instability may contribute. ESMI offers arthroscopic SLAP repair and biceps tenodesis to relieve pain and restore shoulder function.",
   },
   {
-    label: "Personalized care",
+    label: "Personalised care",
     title: "The right procedure for your shoulder",
     text: "The shoulder team evaluates the injury, age, activity level, occupation, and functional needs before recommending treatment. Depending on the condition, care may involve repairing the labrum or repositioning the damaged biceps tendon with tenodesis. The aim is to restore shoulder stability, strength, and long-term function.",
   },
   {
     label: "Rehabilitation",
     title: "A supported path from surgery to activity",
-    text: "Treatment combines assessment and imaging with arthroscopic surgery when appropriate, personalized physiotherapy, and progressive rehabilitation. The programme focuses on mobility, strength, flexibility, and function while protecting healing tissues, with follow-up to guide a safe return to work and sport.",
+    text: "Treatment combines assessment and imaging with arthroscopic surgery when appropriate, personalised physiotherapy, and progressive rehabilitation. The programme focuses on mobility, strength, flexibility, and function while protecting healing tissues, with follow-up to guide a safe return to work and sport.",
   },
 ];
 
@@ -81,7 +81,7 @@ const understandingPanels = [
       "Tenodesis reattaches the biceps tendon to the upper arm bone",
     ],
     answer:
-      "The procedure is performed arthroscopically using a high-definition camera and specialized instruments. For SLAP repair, the torn labrum is reattached to the shoulder socket using suture anchors. For biceps tenodesis, the damaged tendon is released from its original attachment and secured to the upper arm bone to relieve pain while preserving strength and function.",
+      "The procedure is performed arthroscopically using a high-definition camera and specialised instruments. For SLAP repair, the torn labrum is reattached to the shoulder socket using suture anchors. For biceps tenodesis, the damaged tendon is released from its original attachment and secured to the upper arm bone to relieve pain while preserving strength and function.",
   },
 ];
 
@@ -213,7 +213,7 @@ export default function SLAPRepairBicepsTenodesis() {
                   className="latarjet-button latarjet-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -242,7 +242,7 @@ export default function SLAPRepairBicepsTenodesis() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">The ESMI approach</p>
-              <h2 id="slap-overview-title">Personalized care for labral and biceps injuries.</h2>
+              <h2 id="slap-overview-title">Personalised care for labral and biceps injuries.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -343,7 +343,7 @@ export default function SLAPRepairBicepsTenodesis() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

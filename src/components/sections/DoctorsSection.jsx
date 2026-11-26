@@ -3,6 +3,16 @@ import { ArrowUpRight } from "lucide-react";
 import { doctors } from "../../data/doctors";
 import "../../styles/doctors.css";
 
+const teamCardSpecialties = {
+  "/team/dr-barath-suresh": "Knee, Shoulder & Hip",
+  "/team/dr-akshay-dhanda": "Arthroscopy & Orthopaedics",
+  "/team/dr-shekar-mudramaiah": "Foot & Ankle",
+  "/team/prajna-poonacha": "Sports",
+  "/team/dr-sathya-vamsi-krishna": "Hand & Upper Limb",
+  "/team/kavana-acharya": "Sports Science",
+  "/team/gopakumar": "Physiotherapy & Sports Science",
+};
+
 function DoctorsSection() {
   const [selectedTeamType, setSelectedTeamType] = useState("doctors");
   const teamMembers = doctors.filter((doctor) =>
@@ -59,7 +69,7 @@ function DoctorsSection() {
                 </div>
 
                 <div className="doctor-details">
-                  <span>ESMI specialist</span>
+                  <span>{teamCardSpecialties[doctor.href] || doctor.role}</span>
                   <h3>{doctor.name}</h3>
                   <p>{doctor.role}</p>
 

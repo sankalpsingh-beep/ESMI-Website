@@ -21,7 +21,7 @@ const overviewCards = [
   {
     label: "Rehabilitation",
     title: "Comprehensive Meniscus Preservation for Long-Term Knee Health",
-    text: "At ESMI, meniscus transplantation is performed as part of a comprehensive knee preservation programme. Our multidisciplinary team combines advanced imaging, precise surgical planning, cartilage evaluation, alignment correction when required, and personalized rehabilitation to maximize outcomes. Through evidence-based rehabilitation and functional recovery programmes, we help patients regain mobility, improve knee function, delay joint degeneration, and safely return to an active lifestyle while protecting their natural knee for the future.",
+    text: "At ESMI, meniscus transplantation is performed as part of a comprehensive knee preservation programme. Our multidisciplinary team combines advanced imaging, precise surgical planning, cartilage evaluation, alignment correction when required, and personalised rehabilitation to maximize outcomes. Through evidence-based rehabilitation and functional recovery programmes, we help patients regain mobility, improve knee function, delay joint degeneration, and safely return to an active lifestyle while protecting their natural knee for the future.",
   },
 ];
 
@@ -64,7 +64,7 @@ const understandingPanels = [
       "Help preserve long-term knee function and joint health",
     ],
     answer:
-      "Meniscus transplantation restores the knee's natural shock-absorbing function, reduces joint pain, improves stability, and protects the articular cartilage from excessive loading. The procedure may delay the progression of osteoarthritis, enhance mobility, and improve quality of life. Combined with personalized rehabilitation, it allows appropriately selected patients to return to recreational activities while preserving long-term knee function and joint health.",
+      "Meniscus transplantation restores the knee's natural shock-absorbing function, reduces joint pain, improves stability, and protects the articular cartilage from excessive loading. The procedure may delay the progression of osteoarthritis, enhance mobility, and improve quality of life. Combined with personalised rehabilitation, it allows appropriately selected patients to return to recreational activities while preserving long-term knee function and joint health.",
   },
   {
     short: "How it's done",
@@ -75,7 +75,7 @@ const understandingPanels = [
       "Other joint-preserving procedures may be combined if needed",
     ],
     answer:
-      "The procedure is performed arthroscopically using specialized instruments through small keyhole incisions. A carefully size-matched donor meniscus (allograft) is prepared and precisely positioned within the knee joint before being secured using advanced fixation techniques. If necessary, associated procedures such as cartilage restoration, osteotomy, or ligament reconstruction may be performed simultaneously to optimize long-term outcomes and joint preservation.",
+      "The procedure is performed arthroscopically using specialised instruments through small keyhole incisions. A carefully size-matched donor meniscus (allograft) is prepared and precisely positioned within the knee joint before being secured using advanced fixation techniques. If necessary, associated procedures such as cartilage restoration, osteotomy, or ligament reconstruction may be performed simultaneously to optimize long-term outcomes and joint preservation.",
   },
 ];
 
@@ -193,7 +193,7 @@ export default function MeniscusTransplantAllograft() {
               </p>
               <div className="latarjet-hero__actions">
                 <button type="button" className="latarjet-button latarjet-button--gold" onClick={() => window.location.assign("/contact")}>
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button type="button" className="latarjet-button latarjet-button--outline" onClick={() => scrollToSection("latarjet-understanding")}>
                   Understand the Procedure
@@ -220,7 +220,7 @@ export default function MeniscusTransplantAllograft() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">Meniscus and joint preservation</p>
-              <h2 id="latarjet-overview-title">Personalized care from diagnosis through return to activity.</h2>
+              <h2 id="latarjet-overview-title">Personalised care from diagnosis through return to activity.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -321,7 +321,7 @@ export default function MeniscusTransplantAllograft() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

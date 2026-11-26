@@ -1,6 +1,6 @@
 .latarjet-page{
   --teal:#0D8182;--teal-light:#289697;--teal-soft:#edf7f6;
-  --gold:#D7B56D;--gold-deep:#b79142;--gold-soft:#faf4e7;
+  --gold:#D0A44C;--gold-deep:#b79142;--gold-soft:#faf4e7;
   --ink:#15383d;--muted:#587176;--cream:#f8fcfc;--border:rgba(13,129,130,.16);
   --shadow:0 18px 45px rgba(16,73,77,.11);
   font-family:inherit;color:var(--ink);background:#fff;line-height:1.65;overflow-x:hidden}

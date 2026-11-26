@@ -20,14 +20,14 @@ const overviewCards = [
     text: "Ankle arthroscopy uses small keyhole incisions to diagnose and treat problems such as sports injuries, impingement, cartilage damage, chronic instability, and persistent pain. ESMI offers arthroscopy for anterior impingement, osteochondral defects of the talus, and chronic ankle instability, including arthroscopic Broström reconstruction.",
   },
   {
-    label: "Personalized care",
+    label: "Personalised care",
     title: "Treatment guided by your symptoms and imaging",
     text: "The sports medicine team evaluates symptoms, examination findings, and imaging to identify the cause of pain or instability. Depending on the condition, arthroscopy may address cartilage injury, inflamed tissue, loose fragments, impingement, or damaged ligaments.",
   },
   {
     label: "Rehabilitation",
     title: "Rebuilding balance, stability, and movement",
-    text: "Care continues after surgery with personalized physiotherapy and return-to-sport rehabilitation. Recovery focuses on ankle mobility, muscle strength, balance, proprioception, and walking mechanics while helping reduce the risk of recurrent sprains.",
+    text: "Care continues after surgery with personalised physiotherapy and return-to-sport rehabilitation. Recovery focuses on ankle mobility, muscle strength, balance, proprioception, and walking mechanics while helping reduce the risk of recurrent sprains.",
   },
 ];
 
@@ -70,7 +70,7 @@ const understandingPanels = [
       "Supports a guided return to work and sport",
     ],
     answer:
-      "Ankle arthroscopy uses small incisions and can limit soft tissue damage. Depending on the condition, treatment may relieve pain, restore stability, improve mobility, and support joint function while preserving healthy tissue. Personalized rehabilitation helps patients progress toward work and sport.",
+      "Ankle arthroscopy uses small incisions and can limit soft tissue damage. Depending on the condition, treatment may relieve pain, restore stability, improve mobility, and support joint function while preserving healthy tissue. Personalised rehabilitation helps patients progress toward work and sport.",
   },
   {
     short: "How it's done",
@@ -78,10 +78,10 @@ const understandingPanels = [
     points: [
       "A camera and instruments enter through small incisions",
       "The surgeon treats the identified joint problem",
-      "Ligament stabilization may be added when indicated",
+      "Ligament stabilisation may be added when indicated",
     ],
     answer:
-      "The surgeon examines the ankle joint with an arthroscope and specialized instruments inserted through small keyhole incisions. Depending on the condition, damaged tissue or loose fragments may be removed, cartilage lesions treated, impingement relieved, or damaged ligaments reconstructed, including with a Broström procedure when indicated.",
+      "The surgeon examines the ankle joint with an arthroscope and specialised instruments inserted through small keyhole incisions. Depending on the condition, damaged tissue or loose fragments may be removed, cartilage lesions treated, impingement relieved, or damaged ligaments reconstructed, including with a Broström procedure when indicated.",
   },
 ];
 
@@ -213,7 +213,7 @@ export default function AnkleArthroscopy() {
                   className="latarjet-button latarjet-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -242,7 +242,7 @@ export default function AnkleArthroscopy() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">The ESMI approach</p>
-              <h2 id="ankle-overview-title">Personalized care for ankle pain and instability.</h2>
+              <h2 id="ankle-overview-title">Personalised care for ankle pain and instability.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -343,7 +343,7 @@ export default function AnkleArthroscopy() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

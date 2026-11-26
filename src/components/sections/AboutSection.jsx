@@ -6,7 +6,7 @@ import {
   Users,
 } from "lucide-react";
 
-import aboutBackground from "../../assets/Home/Hero/Untitled design (4).png";
+import aboutBackground from "../../assets/Home/Hero/Untitled design (4).webp";
 import "../../styles/about.css";
 
 const statistics = [
@@ -37,15 +37,15 @@ const statistics = [
 ];
 
 const expertise = [
-  "Advanced Arthroscopy",
+  "Arthroscopy",
   "Joint Preservation",
   "Orthobiologics",
   "Sports Rehabilitation",
 ];
 
 function AboutSection() {
-  function scrollToCentres() {
-    document.getElementById("centres")?.scrollIntoView({
+  function scrollToTeam() {
+    document.getElementById("team")?.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
@@ -59,7 +59,7 @@ function AboutSection() {
 
           <img
             src={aboutBackground}
-            alt="ESMI sports medicine and rehabilitation"
+            alt="Sports physiotherapy and rehabilitation at ESMI"
             className="about-background-image"
           />
 
@@ -74,17 +74,14 @@ function AboutSection() {
             </div>
 
             <h2 className="about-title">
-              Sports Medicine.
-              <br />
-              Joint Preservation.
-              <br />
-              <span>Stronger Recovery.</span>
+              Repair. Rejuvenate. Recover.
             </h2>
 
             <p className="about-introduction">
-              ESMI is a dedicated Centre of Excellence for Sports
-              Medicine, Arthroscopy, Orthobiologics and Athletic
-              Rehabilitation at Excelcare Hospital, Banashankari.
+              ESMI is the sports medicine unit of Excelcare Hospital, a 100-bed
+              NABH-accredited hospital in Banashankari, Bengaluru. Surgeons,
+              sports physiotherapists and a sports scientist work as one team,
+              from your first consultation to your return to play.
             </p>
 
             <p className="about-description">
@@ -110,9 +107,9 @@ function AboutSection() {
             <button
               type="button"
               className="about-button"
-              onClick={scrollToCentres}
+              onClick={scrollToTeam}
             >
-              Explore Our Expertise
+              Meet the team
               <ArrowUpRight size={17} />
             </button>
           </div>

@@ -1,14 +1,26 @@
 import { useState } from "react";
 import { Mail, MapPin, MessageSquareText, Send } from "lucide-react";
-import { doctors, doctorSpecialties } from "../../data/doctors";
+import { doctors } from "../../data/doctors";
+import { LOCATION_MAP_URL } from "../../data/navigation";
 import "../../styles/contact.css";
 
 const appointmentTimes = [
-  "10:00 AM - 12:00 PM",
-  "12:00 PM - 02:00 PM",
-  "02:00 PM - 04:00 PM",
-  "04:00 PM - 06:00 PM",
+  "09:00 AM - 11:00 AM",
+  "11:00 AM - 01:00 PM",
+  "01:00 PM - 03:00 PM",
+  "03:00 PM - 05:00 PM",
   "Emergency / Earliest Available",
+];
+
+const departments = [
+  "Sports injury",
+  "Hip",
+  "Knee",
+  "Shoulder",
+  "Hand & Wrist",
+  "Foot & Ankle",
+  "Physiotherapy",
+  "Rehabilitation",
 ];
 
 const sources = [
@@ -33,6 +45,7 @@ const initialFormState = {
   preferredTime: "",
   source: "",
   message: "",
+  consent: false,
 };
 
 function ContactSection() {
@@ -40,11 +53,12 @@ function ContactSection() {
   const [submissionStatus, setSubmissionStatus] = useState("idle");
 
   function handleChange(event) {
-    const { name, value } = event.target;
+    const { name, value, checked, type } = event.target;
+    const nextValue = type === "checkbox" ? checked : value;
 
     setFormData((currentForm) => ({
       ...currentForm,
-      [name]: value,
+      [name]: nextValue,
     }));
 
     if (submissionStatus !== "idle") {
@@ -97,11 +111,11 @@ function ContactSection() {
           <div className="contact-copy">
             <span className="contact-eyebrow">Get in touch</span>
             <h2>
-              Speak with our <em>sports medicine team</em>
+              Book a <em>consultation</em>
             </h2>
             <p>
-              Whether you want help with a sports injury, a second opinion,
-              or a tailored treatment plan, we would be glad to hear from you.
+              Share a few details and our patient coordinator will call you
+              within one working day to confirm a time.
             </p>
 
             <div className="contact-details">
@@ -111,7 +125,10 @@ function ContactSection() {
                 </div>
                 <div>
                   <strong>Visit us</strong>
-                  <span>Excelcare Hospital, Banashankari, Bengaluru</span>
+                  <span>
+                    Excelcare Hospital, #3/2, 27th Cross, Monotype Road,
+                    Banashankari II Stage, Bengaluru 560070, Karnataka
+                  </span>
                 </div>
               </div>
 
@@ -130,8 +147,27 @@ function ContactSection() {
                   <MessageSquareText size={18} />
                 </div>
                 <div>
-                  <strong>Response time</strong>
-                  <span>We usually reply within one business day.</span>
+                  <strong>Call or WhatsApp</strong>
+                  <span>
+                    <a href="tel:+916362496493">+91 63624 96493</a>
+                    {" / "}
+                    <a href="https://wa.me/916362496493" target="_blank" rel="noreferrer">
+                      WhatsApp
+                    </a>
+                  </span>
+                </div>
+              </div>
+
+              <div className="contact-detail-item">
+                <div className="contact-detail-icon">
+                  <MapPin size={18} />
+                </div>
+                <div>
+                  <strong>Opening hours</strong>
+                  <span>Monday–Saturday 9:00 AM–5:00 PM; Sunday closed.</span>
+                  <a href={LOCATION_MAP_URL} target="_blank" rel="noreferrer">
+                    View on Google Maps
+                  </a>
                 </div>
               </div>
             </div>
@@ -139,7 +175,7 @@ function ContactSection() {
             <img
               className="contact-illustration"
               src="/images/services/core-surgery/Physiotherapy%20Treatment%20and%20Sports%20Recovery.png"
-              alt="A physiotherapist helping a patient with a knee injury"
+              alt="Sports physiotherapist guiding a patient through rehabilitation"
             />
           </div>
 
@@ -147,7 +183,7 @@ function ContactSection() {
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="contact-field">
                 <label htmlFor="name" className="contact-label">
-                  Patient Name <span className="contact-required">Required</span>
+                  Your name <span className="contact-required">Required</span>
                 </label>
                 <input
                   id="name"
@@ -156,7 +192,7 @@ function ContactSection() {
                   className="contact-input"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Enter patient name"
+                  placeholder="Your name"
                   required
                 />
               </div>
@@ -178,7 +214,7 @@ function ContactSection() {
 
               <div className="contact-field">
                 <label htmlFor="phone" className="contact-label">
-                  Mobile Number <span className="contact-required">Required</span>
+                  Mobile number <span className="contact-required">Required</span>
                 </label>
                 <input
                   id="phone"
@@ -195,7 +231,7 @@ function ContactSection() {
 
               <div className="contact-field">
                 <label htmlFor="department" className="contact-label">
-                  Preferred Department / Speciality <span className="contact-optional">Optional</span>
+                  What do you need help with? <span className="contact-optional">Optional</span>
                 </label>
                 <select
                   id="department"
@@ -204,16 +240,16 @@ function ContactSection() {
                   value={formData.department}
                   onChange={handleChange}
                 >
-                  <option value="">Select department / speciality (optional)</option>
-                  {doctorSpecialties.map((specialty) => (
-                    <option value={specialty} key={specialty}>{specialty}</option>
+                  <option value="">Choose an area (optional)</option>
+                  {departments.map((department) => (
+                    <option value={department} key={department}>{department}</option>
                   ))}
                 </select>
               </div>
 
               <div className="contact-field">
                 <label htmlFor="doctor" className="contact-label">
-                  Preferred Doctor <span className="contact-required">Required</span>
+                  Preferred doctor <span className="contact-optional">Optional</span>
                 </label>
                 <select
                   id="doctor"
@@ -221,9 +257,8 @@ function ContactSection() {
                   className="contact-input"
                   value={formData.doctor}
                   onChange={handleChange}
-                  required
                 >
-                  <option value="">Select a doctor</option>
+                  <option value="">No preference</option>
                   {doctors.map((doctor) => (
                     <option value={doctor.name} key={doctor.id}>{doctor.name}</option>
                   ))}
@@ -232,7 +267,7 @@ function ContactSection() {
 
               <div className="contact-field">
                 <label htmlFor="preferredDate" className="contact-label">
-                  Preferred Date <span className="contact-required">Required</span>
+                  Preferred date <span className="contact-optional">Optional</span>
                 </label>
                 <input
                   id="preferredDate"
@@ -241,13 +276,12 @@ function ContactSection() {
                   className="contact-input"
                   value={formData.preferredDate}
                   onChange={handleChange}
-                  required
                 />
               </div>
 
               <div className="contact-field">
                 <label htmlFor="preferredTime" className="contact-label">
-                  Preferred Time <span className="contact-required">Required</span>
+                  Preferred time <span className="contact-optional">Optional</span>
                 </label>
                 <select
                   id="preferredTime"
@@ -255,7 +289,6 @@ function ContactSection() {
                   className="contact-input"
                   value={formData.preferredTime}
                   onChange={handleChange}
-                  required
                 >
                   <option value="">Select preferred time</option>
                   {appointmentTimes.map((time) => <option value={time} key={time}>{time}</option>)}
@@ -264,7 +297,7 @@ function ContactSection() {
 
               <div className="contact-field">
                 <label htmlFor="source" className="contact-label">
-                  How did you hear about us? <span className="contact-required">Required</span>
+                  How did you hear about us? <span className="contact-optional">Optional</span>
                 </label>
                 <select
                   id="source"
@@ -272,7 +305,6 @@ function ContactSection() {
                   className="contact-input"
                   value={formData.source}
                   onChange={handleChange}
-                  required
                 >
                   <option value="">Select source</option>
                   {sources.map((source) => <option value={source} key={source}>{source}</option>)}
@@ -281,7 +313,7 @@ function ContactSection() {
 
               <div className="contact-field">
                 <label htmlFor="message" className="contact-label">
-                  Concern / Message
+                  What can we help with?
                 </label>
                 <textarea
                   id="message"
@@ -289,9 +321,27 @@ function ContactSection() {
                   className="contact-textarea"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell us about your concern (optional)"
+                  placeholder="A short description of your concern"
                 />
               </div>
+
+              <label className="contact-consent" htmlFor="consent">
+                <input
+                  id="consent"
+                  name="consent"
+                  type="checkbox"
+                  checked={formData.consent}
+                  onChange={handleChange}
+                  required
+                />
+                <span>
+                  I agree to be contacted by ESMI and to the{" "}
+                  <a href="/privacy-policy" target="_blank" rel="noreferrer">
+                    Privacy Policy
+                  </a>
+                  .
+                </span>
+              </label>
 
               <button
                 type="submit"
@@ -299,7 +349,7 @@ function ContactSection() {
                 disabled={submissionStatus === "sending"}
               >
                 <Send size={18} />
-                {submissionStatus === "sending" ? "Sending..." : "Send Message"}
+                {submissionStatus === "sending" ? "Sending..." : "Request a call back"}
               </button>
 
               {submissionStatus !== "idle" && submissionStatus !== "sending" && (
@@ -308,7 +358,7 @@ function ContactSection() {
                   role={submissionStatus === "error" ? "alert" : "status"}
                 >
                   {submissionStatus === "success"
-                    ? "Thanks for reaching out. Our team will get back to you soon."
+                    ? "Thank you. Your request has been sent. Our team will contact you by phone or WhatsApp."
                     : "We couldn't send your message. Please try again or contact us by email."}
                 </p>
               )}

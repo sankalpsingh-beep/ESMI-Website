@@ -203,7 +203,7 @@ export default function ACLReconstruction() {
           <div className="latarjet-shell latarjet-hero__grid">
             <div className="latarjet-hero__content">
               <p className="latarjet-kicker latarjet-kicker--gold">Core Sports Medicine Surgery</p>
-              <h1 id="acl-title"><span>ACL Reconstruction — Arthroscopic</span></h1>
+              <h1 id="acl-title"><span>Arthroscopic ACL Reconstruction</span></h1>
               <p className="latarjet-hero__lead">
                 Arthroscopic ligament reconstruction to restore knee stability and support a confident return to activity.
               </p>
@@ -213,7 +213,7 @@ export default function ACLReconstruction() {
                   className="latarjet-button latarjet-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -242,7 +242,7 @@ export default function ACLReconstruction() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">The ESMI approach</p>
-              <h2 id="acl-overview-title">Personalized ACL care from diagnosis to return to sport.</h2>
+              <h2 id="acl-overview-title">Personalised ACL care from diagnosis to return to sport.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -343,7 +343,7 @@ export default function ACLReconstruction() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

@@ -9,7 +9,7 @@
   height: clamp(520px, calc(100svh - 155px), 680px);
   min-height: 520px;
   overflow: hidden;
-  background: #0d8182;
+  background: #036467;
   font-family: "Montserrat", sans-serif;
 }
 
@@ -84,7 +84,7 @@
 
 .hero-eyebrow {
   margin: 0 0 9px;
-  color: #d7b56d;
+  color: #D0A44C;
   font-size: 0.73rem;
   font-weight: 700;
   line-height: 1.4;
@@ -136,8 +136,8 @@
 }
 
 .hero-primary-button {
-  border: 1px solid #d7b56d;
-  background: #d7b56d;
+  border: 1px solid #D0A44C;
+  background: #D0A44C;
   color: #143b3c;
 }
 
@@ -157,7 +157,7 @@
 .hero-secondary-button:hover {
   border-color: #ffffff;
   background: #ffffff;
-  color: #0d8182;
+  color: #036467;
   transform: translateY(-2px);
 }
 
@@ -187,7 +187,7 @@
   display: block;
   width: 105px;
   aspect-ratio: 1 / 1;
-  border: 2px solid #d7b56d;
+  border: 2px solid #D0A44C;
   border-radius: 10px;
   object-fit: cover;
   object-position: center;
@@ -212,7 +212,7 @@
 
 .hero-doctor-role {
   margin: 5px 0 8px;
-  color: #d7b56d;
+  color: #D0A44C;
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.4;
@@ -231,7 +231,7 @@
 }
 
 .hero-doctor-information li::marker {
-  color: #d7b56d;
+  color: #D0A44C;
 }
 
 .hero-arrow {
@@ -254,8 +254,8 @@
 }
 
 .hero-arrow:hover {
-  border-color: #d7b56d;
-  background: #0d8182;
+  border-color: #D0A44C;
+  background: #036467;
 }
 
 .hero-arrow-left {
@@ -290,8 +290,8 @@
 
 .hero-dot-active {
   width: 25px;
-  border-color: #d7b56d;
-  background: #d7b56d;
+  border-color: #D0A44C;
+  background: #D0A44C;
 }
 
 .hero-slide-counter {
@@ -436,7 +436,7 @@
   }
 
   .hero-content-inner:not(.hero-content-inner-doctors) h1 {
-    min-height: 4.48em;
+    min-height: 0;
   }
 
   .hero-description {
@@ -571,5 +571,4 @@
     transition: none;
   }
 }
-
 

@@ -19,7 +19,7 @@
 .doctors-eyebrow {
   display: block;
   margin-bottom: 13px;
-  color: #0d8182;
+  color: #036467;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -35,7 +35,7 @@
 }
 
 .doctors-heading h2 em {
-  color: #0d8182;
+  color: #036467;
   font-family: inherit;
   font-weight: 600;
 }
@@ -75,13 +75,13 @@
 }
 
 .doctors-type-toggle button.is-active {
-  background: #0d8182;
+  background: #036467;
   color: #ffffff;
   box-shadow: 0 2px 6px rgba(13, 129, 130, 0.2);
 }
 
 .doctors-type-toggle button:focus-visible {
-  outline: 2px solid #0d8182;
+  outline: 2px solid #036467;
   outline-offset: 2px;
 }
 
@@ -156,7 +156,7 @@
   bottom: 0;
   left: 0;
   height: 5px;
-  background: #d7b56d;
+  background: #D0A44C;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 360ms ease;
@@ -195,7 +195,7 @@
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.86);
-  color: #0d8182;
+  color: #036467;
   font-size: 10px;
   font-weight: 800;
   backdrop-filter: blur(8px);
@@ -209,7 +209,7 @@
 .doctor-details > span {
   display: block;
   margin-bottom: 8px;
-  color: #0d8182;
+  color: #036467;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -238,7 +238,7 @@
   align-items: center;
   gap: 7px;
   margin-top: 16px;
-  color: #0d8182;
+  color: #036467;
   font-size: 11px;
   font-weight: 800;
   text-decoration: none;
@@ -278,7 +278,7 @@
 }
 
 .doctors-progress strong {
-  color: #0d8182;
+  color: #036467;
   font-size: 14px;
 }
 
@@ -305,14 +305,14 @@
   border: 1px solid #d5dfde;
   border-radius: 50%;
   background: #ffffff;
-  color: #0d8182;
+  color: #036467;
   cursor: pointer;
   transition: 180ms ease;
 }
 
 .doctors-arrows button:hover {
-  border-color: #0d8182;
-  background: #0d8182;
+  border-color: #036467;
+  background: #036467;
   color: #ffffff;
   transform: translateY(-2px);
 }

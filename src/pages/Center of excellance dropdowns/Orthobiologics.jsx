@@ -16,20 +16,19 @@ import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import "../../styles/center of excellence/Orthobiologics.css";
 
-const heroImage = "/images/esmi-orthobiologics.png";
 const heroBackground = "/images/OrthobiologicsHERO.png";
 
 const introPoints = [
   {
-    title: "Advanced Orthobiologics & Regenerative Therapies for Natural Healing",
+    title: "What regenerative therapy is",
     text: "Orthobiologics and regenerative therapies use your body's natural healing potential to repair damaged tissues, reduce pain, and improve joint function. At ESMI, we offer advanced treatments including PRP, BMAC, Stem Cell Therapy, Hyaluronic Acid injections, and Prolotherapy to support recovery from sports injuries, tendon disorders, cartilage damage, and early osteoarthritis.",
   },
   {
-    title: "Personalised Regenerative Treatments for Joint Preservation and Recovery",
+    title: "Who it can help",
     text: "Not every orthopaedic condition requires surgery. Our regenerative medicine treatments are designed to stimulate natural tissue healing, reduce inflammation, and delay disease progression, with individualised treatment plans built on evidence-based biologic therapies.",
   },
   {
-    title: "Innovative Biologic Therapies for Better Healing and Long-Term Outcomes",
+    title: "How we decide",
     text: "Biologic therapies such as PRP and BMAC may also be used alongside procedures like rotator cuff repair, meniscus repair, and cartilage restoration to support tissue healing and optimise recovery, with less pain, improved function and greater confidence.",
   },
 ];
@@ -41,10 +40,10 @@ const treatments = [
     title: "Platelet-Rich Plasma (PRP) Therapy",
     subtitle: "Natural healing therapy using your body's own growth factors",
     points: [
-      "PRP injections for tendon and ligament injuries",
-      "PRP treatment for early osteoarthritis",
-      "PRP-assisted recovery after sports injuries",
-      "PRP therapy for muscle injuries",
+      "Tendon and ligament injuries",
+      "Early osteoarthritis",
+      "Sports injury recovery",
+      "Muscle injuries",
     ],
   },
   {
@@ -53,23 +52,23 @@ const treatments = [
     title: "Bone Marrow Aspirate Concentrate (BMAC)",
     subtitle: "Advanced regenerative treatment promoting cartilage and tissue healing",
     points: [
-      "BMAC for cartilage lesions",
-      "BMAC therapy for refractory tendinopathy",
-      "Autologous bone marrow concentrate injections",
-      "Regenerative treatment for difficult-to-heal injuries",
+      "Cartilage lesions",
+      "Refractory tendinopathy",
+      "Autologous bone marrow concentrate",
+      "Difficult-to-heal injuries",
     ],
   },
   {
     icon: Sparkles,
     key: "stem-cell",
-    title: "Stem Cell Therapy",
+    title: "Ciplostem (allogeneic stem cell therapy)",
     subtitle: "Regenerative medicine supporting tissue repair and joint preservation",
     points: [
       "Allogeneic stem cell therapy",
       "Autologous stem cell therapy",
-      "Stem cell treatment for cartilage damage",
-      "Stem cell treatment for tendon disorders",
-      "Stem cell therapy for osteoarthritis",
+      "Cartilage damage treatment",
+      "Tendon disorder treatment",
+      "Osteoarthritis treatment",
     ],
   },
   {
@@ -92,7 +91,7 @@ const treatments = [
     subtitle: "Targeted injections strengthening weakened ligaments and chronic tendon injuries",
     points: [
       "Prolotherapy for ligament laxity",
-      "Joint stabilization injections",
+      "Joint stabilisation injections",
       "Chronic tendon pain treatment",
       "Non-surgical regenerative pain management",
     ],
@@ -140,14 +139,14 @@ function Orthobiologics() {
 
           <div className="orthobio-shell orthobio-hero__grid">
             <div className="orthobio-hero__content">
-              <p className="orthobio-kicker">Center of Excellence</p>
+              <p className="orthobio-kicker">ESMI CENTRE OF EXCELLENCE</p>
               <h1 id="orthobio-title">
-                Orthobiologics &amp;
-                <span> Regenerative Therapies.</span>
+                Regenerative Therapies
               </h1>
               <p className="orthobio-hero__lead">
-                Innovative regenerative treatments promoting natural healing,
-                tissue repair and joint preservation.
+                PRP, BMAC and other injection therapies that support healing in
+                tendons, ligaments and cartilage, used where the evidence
+                supports them.
               </p>
 
               <div className="orthobio-hero__actions">
@@ -156,7 +155,7 @@ function Orthobiologics() {
                   type="button"
                   className="orthobio-button orthobio-button--gold"
                 >
-                  Request Appointment
+                  Book a consultation
                   <ArrowRight size={19} aria-hidden="true" />
                 </a>
                 <button
@@ -201,7 +200,7 @@ function Orthobiologics() {
           <div className="orthobio-shell">
             <div className="orthobio-section-heading orthobio-section-heading--light">
               <p className="orthobio-kicker">Our therapies</p>
-              <h2 id="treatments-title">Regenerative treatments we offer.</h2>
+              <h2 id="treatments-title">Therapies we offer</h2>
             </div>
 
             <div className="orthobio-treatments__grid">
@@ -255,14 +254,14 @@ function Orthobiologics() {
           <div className="orthobio-shell orthobio-cta__inner">
             <div>
               <p className="orthobio-kicker">Expert care starts here</p>
-              <h2 id="orthobio-cta-title">Ready to explore regenerative care?</h2>
+              <h2 id="orthobio-cta-title">Find out if regenerative therapy suits you</h2>
               <p>
                 Consult the ESMI team at Excelcare Hospital, Banashankari,
                 Bengaluru.
               </p>
             </div>
             <a className="orthobio-button orthobio-button--gold" href="/contact">
-              Request Appointment
+              Book a consultation
               <ArrowRight size={19} aria-hidden="true" />
             </a>
           </div>

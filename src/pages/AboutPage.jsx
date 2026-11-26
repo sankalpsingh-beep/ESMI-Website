@@ -115,7 +115,7 @@ function AboutESMI() {
                   className="about-button about-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment
+                  Book a consultation
                   <ArrowRight size={19} aria-hidden="true" />
                 </button>
                 <button
@@ -342,7 +342,7 @@ function AboutESMI() {
               </p>
             </div>
             <a className="about-button about-button--gold" href="/contact">
-              Request Appointment
+              Book a consultation
               <ArrowRight size={19} aria-hidden="true" />
             </a>
           </div>

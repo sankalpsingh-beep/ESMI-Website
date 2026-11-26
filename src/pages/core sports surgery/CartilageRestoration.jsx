@@ -11,17 +11,17 @@ const overviewCards = [
   {
     label: "Overview",
     title: "Advanced Cartilage Restoration for Long-Term Joint Preservation",
-    text: "Articular cartilage is the smooth protective tissue covering the ends of bones within a joint, allowing pain-free movement. Damage to this cartilage from sports injuries, trauma, or early arthritis can lead to persistent pain, swelling, stiffness, and reduced mobility. At ESMI – Excelcare Sports Medicine Institute, we offer advanced cartilage restoration procedures to repair damaged cartilage, preserve the natural joint, and delay joint replacement. Our personalized treatment approach helps patients regain mobility, reduce pain, and return safely to an active lifestyle. ESMI offers Microfracture, OATS (Osteochondral Autograft Transfer System), MACI, and biologic-augmented cartilage repair based on the defect and patient profile.",
+    text: "Articular cartilage is the smooth protective tissue covering the ends of bones within a joint, allowing pain-free movement. Damage to this cartilage from sports injuries, trauma, or early arthritis can lead to persistent pain, swelling, stiffness, and reduced mobility. At ESMI – Excelcare Sports Medicine Institute, we offer advanced cartilage restoration procedures to repair damaged cartilage, preserve the natural joint, and delay joint replacement. Our personalised treatment approach helps patients regain mobility, reduce pain, and return safely to an active lifestyle. ESMI offers Microfracture, OATS (Osteochondral Autograft Transfer System), MACI, and biologic-augmented cartilage repair based on the defect and patient profile.",
   },
   {
     label: "Surgical planning",
-    title: "Personalized Cartilage Repair Using Advanced Regenerative Techniques",
-    text: "Cartilage injuries require specialized treatment because cartilage has a limited natural ability to heal. Our sports medicine specialists carefully evaluate the size, location, and severity of the cartilage defect before recommending the most suitable procedure. Depending on individual needs, treatment may include microfracture surgery, osteochondral grafting (OATS), Matrix-Induced Autologous Chondrocyte Implantation (MACI), or biologic-enhanced cartilage repair. Every procedure is designed to restore joint function, improve mobility, and preserve healthy cartilage for long-term knee health.",
+    title: "Personalised Cartilage Repair Using Advanced Regenerative Techniques",
+    text: "Cartilage injuries require specialised treatment because cartilage has a limited natural ability to heal. Our sports medicine specialists carefully evaluate the size, location, and severity of the cartilage defect before recommending the most suitable procedure. Depending on individual needs, treatment may include microfracture surgery, osteochondral grafting (OATS), Matrix-Induced Autologous Chondrocyte Implantation (MACI), or biologic-enhanced cartilage repair. Every procedure is designed to restore joint function, improve mobility, and preserve healthy cartilage for long-term knee health.",
   },
   {
     label: "Rehabilitation",
     title: "Comprehensive Cartilage Preservation for Better Joint Function",
-    text: "Successful cartilage restoration involves more than surgery alone. At ESMI, our multidisciplinary team combines advanced imaging, arthroscopic surgery, regenerative therapies, personalized physiotherapy, and structured rehabilitation to maximize healing and recovery. We focus on restoring joint biomechanics, reducing pain, improving mobility, and preventing further cartilage deterioration. Through evidence-based rehabilitation and return-to-sport programmes, we help patients achieve long-lasting joint function while maintaining an active and healthy lifestyle.",
+    text: "Successful cartilage restoration involves more than surgery alone. At ESMI, our multidisciplinary team combines advanced imaging, arthroscopic surgery, regenerative therapies, personalised physiotherapy, and structured rehabilitation to maximize healing and recovery. We focus on restoring joint biomechanics, reducing pain, improving mobility, and preventing further cartilage deterioration. Through evidence-based rehabilitation and return-to-sport programmes, we help patients achieve long-lasting joint function while maintaining an active and healthy lifestyle.",
   },
 ];
 
@@ -64,7 +64,7 @@ const understandingPanels = [
       "Support return to activity with guided rehabilitation",
     ],
     answer:
-      "Cartilage restoration helps preserve the natural joint by repairing damaged cartilage before significant arthritis develops. It reduces pain, improves mobility, restores joint function, and enhances overall quality of life. Advanced regenerative techniques promote healthier cartilage repair while minimizing further joint deterioration. Combined with structured rehabilitation, these procedures enable many patients to safely return to work, recreational activities, and sports with improved confidence and long-term joint preservation.",
+      "Cartilage restoration helps preserve the natural joint by repairing damaged cartilage before significant arthritis develops. It reduces pain, improves mobility, restores joint function, and enhances overall quality of life. Advanced regenerative techniques promote healthier cartilage repair while minimising further joint deterioration. Combined with structured rehabilitation, these procedures enable many patients to safely return to work, recreational activities, and sports with improved confidence and long-term joint preservation.",
   },
   {
     short: "How it's done",
@@ -193,7 +193,7 @@ export default function CartilageRestoration() {
               </p>
               <div className="latarjet-hero__actions">
                 <button type="button" className="latarjet-button latarjet-button--gold" onClick={() => window.location.assign("/contact")}>
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button type="button" className="latarjet-button latarjet-button--outline" onClick={() => scrollToSection("latarjet-understanding")}>
                   Understand the Procedure
@@ -220,7 +220,7 @@ export default function CartilageRestoration() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">Joint preservation</p>
-              <h2 id="latarjet-overview-title">Personalized care from diagnosis through return to activity.</h2>
+              <h2 id="latarjet-overview-title">Personalised care from diagnosis through return to activity.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -271,7 +271,7 @@ export default function CartilageRestoration() {
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">Recovery after surgery</p>
               <h2 id="latarjet-recovery-title">Recovery After Cartilage Restoration</h2>
-              <p>Recovery following cartilage restoration is gradual and carefully supervised through a structured rehabilitation programme. Early recovery focuses on protecting the repaired cartilage while improving joint mobility and controlling swelling. Progressive strengthening, balance training, gait correction, and functional exercises are introduced as healing advances. Patients receive personalized rehabilitation and regular follow-up assessments to ensure optimal cartilage healing and a safe return to everyday activities and sports.</p>
+              <p>Recovery following cartilage restoration is gradual and carefully supervised through a structured rehabilitation programme. Early recovery focuses on protecting the repaired cartilage while improving joint mobility and controlling swelling. Progressive strengthening, balance training, gait correction, and functional exercises are introduced as healing advances. Patients receive personalised rehabilitation and regular follow-up assessments to ensure optimal cartilage healing and a safe return to everyday activities and sports.</p>
             </div>
 
             <ol className="latarjet-stepper" style={{ "--fill-n": phase / (recoveryPhases.length - 1) }}>
@@ -321,7 +321,7 @@ export default function CartilageRestoration() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

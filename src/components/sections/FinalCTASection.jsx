@@ -17,14 +17,13 @@ function FinalCTASection({ onBookAppointment }) {
           </h2>
 
           <p className="esmi-final-cta__description">
-            From specialist consultation and advanced diagnosis to surgery,
-            rehabilitation and return-to-sport care—ESMI supports every stage
-            of your recovery under one roof.
+            Tell us what happened. We will examine you, explain your options
+            and plan your recovery with you.
           </p>
 
           <div className="esmi-final-cta__actions">
             <button type="button" onClick={handleBookAppointment}>
-              Request Appointment
+              Book a consultation
             </button>
 
             <a href={LOCATION_DIRECTIONS_URL} target="_blank" rel="noreferrer">
@@ -37,8 +36,8 @@ function FinalCTASection({ onBookAppointment }) {
           <p className="esmi-final-cta__visit-label">Visit ESMI</p>
           <h3>Excelcare Sports Medicine Institute</h3>
           <p>
-            Excelcare Hospital, 3/2, 27th Cross, Banashankari 2nd Stage,
-            Bengaluru 560070
+            Excelcare Hospital, #3/2, 27th Cross, Monotype Road, Banashankari
+            II Stage, Bengaluru 560070, Karnataka
           </p>
 
           <div className="esmi-final-cta__hours">

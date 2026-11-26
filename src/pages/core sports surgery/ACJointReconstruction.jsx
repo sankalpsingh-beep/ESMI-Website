@@ -20,9 +20,9 @@ const overviewCards = [
     text: "The acromioclavicular (AC) joint connects the collarbone to the shoulder blade and helps maintain normal shoulder movement and stability. Falls, cycling accidents, contact sports, and direct trauma can injure its supporting ligaments. At ESMI, arthroscopic and open reconstruction techniques restore alignment, relieve pain, and support a return to an active lifestyle.",
   },
   {
-    label: "Personalized care",
+    label: "Personalised care",
     title: "A treatment plan built around your injury",
-    text: "Every AC joint injury is different. The shoulder team assesses ligament damage, joint stability, activity level, and functional demands before recommending surgery. Reconstruction restores collarbone alignment and rebuilds the supporting ligaments, with personalized rehabilitation to regain strength, mobility, and confidence.",
+    text: "Every AC joint injury is different. The shoulder team assesses ligament damage, joint stability, activity level, and functional demands before recommending surgery. Reconstruction restores collarbone alignment and rebuilds the supporting ligaments, with personalised rehabilitation to regain strength, mobility, and confidence.",
   },
   {
     label: "Rehabilitation",
@@ -81,7 +81,7 @@ const understandingPanels = [
       "Damaged ligaments are rebuilt with grafts or fixation",
     ],
     answer:
-      "The approach depends on injury severity and how long ago it occurred. The surgeon repositions the collarbone and reconstructs the damaged ligaments using a graft or specialized fixation devices to restore joint alignment. A structured rehabilitation programme follows to support safe recovery.",
+      "The approach depends on injury severity and how long ago it occurred. The surgeon repositions the collarbone and reconstructs the damaged ligaments using a graft or specialised fixation devices to restore joint alignment. A structured rehabilitation programme follows to support safe recovery.",
   },
 ];
 
@@ -221,7 +221,7 @@ export default function ACJointReconstruction() {
                   className="latarjet-button latarjet-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -251,7 +251,7 @@ export default function ACJointReconstruction() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">The ESMI approach</p>
-              <h2 id="ac-joint-overview-title">Personalized care for lasting shoulder function.</h2>
+              <h2 id="ac-joint-overview-title">Personalised care for lasting shoulder function.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -356,7 +356,7 @@ export default function ACJointReconstruction() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

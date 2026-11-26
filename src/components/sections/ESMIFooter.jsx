@@ -2,20 +2,20 @@ import "../../styles/esmi-footer.css";
 import { LOCATION_DIRECTIONS_URL } from "../../data/navigation";
 
 const exploreLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About ESMI", href: "#about" },
-  { label: "Centre of Excellence", href: "#centres" },
-  { label: "Our Doctors", href: "#doctors" },
-  { label: "Patient Stories", href: "#reviews" },
-  { label: "FAQs", href: "#faq" },
+  { label: "Home", href: "/" },
+  { label: "About ESMI", href: "/#about" },
+  { label: "Centre of Excellence", href: "/#centres" },
+  { label: "Our Doctors", href: "/team" },
+  { label: "Patient Stories", href: "/#testimonials" },
+  { label: "FAQs", href: "/#faqs" },
 ];
 
 const centreLinks = [
-  { label: "Core Sports Medicine Surgery", href: "#core-sports-surgery" },
-  { label: "Orthobiologics", href: "#orthobiologics" },
-  { label: "Non-Surgical Sports Medicine", href: "#non-surgical-sports-medicine" },
-  { label: "Rehabilitation & Performance", href: "#rehabilitation" },
-  { label: "Diagnostics & Imaging", href: "#diagnostics" },
+  { label: "Core Sports Medicine Surgery", href: "/core-sports-medicine-surgery" },
+  { label: "Orthobiologics", href: "/orthobiologics" },
+  { label: "Non-Surgical Sports Medicine", href: "/non-surgical-sports-medicine" },
+  { label: "Rehabilitation & Performance", href: "/rehabilitation" },
+  { label: "Diagnostics & Imaging", href: "/#location" },
 ];
 
 function ESMIFooter({
@@ -40,12 +40,12 @@ function ESMIFooter({
           </p>
 
           <p className="esmi-footer__summary">
-            Specialist sports medicine, arthroscopy, orthobiologics,
-            rehabilitation and performance care under one roof.
+            The sports medicine unit of Excelcare Hospital, Banashankari,
+            Bengaluru.
           </p>
 
           <a className="esmi-footer__appointment" href="/contact">
-            Request Appointment
+            Book a consultation
           </a>
         </div>
 
@@ -74,9 +74,9 @@ function ESMIFooter({
         <div className="esmi-footer__column esmi-footer__visit">
           <h2>Visit ESMI</h2>
           <address>
-            Excelcare Hospital, 3/2, 27th Cross,
+            Excelcare Hospital, #3/2, 27th Cross, Monotype Road,
             <br />
-            Banashankari 2nd Stage,
+            Banashankari II Stage,
             <br />
             Bengaluru 560070, Karnataka
           </address>
@@ -99,7 +99,10 @@ function ESMIFooter({
       </div>
 
       <div className="esmi-footer__bottom">
-        <p>© {currentYear} ESMI – Excelcare Sports Medicine Institute.</p>
+        <p>
+          © {currentYear} Excelcare Hospital. ESMI is the sports medicine unit
+          of Excelcare Hospital.
+        </p>
 
         <div className="esmi-footer__legal">
           <a href="/privacy-policy">Privacy Policy</a>

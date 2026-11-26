@@ -10,11 +10,11 @@
   overflow: hidden;
   padding: clamp(48px, 5vw, 72px) clamp(40px, 7vw, 112px);
   background:
-    radial-gradient(circle at 0% 0%, #064f50 0%, rgba(6, 79, 80, 0.94) 15%, transparent 46%),
-    radial-gradient(circle at 100% 0%, #064f50 0%, rgba(6, 79, 80, 0.9) 14%, transparent 45%),
-    radial-gradient(circle at 0% 100%, #064f50 0%, rgba(6, 79, 80, 0.96) 16%, transparent 48%),
-    radial-gradient(circle at 100% 100%, #064f50 0%, rgba(6, 79, 80, 0.96) 16%, transparent 48%),
-    #0d8182;
+    radial-gradient(circle at 0% 0%, #036467 0%, rgba(6, 79, 80, 0.94) 15%, transparent 46%),
+    radial-gradient(circle at 100% 0%, #036467 0%, rgba(6, 79, 80, 0.9) 14%, transparent 45%),
+    radial-gradient(circle at 0% 100%, #036467 0%, rgba(6, 79, 80, 0.96) 16%, transparent 48%),
+    radial-gradient(circle at 100% 100%, #036467 0%, rgba(6, 79, 80, 0.96) 16%, transparent 48%),
+    #036467;
   color: #ffffff;
   font-family: "Montserrat", sans-serif;
 }
@@ -100,7 +100,7 @@
 .esmi-final-cta__actions button {
   border: 1px solid #ffffff;
   background: #ffffff;
-  color: #064f50;
+  color: #036467;
 }
 
 .esmi-final-cta__actions a {

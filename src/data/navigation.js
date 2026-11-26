@@ -6,22 +6,25 @@ export const centreItems = [
 ];
 
 export const surgeryItems = [
-  "Shoulder Arthroscopy — Latarjet / Bone Block",
+  "Latarjet Procedure",
   "AC Joint Reconstruction",
   "SLAP Repair & Biceps Tenodesis",
-  "Rotator Cuff Repair — Arthroscopic",
-  "Osteotomy Around the Knee (HTO / DFO)",
-  "Meniscus Surgery — Repair and Partial Meniscectomy",
+  "Arthroscopic Rotator Cuff Repair",
+  "Knee Realignment Osteotomy (HTO / DFO)",
+  "Meniscus Repair",
   "Ankle Arthroscopy",
   "Elbow Arthroscopy",
   "Hip Arthroscopy",
-  "ACL Reconstruction — Arthroscopic",
-  "Shoulder Arthroscopy — Bankart Repair",
+  "Arthroscopic ACL Reconstruction",
+  "Bankart Repair (Shoulder Dislocation)",
   "Patellar & Quadriceps Tendon Repair",
-  "Patellofemoral Stabilisation — MPFL Reconstruction",
+  "MPFL Reconstruction (Kneecap Dislocation)",
   "Cartilage Restoration",
   "Meniscus Transplant (Allograft)",
   "Multi-ligament Knee Reconstruction",
+  "ACL Reconstruction with Synthetic Augmentation",
+  "PCL Reconstruction",
+  "Paediatric Sports Orthopaedics",
 ];
 
 export const teamItems = [
@@ -31,7 +34,7 @@ export const teamItems = [
   "Dr. Prajna Poonacha M",
   "Dr. Sathya Vamsi Krishna",
   "Dr. Kavana Acharya",
-  "Dr. Gopakumar",
+  "Gopakumar",
 ];
 
 const LOCATION_QUERY = encodeURIComponent("Excelcare Sports Medicine Institute (ESMI)");

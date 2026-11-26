@@ -15,13 +15,13 @@ const overviewCards = [
   },
   {
     label: "Surgical planning",
-    title: "Personalized Patellar Stabilisation for Long-Term Knee Function",
+    title: "Personalised Patellar Stabilisation for Long-Term Knee Function",
     text: "Every patient with recurrent patellar instability has unique anatomical factors that require individualized treatment. Our sports medicine specialists perform a comprehensive evaluation using clinical examination and advanced imaging to identify the underlying cause of instability. MPFL reconstruction restores the damaged ligament while correcting abnormal kneecap movement. When necessary, additional corrective procedures are performed to optimize alignment, improve joint mechanics, reduce future dislocations, and preserve long-term knee health.",
   },
   {
     label: "Rehabilitation",
     title: "Comprehensive Care for Patellar Instability and Sports Injuries",
-    text: "Successful treatment of patellar instability involves more than ligament reconstruction alone. At ESMI, our multidisciplinary team provides complete care through accurate diagnosis, advanced arthroscopic surgery, personalized rehabilitation, strength training, and return-to-sport assessment. Every rehabilitation programme is tailored to restore quadriceps strength, knee stability, balance, and confidence while minimizing the risk of recurrent instability. Our goal is to help patients achieve long-term knee function and safely return to an active lifestyle.",
+    text: "Successful treatment of patellar instability involves more than ligament reconstruction alone. At ESMI, our multidisciplinary team provides complete care through accurate diagnosis, advanced arthroscopic surgery, personalised rehabilitation, strength training, and return-to-sport assessment. Every rehabilitation programme is tailored to restore quadriceps strength, knee stability, balance, and confidence while minimising the risk of recurrent instability. Our goal is to help patients achieve long-term knee function and safely return to an active lifestyle.",
   },
 ];
 
@@ -186,14 +186,14 @@ export default function PatellofemoralStabilisationMPFL() {
             <div className="latarjet-hero__content">
               <p className="latarjet-kicker latarjet-kicker--gold">Core Sports Medicine Surgery</p>
               <h1 id="latarjet-title">
-                Patellofemoral Stabilisation <span>— MPFL Reconstruction</span>
+                MPFL Reconstruction <span>(Kneecap Dislocation)</span>
               </h1>
               <p className="latarjet-hero__lead">
-                Advanced patellar stabilization restoring kneecap alignment and preventing recurrent dislocations.
+                Advanced patellar stabilisation restoring kneecap alignment and preventing recurrent dislocations.
               </p>
               <div className="latarjet-hero__actions">
                 <button type="button" className="latarjet-button latarjet-button--gold" onClick={() => window.location.assign("/contact")}>
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button type="button" className="latarjet-button latarjet-button--outline" onClick={() => scrollToSection("latarjet-understanding")}>
                   Understand the Procedure
@@ -219,8 +219,8 @@ export default function PatellofemoralStabilisationMPFL() {
         <section className="latarjet-overview" aria-labelledby="latarjet-overview-title">
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
-              <p className="latarjet-kicker">Patellar stabilization</p>
-              <h2 id="latarjet-overview-title">Personalized care from diagnosis through return to activity.</h2>
+              <p className="latarjet-kicker">Patellar stabilisation</p>
+              <h2 id="latarjet-overview-title">Personalised care from diagnosis through return to activity.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -314,14 +314,14 @@ export default function PatellofemoralStabilisationMPFL() {
             <div className="latarjet-cta__card">
               <div className="latarjet-cta__text">
                 <p className="latarjet-kicker latarjet-kicker--gold">Expert care starts here</p>
-                <h2 id="latarjet-cta-title">Ready to discuss patellar stabilization?</h2>
+                <h2 id="latarjet-cta-title">Ready to discuss patellar stabilisation?</h2>
                 <p className="latarjet-cta__loc">
                   <MapPin size={18} aria-hidden="true" />
                   Consult the ESMI team at Excelcare Hospital, Banashankari, Bengaluru.
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

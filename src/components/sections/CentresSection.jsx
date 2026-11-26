@@ -5,30 +5,26 @@ const centres = [
   {
     id: 1,
     title: "Core Sports Medicine Surgery",
-    shortTitle: "Core Surgery",
-    description: "Advanced Arthroscopic Care",
+    shortTitle: "Surgery",
     href: "/core-sports-medicine-surgery",
     featured: true,
   },
   {
     id: 2,
-    title: "Regenerative Therapy",
-    shortTitle: "Regenerative Therapy",
-    description: "Biologic Healing Solutions",
+    title: "Regenerative Therapies",
+    shortTitle: "Regenerative Therapies",
     href: "/orthobiologics",
   },
   {
     id: 3,
-    title: "Rehabilitation & Performance",
+    title: "Rehabilitation",
     shortTitle: "Rehabilitation",
-    description: "Return-to-Sport Programmes",
     href: "/rehabilitation",
   },
   {
     id: 4,
-    title: "Diagnostics & Imaging",
+    title: "Diagnostics",
     shortTitle: "Diagnostics",
-    description: "Precision Musculoskeletal Diagnosis",
     href: "/#centres",
   },
 ];
@@ -63,10 +59,8 @@ function CentresSection() {
                 key={centre.id}
               >
                 <div className="centre-card-panel">
-                  <p>{centre.description}</p>
-
                   <h3>
-                    {centre.featured ? centre.title : centre.shortTitle}
+                    {centre.shortTitle}
                   </h3>
 
                   <Link

@@ -22,7 +22,7 @@
 .location-eyebrow {
   display: block;
   margin-bottom: 12px;
-  color: #0d8182;
+  color: #036467;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -41,7 +41,7 @@
 }
 
 .location-heading h2 em {
-  color: #0d8182;
+  color: #036467;
   font-family: inherit;
   font-weight: inherit;
 }
@@ -96,7 +96,7 @@
   border: 1px solid rgba(255, 255, 255, 0.62);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.9);
-  color: #0d8182;
+  color: #036467;
   font-size: 14px;
   font-weight: 800;
   text-decoration: none;
@@ -106,7 +106,7 @@
 }
 
 .location-map-button:hover {
-  background: #0d8182;
+  background: #036467;
   color: #ffffff;
   transform: translateY(-2px);
 }
@@ -114,7 +114,7 @@
 .location-details {
   padding: 30px;
   border-radius: 23px;
-  background: #0d8182;
+  background: #036467;
   color: #ffffff;
 }
 
@@ -163,14 +163,14 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #d7b56d;
+  background: #D0A44C;
   color: #163f40;
 }
 
 .location-info-card > div > span {
   display: block;
   margin-bottom: 7px;
-  color: #d7b56d;
+  color: #D0A44C;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -236,12 +236,12 @@
 }
 
 .location-contact-grid > a:hover {
-  border-color: #d7b56d;
+  border-color: #D0A44C;
   background: rgba(255, 255, 255, 0.14);
 }
 
 .location-contact-grid > a > svg {
-  color: #d7b56d;
+  color: #D0A44C;
 }
 
 .location-contact-grid span {
@@ -290,7 +290,7 @@
 }
 
 .location-primary-action {
-  background: #d7b56d;
+  background: #D0A44C;
   color: #173f40;
 }
 

@@ -8,6 +8,16 @@ import ESMIFooter from "../components/sections/ESMIFooter";
 import { doctors } from "../data/doctors";
 import "../styles/team.css";
 
+const teamCardSpecialties = {
+  "/team/dr-barath-suresh": "Knee, Shoulder & Hip",
+  "/team/dr-akshay-dhanda": "Arthroscopy & Orthopaedics",
+  "/team/dr-shekar-mudramaiah": "Foot & Ankle",
+  "/team/prajna-poonacha": "Sports",
+  "/team/dr-sathya-vamsi-krishna": "Hand & Upper Limb",
+  "/team/kavana-acharya": "Sports Science",
+  "/team/gopakumar": "Physiotherapy & Sports Science",
+};
+
 function TeamPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSpecialty, setSelectedSpecialty] = useState("all");
@@ -125,7 +135,7 @@ function TeamPage() {
                   <img src={doctor.image} alt={doctor.name} loading="lazy" />
                 </Link>
                 <div className="team-member-info">
-                  <span className="team-member-label">ESMI Specialist</span>
+                  <span className="team-member-label">{teamCardSpecialties[doctor.href] || doctor.role}</span>
                   <h2>
                     <Link to={doctor.href}>{doctor.name}</Link>
                   </h2>
@@ -135,7 +145,7 @@ function TeamPage() {
                       View profile <ArrowUpRight size={16} />
                     </Link>
                     <Link className="team-appointment-link" to="/contact">
-                      <CalendarDays size={16} /> Request Appointment
+                      <CalendarDays size={16} /> Book a consultation
                     </Link>
                   </div>
                 </div>

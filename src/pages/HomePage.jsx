@@ -9,7 +9,7 @@ import FAQSection from "../components/sections/FaqSection";
 import LocationSection from "../components/sections/LocationSection";
 import FinalCTASection from "../components/sections/FinalCTASection";
 import ESMIFooter from "../components/sections/ESMIFooter";
-import { Phone } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import "../styles/home.css";
 
 
@@ -51,6 +51,17 @@ function HomePage() {
       >
         <Phone size={20} aria-hidden="true" />
         <span>Call ESMI</span>
+      </a>
+      <a
+        className="home-floating-whatsapp"
+        href="https://wa.me/916362496493"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="WhatsApp ESMI"
+        title="WhatsApp ESMI"
+      >
+        <MessageCircle size={20} aria-hidden="true" />
+        <span>WhatsApp</span>
       </a>
     </div>
   );

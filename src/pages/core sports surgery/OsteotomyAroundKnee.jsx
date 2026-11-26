@@ -20,7 +20,7 @@ const overviewCards = [
     text: "High Tibial Osteotomy (HTO) and Distal Femoral Osteotomy (DFO) correct abnormal leg alignment and reduce pressure on damaged areas of the knee. They may be considered for selected young, active patients with early arthritis, cartilage damage, or ligament-related instability, with the aim of preserving the natural joint.",
   },
   {
-    label: "Personalized planning",
+    label: "Personalised planning",
     title: "A correction planned around your alignment",
     text: "Clinical assessment and advanced imaging help the team determine the source of malalignment and the correction needed. HTO or DFO can redistribute body weight toward healthier cartilage and improve knee biomechanics. Each treatment plan is individualized to the patient's condition and functional goals.",
   },
@@ -81,7 +81,7 @@ const understandingPanels = [
       "A plate and screws stabilize the bone while it heals",
     ],
     answer:
-      "The surgeon makes a carefully planned cut in the upper tibia for HTO or the lower femur for DFO, then realigns the bone to redistribute body weight across the knee. A specialized plate and screws hold the corrected position while the bone heals. Depending on the patient's condition, cartilage, meniscus, or ligament procedures may also be performed.",
+      "The surgeon makes a carefully planned cut in the upper tibia for HTO or the lower femur for DFO, then realigns the bone to redistribute body weight across the knee. A specialised plate and screws hold the corrected position while the bone heals. Depending on the patient's condition, cartilage, meniscus, or ligament procedures may also be performed.",
   },
 ];
 
@@ -203,7 +203,7 @@ export default function OsteotomyAroundKnee() {
           <div className="latarjet-shell latarjet-hero__grid">
             <div className="latarjet-hero__content">
               <p className="latarjet-kicker latarjet-kicker--gold">Core Sports Medicine Surgery</p>
-              <h1 id="osteotomy-title"><span>Osteotomy Around the Knee (HTO / DFO)</span></h1>
+              <h1 id="osteotomy-title"><span>Knee Realignment Osteotomy (HTO / DFO)</span></h1>
               <p className="latarjet-hero__lead">
                 Precision knee realignment to preserve the joint and improve long-term function.
               </p>
@@ -213,7 +213,7 @@ export default function OsteotomyAroundKnee() {
                   className="latarjet-button latarjet-button--gold"
                   onClick={() => window.location.assign("/contact")}
                 >
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -242,7 +242,7 @@ export default function OsteotomyAroundKnee() {
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
               <p className="latarjet-kicker">The ESMI approach</p>
-              <h2 id="osteotomy-overview-title">Joint preservation through personalized knee alignment.</h2>
+              <h2 id="osteotomy-overview-title">Joint preservation through personalised knee alignment.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -343,7 +343,7 @@ export default function OsteotomyAroundKnee() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

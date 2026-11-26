@@ -15,13 +15,13 @@ const overviewCards = [
   },
   {
     label: "Surgical planning",
-    title: "Personalized Arthroscopic Shoulder Stabilisation for Lasting Results",
-    text: "Every shoulder instability injury is unique and requires a personalized treatment approach. Our sports medicine specialists conduct a comprehensive evaluation using clinical examination and advanced imaging to determine the extent of labral injury and associated bone or ligament damage. Arthroscopic Bankart repair restores the torn labrum to its normal position, re-establishes shoulder stability, and improves joint function. Combined with structured rehabilitation, this procedure helps patients regain confidence and return to an active lifestyle.",
+    title: "Personalised Arthroscopic Shoulder Stabilisation for Lasting Results",
+    text: "Every shoulder instability injury is unique and requires a personalised treatment approach. Our sports medicine specialists conduct a comprehensive evaluation using clinical examination and advanced imaging to determine the extent of labral injury and associated bone or ligament damage. Arthroscopic Bankart repair restores the torn labrum to its normal position, re-establishes shoulder stability, and improves joint function. Combined with structured rehabilitation, this procedure helps patients regain confidence and return to an active lifestyle.",
   },
   {
     label: "Rehabilitation",
     title: "Comprehensive Care for Shoulder Instability and Sports Injuries",
-    text: "Successful Bankart repair extends beyond surgery. At ESMI, our multidisciplinary team provides comprehensive care from diagnosis and surgical planning to rehabilitation and return-to-sport assessment. Personalized physiotherapy focuses on restoring shoulder mobility, strength, flexibility, and stability while protecting the repaired tissues during healing. Through evidence-based rehabilitation protocols, we help patients achieve long-term shoulder function, minimize recurrence, and safely resume recreational and competitive sports.",
+    text: "Successful Bankart repair extends beyond surgery. At ESMI, our multidisciplinary team provides comprehensive care from diagnosis and surgical planning to rehabilitation and return-to-sport assessment. Personalised physiotherapy focuses on restoring shoulder mobility, strength, flexibility, and stability while protecting the repaired tissues during healing. Through evidence-based rehabilitation protocols, we help patients achieve long-term shoulder function, minimize recurrence, and safely resume recreational and competitive sports.",
   },
 ];
 
@@ -53,7 +53,7 @@ const understandingPanels = [
       "Instability that affects work, daily activities, or sport",
     ],
     answer:
-      "Bankart repair is recommended for patients experiencing recurrent shoulder dislocations, persistent instability, labral tears confirmed on MRI, or failure of conservative treatment. It is particularly beneficial for athletes involved in overhead or contact sports and active individuals who require a stable shoulder for work or physical activities. Early surgical stabilization often improves long-term outcomes and reduces recurrence.",
+      "Bankart repair is recommended for patients experiencing recurrent shoulder dislocations, persistent instability, labral tears confirmed on MRI, or failure of conservative treatment. It is particularly beneficial for athletes involved in overhead or contact sports and active individuals who require a stable shoulder for work or physical activities. Early surgical stabilisation often improves long-term outcomes and reduces recurrence.",
   },
   {
     short: "Benefits",
@@ -75,7 +75,7 @@ const understandingPanels = [
       "Suture anchors secure the tissue back to the socket rim",
     ],
     answer:
-      "The procedure is performed using an arthroscope inserted through small keyhole incisions around the shoulder. The torn labrum is carefully repositioned and secured to the edge of the shoulder socket using specialized suture anchors. This restores the stabilizing structures of the shoulder while preserving surrounding tissues. Following surgery, patients begin a personalized rehabilitation programme to gradually regain movement, strength, and shoulder stability.",
+      "The procedure is performed using an arthroscope inserted through small keyhole incisions around the shoulder. The torn labrum is carefully repositioned and secured to the edge of the shoulder socket using specialised suture anchors. This restores the stabilizing structures of the shoulder while preserving surrounding tissues. Following surgery, patients begin a personalised rehabilitation programme to gradually regain movement, strength, and shoulder stability.",
   },
 ];
 
@@ -186,14 +186,14 @@ export default function ShoulderArthroscopyBankartRepair() {
             <div className="latarjet-hero__content">
               <p className="latarjet-kicker latarjet-kicker--gold">Core Sports Medicine Surgery</p>
               <h1 id="latarjet-title">
-                Shoulder Arthroscopy <span>— Bankart Repair</span>
+                Bankart Repair <span>(Shoulder Dislocation)</span>
               </h1>
               <p className="latarjet-hero__lead">
-                Minimally invasive shoulder stabilization preventing recurrent dislocations and restoring confidence.
+                Minimally invasive shoulder stabilisation preventing recurrent dislocations and restoring confidence.
               </p>
               <div className="latarjet-hero__actions">
                 <button type="button" className="latarjet-button latarjet-button--gold" onClick={() => window.location.assign("/contact")}>
-                  Request Appointment <ArrowRight size={18} aria-hidden="true" />
+                  Book a consultation <ArrowRight size={18} aria-hidden="true" />
                 </button>
                 <button type="button" className="latarjet-button latarjet-button--outline" onClick={() => scrollToSection("latarjet-understanding")}>
                   Understand the Procedure
@@ -219,8 +219,8 @@ export default function ShoulderArthroscopyBankartRepair() {
         <section className="latarjet-overview" aria-labelledby="latarjet-overview-title">
           <div className="latarjet-shell">
             <div className="latarjet-section-heading">
-              <p className="latarjet-kicker">Arthroscopic shoulder stabilization</p>
-              <h2 id="latarjet-overview-title">Personalized care from diagnosis through return to activity.</h2>
+              <p className="latarjet-kicker">Arthroscopic shoulder stabilisation</p>
+              <h2 id="latarjet-overview-title">Personalised care from diagnosis through return to activity.</h2>
             </div>
             <CoreSurgeryOverviewCards cards={overviewCards} />
           </div>
@@ -321,7 +321,7 @@ export default function ShoulderArthroscopyBankartRepair() {
                 </p>
               </div>
               <a className="latarjet-button latarjet-button--gold" href="/contact">
-                <CalendarCheck size={18} aria-hidden="true" /> Request Appointment
+                <CalendarCheck size={18} aria-hidden="true" /> Book a consultation
               </a>
             </div>
           </div>

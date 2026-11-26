@@ -2,8 +2,8 @@
    Compatible with the supplied AboutSection.jsx. */
 
 .about-section {
-  --about-teal: #0d8182;
-  --about-gold: #d7b56d;
+  --about-teal: #036467;
+  --about-gold: #D0A44C;
   --about-ink: #163c40;
   --about-muted: #50696d;
   padding: clamp(40px, 6vw, 88px) 0;
