@@ -6,6 +6,7 @@ const exploreLinks = [
   { label: "About ESMI", href: "/#about" },
   { label: "Centre of Excellence", href: "/#centres" },
   { label: "Our Doctors", href: "/team" },
+  { label: "Announcements & Collaborations", href: "/announcements" },
   { label: "Patient Stories", href: "/#testimonials" },
   { label: "FAQs", href: "/#faqs" },
 ];
@@ -19,7 +20,7 @@ const centreLinks = [
 ];
 
 function ESMIFooter({
-  logoSrc = "/images/services/core-surgery/ESMI%20ExcelCare%20Sports%20Medicine%20Logo.png",
+  logoSrc = "/images/services/core-surgery/esmi-logo-white.png",
 }) {
   const currentYear = new Date().getFullYear();
 
@@ -29,11 +30,17 @@ function ESMIFooter({
         <div className="esmi-footer__brand">
           <a className="esmi-footer__identity" href="#home" aria-label="ESMI home">
             {logoSrc ? (
-              <img src={logoSrc} alt="ESMI – Excelcare Sports Medicine Institute" />
+              <img src={logoSrc} alt="ESMI - Excelcare Sports Medicine Institute" />
             ) : (
               <span className="esmi-footer__wordmark">ESMI</span>
             )}
           </a>
+
+          <div className="esmi-footer__parent-brand">
+            <img src="/images/services/core-surgery/esmi-excelcare-sports-medicine-logo.png" alt="Excelcare Hospital and ESMI logo" />
+            <strong>Excelcare Hospital</strong>
+            <span className="esmi-footer__nabh-mark">NABH Accredited</span>
+          </div>
 
           <p className="esmi-footer__brand-name">
             Excelcare Sports Medicine Institute

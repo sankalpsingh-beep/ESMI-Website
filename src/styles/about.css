@@ -7,7 +7,69 @@
   padding: 56px 0;
   overflow: hidden;
   background: #f4f7f7;
-  font-family: "Montserrat", sans-serif;
+  font-family: "DM Sans", sans-serif;
+}
+
+.about-parent-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.about-parent-brand img {
+  display: block;
+  width: min(250px, 100%);
+  height: auto;
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.about-nabh-mark {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 5px;
+  color: #ffffff;
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.about-pillars-label {
+  margin: 18px 0 9px;
+  color: #ffffff;
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-pillars-label span {
+  color: #c9a44c;
+}
+
+.about-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-pillars span {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .about-container {
@@ -22,7 +84,7 @@
   overflow: hidden;
   border: 1px solid rgba(13, 129, 130, 0.15);
   border-radius: 28px;
-  background: #036467;
+  background: #036067;
   box-shadow: 0 30px 70px rgba(31, 47, 58, 0.17),
     0 10px 28px rgba(31, 47, 58, 0.08);
 }
@@ -142,7 +204,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #D0A44C;
+  background: #C9A44C;
   box-shadow: 0 0 13px rgba(215, 181, 109, 0.85);
 }
 
@@ -157,7 +219,7 @@
 }
 
 .about-title span {
-  color: #D0A44C;
+  color: #C9A44C;
 }
 
 .about-introduction {
@@ -196,7 +258,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #D0A44C;
+  background: #C9A44C;
   color: #17242c;
   font-size: 0.8rem;
   font-weight: 900;
@@ -213,7 +275,7 @@
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 9px;
   background: #fff;
-  color: #036467;
+  color: #036067;
   font-family: inherit;
   font-size: 1rem;
   font-weight: 750;
@@ -285,7 +347,7 @@
   height: 36px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 9px;
-  background: #036467;
+  background: #036067;
   color: #fff;
 }
 
@@ -452,7 +514,7 @@
 }
 
 .about-button:focus-visible {
-  outline: 3px solid #D0A44C;
+  outline: 3px solid #C9A44C;
   outline-offset: 3px;
 }
 

@@ -54,6 +54,7 @@ export const navigationItems = [
     children: [
       { title: "What We Do", target: "about" },
       { title: "Our Team", path: "/team" },
+      { title: "Announcements & Collaborations", path: "/announcements" },
     ],
   },
   {

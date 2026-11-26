@@ -1,41 +1,15 @@
-.home-floating-call {
+.home-contact-dock {
 	position: fixed;
 	right: 22px;
 	bottom: max(20px, env(safe-area-inset-bottom));
 	z-index: 900;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 9px;
-	min-height: 50px;
-	padding: 0 18px;
-	border: 1px solid rgba(255, 255, 255, 0.28);
-	border-radius: 999px;
-	background: #036467;
-	box-shadow: 0 8px 24px rgba(3, 38, 41, 0.28);
-	color: #ffffff;
-	font-family: inherit;
-	font-size: 14px;
-	font-weight: 700;
-	text-decoration: none;
-	transition: background-color 0.2s ease, transform 0.2s ease;
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 10px;
 }
 
-.home-floating-call:hover {
-	background: #086d70;
-	transform: translateY(-2px);
-}
-
-.home-floating-call:focus-visible {
-	outline: 3px solid #D0A44C;
-	outline-offset: 3px;
-}
-
+.home-floating-call,
 .home-floating-whatsapp {
-	position: fixed;
-	right: 22px;
-	bottom: calc(max(20px, env(safe-area-inset-bottom)) + 58px);
-	z-index: 900;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -44,9 +18,7 @@
 	padding: 0 18px;
 	border: 1px solid rgba(255, 255, 255, 0.28);
 	border-radius: 999px;
-	background: #25d366;
 	box-shadow: 0 8px 24px rgba(3, 38, 41, 0.28);
-	color: #143b3c;
 	font-family: inherit;
 	font-size: 14px;
 	font-weight: 700;
@@ -54,26 +26,35 @@
 	transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.home-floating-whatsapp:hover {
-	background: #20bd5a;
-	transform: translateY(-2px);
-}
-
-.home-floating-whatsapp:focus-visible {
-	outline: 3px solid #D0A44C;
-	outline-offset: 3px;
-}
+.home-floating-call { background: #036067; color: #fff; }
+.home-floating-call:hover { background: #0f5c5e; transform: translateY(-2px); }
+.home-floating-whatsapp { background: #25d366; color: #143b3c; }
+.home-floating-whatsapp:hover { background: #20bd5a; transform: translateY(-2px); }
+.home-floating-call:focus-visible,
+.home-floating-whatsapp:focus-visible { outline: 3px solid #c9a44c; outline-offset: 3px; }
 
 @media (max-width: 720px) {
-  .home-floating-call,
-  .home-floating-whatsapp {
-    min-height: 44px;
-    height: 44px;
-    padding: 0 12px;
-  }
+	.home-page { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+	.home-contact-dock {
+		right: 0;
+		bottom: 0;
+		left: 0;
+		flex-direction: row;
+		gap: 8px;
+		padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+		background: rgba(251, 248, 241, 0.98);
+		box-shadow: 0 -4px 18px rgba(15, 36, 56, 0.12);
+	}
+	.home-floating-call,
+	.home-floating-whatsapp {
+		flex: 1;
+		min-height: 44px;
+		padding: 0 10px;
+		font-size: 12px;
+	}
+}
 
-  .home-floating-call span,
-  .home-floating-whatsapp span {
-    display: none;
-  }
+@media (prefers-reduced-motion: reduce) {
+	.home-floating-call,
+	.home-floating-whatsapp { transition: none; }
 }

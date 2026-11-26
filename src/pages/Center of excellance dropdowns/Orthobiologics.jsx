@@ -16,7 +16,7 @@ import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import "../../styles/center of excellence/Orthobiologics.css";
 
-const heroBackground = "/images/OrthobiologicsHERO.png";
+const heroBackground = "/images/orthobiologics-hero.png";
 
 const introPoints = [
   {

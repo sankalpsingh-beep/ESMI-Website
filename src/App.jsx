@@ -28,6 +28,7 @@ import HipArthroscopy from "./pages/core sports surgery/HipArthroscopy";
 import ACLReconstruction from "./pages/core sports surgery/ACLReconstruction";
 import NotFoundPage from "./pages/NotFoundPage";
 import LegalPage from "./pages/LegalPage";
+import AnnouncementsPage from "./pages/AnnouncementsPage";
 
 import "./styles/global.css";
 import "./App.css";
@@ -100,6 +101,10 @@ const pageMetadata = {
     title: "Sports Medicine Team | ESMI Bengaluru",
     description: "Meet the surgeons and sports physiotherapists providing integrated care at Excelcare Sports Medicine Institute.",
   },
+  "/announcements": {
+    title: "Announcements & Collaborations | Excelcare Hospital",
+    description: "Read the latest announcements, community initiatives and healthcare collaborations from Excelcare Hospital.",
+  },
 };
 
 function PageMetadata() {
@@ -168,6 +173,7 @@ function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/team" element={<TeamPage />} />
+        <Route path="/announcements" element={<AnnouncementsPage />} />
         <Route path="/team/:doctorSlug" element={<DoctorProfilePage />} />
         <Route path="/core-sports-medicine-surgery" element={<CoreSportsMedicineSurgery />} />
         <Route path="/non-surgical-sports-medicine" element={<NonSurgical />} />

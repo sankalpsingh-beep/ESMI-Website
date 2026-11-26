@@ -184,8 +184,8 @@ export const doctors = [
 				"FHS European Diploma in Hand Surgery (FESSH)",
 			],
 			experience: "15 years",
-			license: "85544 (Karnataka Medical Council)",
-			licenseAuthority: "Karnataka Medical Council",
+			license: "KMC Reg. No. 85544",
+			licenseSecondary: "Singapore Medical Council M62513B",
 			contact: {
 				phone: "NA",
 				email: "NA",

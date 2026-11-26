@@ -125,7 +125,7 @@ const faqs = [
   },
 ];
 
-const INITIAL_FAQ_COUNT = 5;
+const INITIAL_FAQ_COUNT = 3;
 
 function FAQSection() {
   const [openId, setOpenId] = useState(1);

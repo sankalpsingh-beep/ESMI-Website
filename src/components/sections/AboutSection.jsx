@@ -6,7 +6,7 @@ import {
   Users,
 } from "lucide-react";
 
-import aboutBackground from "../../assets/Home/Hero/Untitled design (4).webp";
+import aboutBackground from "../../assets/Home/Hero/esmi-about-reception.webp";
 import "../../styles/about.css";
 
 const statistics = [
@@ -59,7 +59,7 @@ function AboutSection() {
 
           <img
             src={aboutBackground}
-            alt="Sports physiotherapy and rehabilitation at ESMI"
+            alt="Illustrative reception interior with a sports medicine institute sign"
             className="about-background-image"
           />
 
@@ -73,6 +73,12 @@ function AboutSection() {
               About ESMI
             </div>
 
+            <div className="about-parent-brand" aria-label="Excelcare Hospital">
+              <img src="/images/services/core-surgery/esmi-excelcare-sports-medicine-logo.png" alt="Excelcare Hospital and ESMI logo" />
+              <span>Excelcare Hospital</span>
+              <span className="about-nabh-mark">NABH Accredited</span>
+            </div>
+
             <h2 className="about-title">
               Repair. Rejuvenate. Recover.
             </h2>
@@ -83,6 +89,13 @@ function AboutSection() {
               sports physiotherapists and a sports scientist work as one team,
               from your first consultation to your return to play.
             </p>
+
+            <p className="about-pillars-label">Our three pillars</p>
+            <div className="about-pillars" aria-label="ESMI care pillars">
+              <span>Prepare</span>
+              <span>Perform</span>
+              <span>Recover</span>
+            </div>
 
             <p className="about-description">
               Led by{" "}

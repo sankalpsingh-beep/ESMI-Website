@@ -11,8 +11,8 @@ import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import "../../styles/center of excellence/Non surgical.css";
 
-const heroImage = "/images/esmi-non-surgical.png.png";
-const heroBackground = "/images/esmi-non-surgical.png.png";
+const heroImage = "/images/esmi-non-surgical.png";
+const heroBackground = "/images/esmi-non-surgical.png";
 
 const introPoints = [
   {

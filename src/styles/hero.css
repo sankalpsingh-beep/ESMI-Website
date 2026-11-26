@@ -9,15 +9,14 @@
   height: clamp(520px, calc(100svh - 155px), 680px);
   min-height: 520px;
   overflow: hidden;
-  background: #036467;
-  font-family: "Montserrat", sans-serif;
+  background: #036067;
+  font-family: "DM Sans", sans-serif;
 }
 
 .hero-slide {
   position: relative;
   width: 100%;
   height: 100%;
-  animation: heroFadeIn 0.65s ease;
 }
 
 .hero-background {
@@ -33,7 +32,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  animation: heroImageZoom 7s ease forwards;
 }
 
 @media (min-width: 721px) {
@@ -84,7 +82,7 @@
 
 .hero-eyebrow {
   margin: 0 0 9px;
-  color: #D0A44C;
+  color: #C9A44C;
   font-size: 0.73rem;
   font-weight: 700;
   line-height: 1.4;
@@ -136,8 +134,8 @@
 }
 
 .hero-primary-button {
-  border: 1px solid #D0A44C;
-  background: #D0A44C;
+  border: 1px solid #C9A44C;
+  background: #C9A44C;
   color: #143b3c;
 }
 
@@ -157,7 +155,7 @@
 .hero-secondary-button:hover {
   border-color: #ffffff;
   background: #ffffff;
-  color: #036467;
+  color: #036067;
   transform: translateY(-2px);
 }
 
@@ -187,7 +185,7 @@
   display: block;
   width: 105px;
   aspect-ratio: 1 / 1;
-  border: 2px solid #D0A44C;
+  border: 2px solid #C9A44C;
   border-radius: 10px;
   object-fit: cover;
   object-position: center;
@@ -212,7 +210,7 @@
 
 .hero-doctor-role {
   margin: 5px 0 8px;
-  color: #D0A44C;
+  color: #C9A44C;
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.4;
@@ -231,7 +229,7 @@
 }
 
 .hero-doctor-information li::marker {
-  color: #D0A44C;
+  color: #C9A44C;
 }
 
 .hero-arrow {
@@ -254,8 +252,8 @@
 }
 
 .hero-arrow:hover {
-  border-color: #D0A44C;
-  background: #036467;
+  border-color: #C9A44C;
+  background: #036067;
 }
 
 .hero-arrow-left {
@@ -290,8 +288,8 @@
 
 .hero-dot-active {
   width: 25px;
-  border-color: #D0A44C;
-  background: #D0A44C;
+  border-color: #C9A44C;
+  background: #C9A44C;
 }
 
 .hero-slide-counter {

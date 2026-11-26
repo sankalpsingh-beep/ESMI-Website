@@ -129,7 +129,13 @@ function DoctorProfilePage() {
                       <div>
                         <span>Licence number</span>
                         <strong>
-                          {profile.licenseAuthority
+                          {profile.licenseSecondary ? (
+                            <>
+                              {profile.license}
+                              <br />
+                              {profile.licenseSecondary}
+                            </>
+                          ) : profile.licenseAuthority
                             ? `${profile.licenseAuthority} — ${profile.license}`
                             : profile.license}
                         </strong>

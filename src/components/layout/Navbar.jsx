@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Link,
   useLocation,
@@ -190,11 +190,20 @@ function Navbar() {
     setMobileMenuOpen(false);
   }, [location.pathname, location.hash]);
 
-  function scrollToSection(sectionId) {
-    const target = String(sectionId || "home").replace(/^#/, "");
-    navigate(target === "home" ? "/" : `/#${target}`);
-    closeNavigation();
-  }
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return undefined;
+    const updateScrollOffset = () => {
+      document.documentElement.style.setProperty(
+        "--esmi-scroll-offset",
+        `${Math.ceil(header.getBoundingClientRect().height) + 16}px`
+      );
+    };
+    updateScrollOffset();
+    const observer = new ResizeObserver(updateScrollOffset);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   function toggleDesktopDropdown(dropdownName) {
     setDesktopDropdown((currentDropdown) =>
@@ -214,18 +223,18 @@ function Navbar() {
         <div className="esmi-container">
           <div className="esmi-navbar">
             {/* Logo */}
-            <button
-              type="button"
+            <Link
+              to="/"
               className="esmi-logo-button"
-              onClick={() => scrollToSection("home")}
+              onClick={closeNavigation}
               aria-label="Go to ESMI homepage"
             >
               <img
-                src="/images/services/core-surgery/ESMI%20ExcelCare%20Sports%20Medicine%20Logo.png"
-                alt="ESMI – Excelcare Sports Medicine Institute"
+                src="/images/services/core-surgery/esmi-excelcare-sports-medicine-logo.png"
+                alt="ESMI - Excelcare Sports Medicine Institute"
                 className="esmi-logo"
               />
-            </button>
+            </Link>
 
             {/* Desktop navigation */}
             <nav
@@ -264,13 +273,16 @@ function Navbar() {
                     >
                       {hasDropdown ? (
                         <>
+                          <Link
+                            to={getItemDestination(item)}
+                            className={`esmi-navigation-link esmi-navigation-parent-link${isOpen ? " esmi-navigation-link-open" : ""}`}
+                            onClick={closeNavigation}
+                          >
+                            <span>{item.label}</span>
+                          </Link>
                           <button
                             type="button"
-                            className={`esmi-navigation-link ${
-                              isOpen
-                                ? "esmi-navigation-link-open"
-                                : ""
-                            }`}
+                            className={`esmi-navigation-link esmi-navigation-toggle ${isOpen ? "esmi-navigation-link-open" : ""}`}
                             onClick={() =>
                               toggleDesktopDropdown(dropdownName)
                             }
@@ -278,7 +290,6 @@ function Navbar() {
                             aria-haspopup="true"
                             aria-controls={`esmi-dropdown-${dropdownName}`}
                           >
-                            <span>{item.label}</span>
                             <ChevronDown
                               size={13}
                               strokeWidth={2}
@@ -345,27 +356,15 @@ function Navbar() {
                             </div>
                           )}
                         </>
-                      ) : isAboutPageItem(item) ? (
+                      ) : (
                         <Link
-                          to="/about"
-                          aria-current={location.pathname === "/about" ? "page" : undefined}
-                          className={`esmi-navigation-link${location.pathname === "/about" ? " esmi-navigation-link-active" : ""}`}
+                          to={getItemDestination(item)}
+                          aria-current={location.pathname === getItemDestination(item) ? "page" : undefined}
+                          className={`esmi-navigation-link${location.pathname === getItemDestination(item) ? " esmi-navigation-link-active" : ""}`}
                           onClick={closeNavigation}
                         >
                           {item.label}
                         </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          className={`esmi-navigation-link ${
-                            item.target === "home" && location.pathname === "/" && !location.hash
-                              ? "esmi-navigation-link-active"
-                              : ""
-                          }`}
-                          onClick={() => { navigate(getItemDestination(item)); closeNavigation(); }}
-                        >
-                          {item.label}
-                        </button>
                       )}
                     </li>
                   );
@@ -480,13 +479,15 @@ function Navbar() {
                   >
                     {hasDropdown ? (
                       <>
-                        <button
+                        <div className="esmi-mobile-navigation-link-group">
+                          <Link
+                            to={getItemDestination(item)}
+                            className="esmi-mobile-navigation-link"
+                            onClick={closeNavigation}
+                          >{item.label}</Link>
+                          <button
                           type="button"
-                          className={`esmi-mobile-navigation-link ${
-                            isOpen
-                              ? "esmi-mobile-navigation-link-open"
-                              : ""
-                          }`}
+                          className={`esmi-mobile-navigation-toggle ${isOpen ? "esmi-mobile-navigation-link-open" : ""}`}
                           onClick={() =>
                             toggleMobileDropdown(dropdownName)
                           }
@@ -494,14 +495,14 @@ function Navbar() {
                           aria-haspopup="true"
                           aria-controls={`esmi-mobile-dropdown-${dropdownName}`}
                         >
-                          <span>{item.label}</span>
                           <ChevronDown
                             size={17}
                             className={`esmi-chevron ${
                               isOpen ? "esmi-chevron-open" : ""
                             }`}
                           />
-                        </button>
+                          </button>
+                        </div>
 
                         {isOpen && (
                           <div
@@ -549,23 +550,15 @@ function Navbar() {
                           </div>
                         )}
                       </>
-                    ) : isAboutPageItem(item) ? (
+                    ) : (
                       <Link
-                        to="/about"
-                        aria-current={location.pathname === "/about" ? "page" : undefined}
+                        to={getItemDestination(item)}
+                        aria-current={location.pathname === getItemDestination(item) ? "page" : undefined}
                         className="esmi-mobile-navigation-link"
                         onClick={closeNavigation}
                       >
                         {item.label}
                       </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        className="esmi-mobile-navigation-link"
-                        onClick={() => { navigate(getItemDestination(item)); closeNavigation(); }}
-                      >
-                        {item.label}
-                      </button>
                     )}
                   </div>
                 );

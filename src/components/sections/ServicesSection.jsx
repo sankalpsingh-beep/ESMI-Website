@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "../../styles/services.css";
 
 const services = [
@@ -30,10 +29,6 @@ const services = [
   color,
 }));
 
-// Fires the observer callback often enough to reliably catch the
-// card that is most centered in the track, not just "any overlap".
-const INTERSECTION_THRESHOLDS = Array.from({ length: 21 }, (_, i) => i / 20);
-
 const procedurePaths = {
   "Latarjet Procedure": "/shoulder-arthroscopy-latarjet-bone-block",
   "AC Joint Reconstruction": "/ac-joint-reconstruction",
@@ -54,44 +49,10 @@ const procedurePaths = {
 };
 
 function ServicesSection() {
-  const navigate = useNavigate();
-  const trackRef = useRef(null);
-  const cardRefs = useRef(new Map());
-
-  const [activeId, setActiveId] = useState(services[0].id);
-  // Auto-highlight whichever card is nearest the center of the track.
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let best = null;
-        entries.forEach((entry) => {
-          if (!best || entry.intersectionRatio > best.intersectionRatio) {
-            best = entry;
-          }
-        });
-        if (best && best.intersectionRatio > 0.15) {
-          setActiveId(Number(best.target.dataset.id));
-        }
-      },
-      { root: track, rootMargin: "0px -35% 0px -35%", threshold: INTERSECTION_THRESHOLDS }
-    );
-
-    cardRefs.current.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const registerCard = useCallback((id, el) => {
-    if (el) cardRefs.current.set(id, el);
-    else cardRefs.current.delete(id);
-  }, []);
-
-  const scrollToCard = (id) => {
-    const el = cardRefs.current.get(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-  };
+  const groupedServices = services.reduce((groups, service) => {
+    (groups[service.category] ||= []).push(service);
+    return groups;
+  }, {});
 
   return (
     <section className="services-section" id="core-surgery">
@@ -110,19 +71,13 @@ function ServicesSection() {
         <div
           className="services-carousel"
         >
-          <div className="services-track" ref={trackRef} role="list" tabIndex={-1}>
+          <div className="services-track" role="list">
             {services.map((service) => {
-              const isActive = service.id === activeId;
               return (
                 <article
                   role="listitem"
                   key={service.id}
-                  data-id={service.id}
-                  ref={(el) => registerCard(service.id, el)}
-                  className={`service-card service-card--${service.color}${
-                    isActive ? " is-active" : ""
-                  }`}
-                  onClick={() => scrollToCard(service.id)}
+                  className={`service-card service-card--${service.color}`}
                 >
                   <div className="service-card-sheen" aria-hidden="true" />
                   <div className="service-card-top">
@@ -132,18 +87,34 @@ function ServicesSection() {
                   <div className="service-card-content">
                     <span className="service-category">{service.category}</span>
                     <h3>{service.title}</h3>
-                    <button
-                      type="button"
+                    <Link
+                      to={procedurePaths[service.title] || "/core-sports-medicine-surgery"}
                       className="service-link"
                       aria-label={`View details about ${service.title}`}
-                      onClick={() => navigate(procedurePaths[service.title] || "/core-sports-medicine-surgery")}
                     >
                       View details <ArrowUpRight size={18} />
-                    </button>
+                    </Link>
                   </div>
                 </article>
               );
             })}
+          </div>
+
+          <div className="services-mobile-list" aria-label="Procedures grouped by joint">
+            {Object.entries(groupedServices).map(([category, items]) => (
+              <section className="services-mobile-group" key={category}>
+                <h3>{category}</h3>
+                <ul>
+                  {items.map((service) => (
+                    <li key={service.id}>
+                      <Link to={procedurePaths[service.title] || "/core-sports-medicine-surgery"}>
+                        {service.title}<ArrowUpRight size={16} aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </div>
 
         </div>

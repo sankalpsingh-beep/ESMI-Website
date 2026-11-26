@@ -3,7 +3,7 @@ import { ArrowRight, ArrowLeft, Check, CheckCircle2, ChevronDown, MapPin, Calend
 import Navbar from "../../components/layout/Navbar";
 import CoreSurgeryOverviewCards from "../../components/sections/CoreSurgeryOverviewCards";
 import Footer from "../../components/layout/Footer";
-import heroImage from "../../assets/Core sports surgery/Shoulder Arthroscopy.png";
+import heroImage from "../../assets/Core sports surgery/shoulder-arthroscopy.png";
 import "../../styles/core sports surgery/Shoulderarthroscopylatarjet.css";
 
 const overviewCards = [

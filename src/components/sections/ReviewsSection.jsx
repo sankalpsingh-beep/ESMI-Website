@@ -93,7 +93,7 @@ function ReviewsSection() {
           <article className="reviews-feature">
             <img
               src="/images/reviews/esmi-sports-recovery.png"
-              alt="Patient recovery and sports rehabilitation at ESMI"
+              alt="Illustrative sports rehabilitation scene"
             />
 
             <div className="reviews-feature-shade" />

@@ -1,9 +1,9 @@
 .faq-section {
   padding: 94px 0;
   overflow: hidden;
-  background: #036467;
+  background: #036067;
   color: #ffffff;
-  font-family: "Montserrat", sans-serif;
+  font-family: "DM Sans", sans-serif;
 }
 
 .faq-container {
@@ -22,7 +22,7 @@
 .faq-eyebrow {
   display: block;
   margin-bottom: 12px;
-  color: #D0A44C;
+  color: #C9A44C;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -41,7 +41,7 @@
 }
 
 .faq-header h2 em {
-  color: #D0A44C;
+  color: #C9A44C;
   font-family: inherit;
   font-weight: inherit;
 }
@@ -66,7 +66,7 @@
 }
 
 .faq-header-copy a svg {
-  color: #D0A44C;
+  color: #C9A44C;
   transition: transform 180ms ease;
 }
 
@@ -136,7 +136,7 @@
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
-  color: #D0A44C;
+  color: #C9A44C;
   font-size: 11px;
   font-weight: 800;
 }
@@ -163,8 +163,8 @@
 }
 
 .faq-item.is-open .faq-icon {
-  border-color: #D0A44C;
-  background: #D0A44C;
+  border-color: #C9A44C;
+  background: #C9A44C;
   color: #173b3d;
   transform: rotate(180deg);
 }
@@ -222,8 +222,8 @@
 }
 
 .faq-view-more:hover {
-  border-color: #D0A44C;
-  background: #D0A44C;
+  border-color: #C9A44C;
+  background: #C9A44C;
   color: #173b3d;
   transform: translateY(-2px);
 }

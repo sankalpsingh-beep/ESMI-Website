@@ -14,7 +14,7 @@ for (const name of entries) {
 }
 
 const assetDir = "src/assets/Home/Hero";
-for (const name of ["1.png", "Untitled design (4).png"]) {
+for (const name of ["1.png"]) {
   const input = join(assetDir, name);
   if (!existsSync(input)) continue;
   const output = input.replace(/\.png$/, ".webp");

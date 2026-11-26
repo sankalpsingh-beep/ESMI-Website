@@ -19,7 +19,7 @@ import "../styles/home.css";
 
 function HomePage() {
   return (
-    <div id="home">
+    <div className="home-page">
       <Navbar />
 
      <main>
@@ -43,26 +43,14 @@ function HomePage() {
         
       </main>
 
-      <a
-        className="home-floating-call"
-        href="tel:+916362496493"
-        aria-label="Call ESMI at 63624 96493"
-        title="Call ESMI"
-      >
-        <Phone size={20} aria-hidden="true" />
-        <span>Call ESMI</span>
-      </a>
-      <a
-        className="home-floating-whatsapp"
-        href="https://wa.me/916362496493"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="WhatsApp ESMI"
-        title="WhatsApp ESMI"
-      >
-        <MessageCircle size={20} aria-hidden="true" />
-        <span>WhatsApp</span>
-      </a>
+      <div className="home-contact-dock" aria-label="Contact ESMI">
+        <a className="home-floating-call" href="tel:+916362496493" aria-label="Call ESMI at 63624 96493" title="Call ESMI">
+          <Phone size={20} aria-hidden="true" /><span>Call ESMI</span>
+        </a>
+        <a className="home-floating-whatsapp" href="https://wa.me/916362496493" target="_blank" rel="noreferrer" aria-label="WhatsApp ESMI" title="WhatsApp ESMI">
+          <MessageCircle size={20} aria-hidden="true" /><span>WhatsApp</span>
+        </a>
+      </div>
     </div>
   );
 }

@@ -1,14 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
 
 * {
   box-sizing: border-box;
 }
 
 :root {
-  --esmi-teal: #036467;
-  --esmi-gold: #d0a44c;
-  --esmi-cream: #f8f8f4;
+  --esmi-teal: #036067;
+  --esmi-teal-light: #0f5c5e;
+  --esmi-gold: #c9a44c;
+  --esmi-cream: #fbf8f1;
   --esmi-navy: #0f2438;
+  --esmi-scroll-offset: 160px;
 }
 
 html {
@@ -18,9 +20,9 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: #ffffff;
+  background: var(--esmi-cream);
   color: #0f2438;
-  font-family: "Montserrat", sans-serif;
+  font-family: "DM Sans", sans-serif;
 }
 
 h1,
@@ -29,8 +31,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Montserrat", sans-serif !important;
-  font-weight: 700 !important;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 500 !important;
 }
 
 button,
@@ -45,5 +47,57 @@ button {
 }
 
 section {
-  scroll-margin-top: 160px;
+  scroll-margin-top: var(--esmi-scroll-offset);
+}
+
+small,
+[class*="eyebrow"],
+[class*="kicker"],
+[class*="category"],
+[class*="number"],
+[class*="counter"],
+[class*="badge"],
+[class*="rating"],
+[class*="label"],
+[class*="mark"] {
+  font-family: "DM Mono", monospace;
+}
+
+@media (max-width: 720px) {
+  small,
+  [class*="eyebrow"],
+  [class*="kicker"],
+  [class*="category"],
+  [class*="number"],
+  [class*="counter"],
+  [class*="badge"],
+  [class*="rating"],
+  [class*="label"],
+  [class*="mark"],
+  .esmi-announcement,
+  .esmi-announcement-separator,
+  .reviews-feature-brand p,
+  .review-author strong,
+  .esmi-footer__nabh-mark,
+  .announcement-tags li,
+  .doctor-details > span,
+  .doctor-profile-link,
+  .doctor-profile-facts span,
+  .doctor-profile-accordion-toggle,
+  .doctor-profile-photo-label,
+  .doctor-profile-cta > div:first-child > span,
+  .reviews-google-label {
+    font-size: max(12px, 1em);
+  }
+
+  button,
+  [role="button"],
+  a[class],
+  input,
+  select,
+  summary,
+  .home-floating-call,
+  .home-floating-whatsapp {
+    min-height: 44px;
+  }
 }

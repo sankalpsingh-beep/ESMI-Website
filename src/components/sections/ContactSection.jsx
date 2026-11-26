@@ -9,7 +9,7 @@ const appointmentTimes = [
   "11:00 AM - 01:00 PM",
   "01:00 PM - 03:00 PM",
   "03:00 PM - 05:00 PM",
-  "Emergency / Earliest Available",
+  "Earliest available",
 ];
 
 const departments = [
@@ -175,7 +175,7 @@ function ContactSection() {
             <img
               className="contact-illustration"
               src="/images/services/core-surgery/Physiotherapy%20Treatment%20and%20Sports%20Recovery.png"
-              alt="Sports physiotherapist guiding a patient through rehabilitation"
+              alt="Illustrative physiotherapy session"
             />
           </div>
 
@@ -363,6 +363,9 @@ function ContactSection() {
                 </p>
               )}
             </form>
+            <p className="contact-emergency-note">
+              For emergencies, call Excelcare Hospital directly.
+            </p>
           </div>
         </div>
       </div>

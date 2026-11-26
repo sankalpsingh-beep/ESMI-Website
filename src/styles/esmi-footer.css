@@ -12,7 +12,7 @@
   background:
     radial-gradient(circle at 0% 100%, rgba(13, 129, 130, 0.32), transparent 38%),
     radial-gradient(circle at 100% 0%, rgba(13, 129, 130, 0.24), transparent 36%),
-    #036467;
+    #036067;
   color: #ffffff;
   font-family: inherit;
 }
@@ -39,10 +39,47 @@
 
 .esmi-footer__identity img {
   display: block;
-  width: min(200px, 100%);
-  height: 80px;
+  width: min(300px, 100%);
+  height: 82px;
   object-fit: contain;
   object-position: left center;
+  filter: brightness(0) invert(1);
+}
+
+.esmi-footer__parent-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 4px;
+}
+
+.esmi-footer__parent-brand img {
+  display: block;
+  width: min(240px, 100%);
+  height: auto;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.esmi-footer__parent-brand strong {
+  color: #ffffff;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.esmi-footer__nabh-mark {
+  padding: 4px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .esmi-footer__wordmark {
@@ -78,7 +115,7 @@
   border: 1px solid #ffffff;
   border-radius: 6px;
   background: #ffffff;
-  color: #036467;
+  color: #036067;
   font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;

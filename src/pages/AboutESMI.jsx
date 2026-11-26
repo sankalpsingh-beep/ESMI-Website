@@ -138,7 +138,7 @@ function AboutESMI() {
           <figure className="about-hero__visual">
             <img
               src={aboutImage}
-              alt="Reception at Excelcare Sports Medicine Institute"
+              alt="Illustrative reception interior"
             />
             <figcaption>
               <span>ESMI</span>
