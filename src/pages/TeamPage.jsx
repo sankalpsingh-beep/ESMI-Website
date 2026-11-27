@@ -18,6 +18,17 @@ const teamCardSpecialties = {
   "/team/gopakumar": "Physiotherapy & Sports Science",
 };
 
+function isPhysiotherapist(member) {
+  const profile = member.profile || {};
+  return [
+    member.role,
+    profile.title,
+    profile.photoLabel,
+    ...(profile.specialties || []),
+    ...(profile.areasOfFocus || []),
+  ].join(" ").toLocaleLowerCase().includes("physio");
+}
+
 function TeamPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSpecialty, setSelectedSpecialty] = useState("all");
@@ -25,8 +36,8 @@ function TeamPage() {
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase();
   const teamMembers = doctors.filter((doctor) =>
     selectedTeamType === "physio"
-      ? doctor.role.toLocaleLowerCase().includes("physiotherapist")
-      : !doctor.role.toLocaleLowerCase().includes("physiotherapist")
+      ? isPhysiotherapist(doctor)
+      : !isPhysiotherapist(doctor)
   );
   const teamSpecialties = [...new Set(teamMembers.map((doctor) => doctor.role))]
     .sort((first, second) => first.localeCompare(second));
@@ -48,6 +59,12 @@ function TeamPage() {
   function clearFilters() {
     setSearchQuery("");
     setSelectedSpecialty("all");
+  }
+
+  function selectTeamType(type) {
+    setSelectedTeamType(type);
+    setSelectedSpecialty("all");
+    setSearchQuery("");
   }
 
   return (
@@ -100,7 +117,9 @@ function TeamPage() {
             </div>
 
             <p className="team-results-count" aria-live="polite">
-              {filteredDoctors.length} {filteredDoctors.length === 1 ? "doctor" : "doctors"}
+              {filteredDoctors.length} {selectedTeamType === "physio"
+                ? filteredDoctors.length === 1 ? "physiotherapist" : "physiotherapists"
+                : filteredDoctors.length === 1 ? "doctor" : "doctors"}
             </p>
           </div>
 
@@ -109,7 +128,7 @@ function TeamPage() {
               type="button"
               className={selectedTeamType === "doctors" ? "is-active" : ""}
               aria-pressed={selectedTeamType === "doctors"}
-              onClick={() => setSelectedTeamType("doctors")}
+              onClick={() => selectTeamType("doctors")}
             >
               Doctors
             </button>
@@ -117,14 +136,14 @@ function TeamPage() {
               type="button"
               className={selectedTeamType === "physio" ? "is-active" : ""}
               aria-pressed={selectedTeamType === "physio"}
-              onClick={() => setSelectedTeamType("physio")}
+              onClick={() => selectTeamType("physio")}
             >
               Physiotherapists
             </button>
           </div>
 
           {filteredDoctors.length > 0 ? (
-            <div className="team-directory-grid" aria-label="ESMI doctors">
+            <div className="team-directory-grid" aria-label={selectedTeamType === "physio" ? "ESMI physiotherapists" : "ESMI doctors"}>
               {filteredDoctors.map((doctor) => (
               <article className="team-member-card" key={doctor.id}>
                 <Link

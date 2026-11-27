@@ -12,7 +12,7 @@
     linear-gradient(180deg, rgba(13, 129, 130, 0.09), transparent 19%),
     #f8fcfc;
   color: var(--ns-ink);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Montserrat", sans-serif;
   line-height: 1.65;
   overflow: hidden;
 }
@@ -74,8 +74,9 @@
     var(--nonsurg-hero-image),
     linear-gradient(125deg, #102d34 0%, #123f45 58%, #102d34 100%);
   background-position: center, center top, center;
-  background-size: cover;
+  background-size: cover, 100% auto, cover;
   background-repeat: no-repeat;
+  animation: esmi-hero-bg-zoom 9s cubic-bezier(0.2, 0.65, 0.35, 1) both;
 }
 
 .nonsurg-hero::before {
@@ -321,7 +322,7 @@
   background: linear-gradient(125deg,rgba(255,255,255,.94),rgba(235,248,247,.74));
   box-shadow: 0 10px 25px rgba(16,73,77,.07), inset 0 1px 0 #fff;
   color: #17474b;
-  font: 700 .92rem/1.4 "DM Sans", sans-serif;
+  font: 700 .92rem/1.4 "Montserrat", sans-serif;
   text-align: left;
   cursor: pointer;
   transition: transform .22s ease, background .22s ease, box-shadow .22s ease, color .22s ease;
@@ -428,6 +429,10 @@
 }
 .nonsurg-intro__feature-bottom span.is-active { width: 45px; background: #f2d18e; }
 @keyframes nonsurgFeatureIn { from { opacity: .65; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 720px) {
+  .nonsurg-hero { background-size: cover; animation: none; }
+}
 
 /* Procedure treatments */
 

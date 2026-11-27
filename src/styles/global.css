@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
 
 * {
   box-sizing: border-box;
@@ -22,7 +22,7 @@ body {
   min-width: 320px;
   background: var(--esmi-cream);
   color: #0f2438;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 h1,
@@ -31,7 +31,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Instrument Serif", Georgia, serif !important;
+  font-family: "Montserrat", Georgia, serif !important;
   font-weight: 500 !important;
 }
 
@@ -50,6 +50,33 @@ section {
   scroll-margin-top: var(--esmi-scroll-offset);
 }
 
+.section-text-visible {
+  animation: section-text-appear 480ms ease-out var(--section-text-delay, 0ms) both;
+}
+
+.about-hero__visual img,
+.rehab-hero__visual img,
+.orthobio-hero__visual img,
+.doctor-profile-photo img {
+  animation: esmi-hero-photo-zoom 9s cubic-bezier(0.2, 0.65, 0.35, 1) both;
+  transform-origin: center;
+}
+
+@keyframes esmi-hero-photo-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes esmi-hero-bg-zoom {
+  from { background-size: cover, 100% auto, cover; }
+  to { background-size: cover, 112% auto, cover; }
+}
+
+@keyframes section-text-appear {
+  from { opacity: 0.78; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 small,
 [class*="eyebrow"],
 [class*="kicker"],
@@ -60,7 +87,7 @@ small,
 [class*="rating"],
 [class*="label"],
 [class*="mark"] {
-  font-family: "DM Mono", monospace;
+  font-family: "Montserrat", monospace;
 }
 
 @media (max-width: 720px) {
@@ -99,5 +126,23 @@ small,
   .home-floating-call,
   .home-floating-whatsapp {
     min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-text-visible {
+    animation: none !important;
+  }
+
+  .about-hero__visual img,
+  .rehab-hero__visual img,
+  .orthobio-hero__visual img,
+  .doctor-profile-photo img,
+  .core-surgery-hero,
+  .nonsurg-hero,
+  .rehab-hero,
+  .orthobio-hero,
+  .latarjet-hero {
+    animation: none !important;
   }
 }

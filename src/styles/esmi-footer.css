@@ -30,22 +30,6 @@
   max-width: 360px;
 }
 
-.esmi-footer__identity {
-  display: inline-flex;
-  align-items: center;
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.esmi-footer__identity img {
-  display: block;
-  width: min(300px, 100%);
-  height: 82px;
-  object-fit: contain;
-  object-position: left center;
-  filter: brightness(0) invert(1);
-}
-
 .esmi-footer__parent-brand {
   display: flex;
   align-items: center;
@@ -65,7 +49,7 @@
 
 .esmi-footer__parent-brand strong {
   color: #ffffff;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Montserrat", Georgia, serif;
   font-size: 1.1rem;
   font-weight: 500;
 }
@@ -75,7 +59,7 @@
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 4px;
   color: rgba(255, 255, 255, 0.9);
-  font-family: "DM Mono", monospace;
+  font-family: "Montserrat", monospace;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.04em;

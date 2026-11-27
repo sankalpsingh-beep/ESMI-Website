@@ -13,12 +13,23 @@ const teamCardSpecialties = {
   "/team/gopakumar": "Physiotherapy & Sports Science",
 };
 
+function isPhysiotherapist(member) {
+  const profile = member.profile || {};
+  return [
+    member.role,
+    profile.title,
+    profile.photoLabel,
+    ...(profile.specialties || []),
+    ...(profile.areasOfFocus || []),
+  ].join(" ").toLocaleLowerCase().includes("physio");
+}
+
 function DoctorsSection() {
   const [selectedTeamType, setSelectedTeamType] = useState("doctors");
   const teamMembers = doctors.filter((doctor) =>
     selectedTeamType === "physio"
-      ? doctor.role.toLocaleLowerCase().includes("physiotherapist")
-      : !doctor.role.toLocaleLowerCase().includes("physiotherapist")
+      ? isPhysiotherapist(doctor)
+      : !isPhysiotherapist(doctor)
   );
 
   return (
@@ -58,11 +69,14 @@ function DoctorsSection() {
 
       <div className="doctors-carousel">
         <div
+          key={selectedTeamType}
           className="doctors-track"
+          role="list"
+          aria-live="polite"
           aria-label={`ESMI ${selectedTeamType === "doctors" ? "doctor" : "physiotherapist"} profiles`}
         >
           {teamMembers.map((doctor, index) => (
-              <article className="doctor-card" key={doctor.id}>
+              <article className="doctor-card" key={doctor.id} role="listitem">
                 <div className="doctor-photo">
                   <img src={doctor.image} alt={doctor.name} loading="lazy" />
                   <span>{String(index + 1).padStart(2, "0")}</span>

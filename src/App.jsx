@@ -29,6 +29,7 @@ import ACLReconstruction from "./pages/core sports surgery/ACLReconstruction";
 import NotFoundPage from "./pages/NotFoundPage";
 import LegalPage from "./pages/LegalPage";
 import AnnouncementsPage from "./pages/AnnouncementsPage";
+import { doctors } from "./data/doctors";
 
 import "./styles/global.css";
 import "./App.css";
@@ -76,26 +77,60 @@ function RouteScrollManager() {
   return null;
 }
 
+function SectionTextMotion() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const sections = document.querySelectorAll("main section");
+    if (!sections.length || !("IntersectionObserver" in window)) return undefined;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const textNodes = entry.target.querySelectorAll(
+          "h1, h2, h3, p, li, label, legend, blockquote"
+        );
+        textNodes.forEach((node, index) => {
+          node.style.setProperty("--section-text-delay", `${Math.min(index, 7) * 45}ms`);
+          node.classList.add("section-text-visible");
+        });
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  return null;
+}
+
 const pageMetadata = {
   "/": {
-    title: "Sports Medicine & Arthroscopy in Bengaluru | ESMI",
-    description: "ESMI is the sports medicine unit of Excelcare Hospital, Banashankari. Arthroscopy, regenerative therapies and sports physiotherapy in Bengaluru.",
+    title: "Sports Medicine & Arthroscopy in Bangalore | ESMI, Excelcare Hospital",
+    description: "ESMI is the sports medicine unit of Excelcare Hospital, Banashankari. Arthroscopic surgery, regenerative therapies and sports physiotherapy. Call +91 63624 96493.",
   },
   "/core-sports-medicine-surgery": {
-    title: "Sports Medicine Surgery | ESMI Bengaluru",
-    description: "Keyhole surgery for ACL, knee, shoulder, hip, elbow and ankle injuries at Excelcare Hospital, Banashankari.",
+    title: "Arthroscopic & Sports Injury Surgery in Bangalore | ESMI",
+    description: "Keyhole surgery for ACL, meniscus, shoulder dislocation, rotator cuff, hip and ankle injuries at Excelcare Hospital, Banashankari, Bengaluru.",
+  },
+  "/non-surgical-sports-medicine": {
+    title: "Non-Surgical Sports Injury Care in Bangalore | ESMI",
+    description: "Sports injury assessment and non-surgical treatment at Excelcare Hospital, Banashankari, Bengaluru.",
   },
   "/orthobiologics": {
-    title: "PRP & Regenerative Therapies Bengaluru | ESMI",
-    description: "PRP, BMAC, hyaluronic acid and prolotherapy for tendon, ligament, cartilage and joint problems at ESMI.",
+    title: "PRP & Regenerative Therapies in Bangalore | ESMI",
+    description: "PRP, BMAC, hyaluronic acid and prolotherapy for tendon, ligament and cartilage problems at ESMI, Excelcare Hospital, Banashankari.",
   },
   "/rehabilitation": {
-    title: "Sports Physiotherapy & Rehabilitation Bengaluru | ESMI",
-    description: "Supervised sports physiotherapy, post-surgery rehabilitation and return-to-sport testing at Excelcare Hospital.",
+    title: "Sports Physiotherapy & Rehabilitation in Banashankari | ESMI",
+    description: "Supervised sports physiotherapy, post-surgery rehabilitation and return-to-sport testing at ESMI, Excelcare Hospital, Bengaluru.",
   },
   "/contact": {
-    title: "Book a Consultation | ESMI Bengaluru",
-    description: "Book an ESMI sports medicine consultation or WhatsApp the team at Excelcare Hospital, Banashankari.",
+    title: "Book a Consultation | ESMI, Excelcare Hospital, Banashankari",
+    description: "Book a sports injury consultation at ESMI. Call or WhatsApp +91 63624 96493. Monday to Saturday.",
   },
   "/team": {
     title: "Sports Medicine Team | ESMI Bengaluru",
@@ -113,12 +148,22 @@ function PageMetadata() {
   useEffect(() => {
     let metadata = pageMetadata[pathname];
     if (!metadata && pathname.startsWith("/team/")) {
-      const slugName = pathname.split("/").pop()
+      const doctor = doctors.find((item) => item.href === pathname);
+      const slugName = doctor?.name || pathname.split("/").pop()
         .replace(/-/g, " ")
         .replace(/\b\w/g, (character) => character.toUpperCase());
+      const title = doctor?.profile?.title || doctor?.role || "Sports Medicine Specialist";
+      const specialties = doctor?.profile?.areasOfFocus?.slice(0, 2) || doctor?.profile?.specialties || [doctor?.role].filter(Boolean);
+      const training = doctor?.profile?.qualifications || doctor?.profile?.credentials || [];
+      const specialtyLine = specialties.length
+        ? `specializes in ${specialties.join(" and ")}`
+        : `is a ${title}`;
+      const trainingLine = training.length
+        ? `, with training including ${training.slice(0, 3).join(", ")}`
+        : "";
       metadata = {
-        title: `${slugName} | ESMI Team Bengaluru`,
-        description: `Consult ${slugName} at Excelcare Sports Medicine Institute, Banashankari, Bengaluru.`,
+        title: `${slugName}, ${title} in Bangalore | ESMI`,
+        description: `${slugName} ${specialtyLine}${trainingLine}. Consults at Excelcare Hospital, Banashankari.`,
       };
     }
     metadata = metadata || {
@@ -167,6 +212,7 @@ function App() {
   return (
     <BrowserRouter>
       <RouteScrollManager />
+      <SectionTextMotion />
       <PageMetadata />
       <Routes>
         <Route path="/" element={<HomePage />} />

@@ -18,23 +18,13 @@ const centreLinks = [
   { label: "Diagnostics & Imaging", href: "/#location" },
 ];
 
-function ESMIFooter({
-  logoSrc = "/images/services/core-surgery/esmi-logo-white.png",
-}) {
+function ESMIFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="esmi-footer" id="contact">
       <div className="esmi-footer__inner">
         <div className="esmi-footer__brand">
-          <a className="esmi-footer__identity" href="#home" aria-label="ESMI home">
-            {logoSrc ? (
-              <img src={logoSrc} alt="ESMI - Excelcare Sports Medicine Institute" />
-            ) : (
-              <span className="esmi-footer__wordmark">ESMI</span>
-            )}
-          </a>
-
           <div className="esmi-footer__parent-brand">
             <img src="/images/services/core-surgery/esmi-excelcare-sports-medicine-logo.png" alt="Excelcare Hospital and ESMI logo" />
             <strong>Excelcare Hospital</strong>
