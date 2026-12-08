@@ -174,7 +174,7 @@ function ContactSection() {
 
             <img
               className="contact-illustration"
-              src="/images/services/core-surgery/Physiotherapy%20Treatment%20and%20Sports%20Recovery.png"
+              src="/images/services/core-surgery/physiotherapy-treatment-sports-recovery.png"
               alt="Illustrative physiotherapy session"
             />
           </div>
