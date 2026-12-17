@@ -4,43 +4,12 @@ import {
   Handshake,
   Megaphone,
   Search,
-  Sparkles,
 } from "lucide-react";
 import Navbar from "../components/layout/Navbar";
 import ESMIFooter from "../components/sections/ESMIFooter";
 import "../styles/announcements.css";
 
-const featured = {
-  category: "Collaboration",
-  title: "NAYARUPA – Plastic & Reconstructive Surgery",
-  tagline: "Reconstruct • Restore • Renew",
-  content:
-    "Excelcare Hospital, in collaboration with Nypunya Plastic Surgery LLP, introduces NAYARUPA — dedicated plastic and reconstructive surgery services focused on restoring form, function and confidence.",
-  tags: [
-    "Plastic Surgery",
-    "Reconstructive Surgery",
-    "Trauma & Burns",
-    "Cancer Reconstruction",
-    "Hand & Microsurgery",
-  ],
-};
-
 const updates = [
-  {
-    category: "Collaboration",
-    title: "NAYARUPA – Plastic & Reconstructive Surgery",
-    tagline: "Reconstruct • Restore • Renew",
-    content:
-      "Excelcare Hospital, in collaboration with Nypunya Plastic Surgery LLP, introduces NAYARUPA — dedicated plastic and reconstructive surgery services focused on restoring form, function and confidence.",
-    tags: [
-      "Plastic Surgery",
-      "Reconstructive Surgery",
-      "Trauma & Burns",
-      "Cancer Reconstruction",
-      "Hand & Microsurgery",
-    ],
-    icon: Handshake,
-  },
   {
     category: "Collaboration",
     title: "ESMI × Stride Sports Football Club",
@@ -61,10 +30,10 @@ const updates = [
   },
   {
     category: "Events",
-    title: "ExcelCare Sports Medicine Institute Launch",
+    title: "Excelcare Sports Medicine Institute Launch",
     tagline: "A new era of movement has begun",
     content:
-      "Highlights from the inauguration of ExcelCare Sports Medicine Institute and our advanced Physiotherapy Department, inaugurated by Mr. Anil Kumble, Former Captain and Indian Cricket Icon.",
+      "Highlights from the inauguration of Excelcare Sports Medicine Institute and our advanced Physiotherapy Department, inaugurated by Mr. Anil Kumble, Former Captain and Indian Cricket Icon.",
     tags: ["ESMI Launch", "Physiotherapy", "Sports Medicine"],
     meta: "Launch Event",
     icon: CalendarDays,
@@ -93,11 +62,6 @@ export default function AnnouncementsPage() {
       .includes(normalizedQuery);
     return matchesCategory && matchesSearch;
   }), [activeCategory, normalizedQuery]);
-
-  const showFeatured = (activeCategory === "All" || activeCategory === "Collaboration") &&
-    `${featured.title} ${featured.content} ${featured.tags.join(" ")}`
-      .toLocaleLowerCase()
-      .includes(normalizedQuery);
 
   return (
     <div className="announcements-page">
@@ -130,37 +94,11 @@ export default function AnnouncementsPage() {
 
         <header className="announcements-heading">
           <div>
-            <span className="announcements-eyebrow">Excelcare Hospital</span>
+            <span className="announcements-eyebrow">ESMI</span>
             <h1>Announcements <em>&amp; Collaborations</em></h1>
           </div>
-          <p>What’s happening at Excelcare. New collaborations, events and hospital updates will be added here as they are announced.</p>
+          <p>What’s happening at ESMI. New collaborations, events and hospital updates will be added here as they are announced.</p>
         </header>
-
-        {showFeatured && (
-          <>
-          <p className="announcement-featured-label"><Sparkles size={17} aria-hidden="true" /> Featured Announcement</p>
-          <section className="announcement-featured" aria-labelledby="announcement-featured-title">
-            <div className="announcement-featured__panel">
-              <span className="announcement-featured__icon" aria-hidden="true">
-                <Handshake size={27} />
-              </span>
-              <span className="announcement-featured__category">Collaboration</span>
-              <strong>Reconstruct •<br />Restore • Renew</strong>
-            </div>
-            <div className="announcement-featured__body">
-              <div className="announcement-meta">
-                <CalendarDays size={16} aria-hidden="true" />
-                <span>2026</span>
-                <span>{featured.category}</span>
-              </div>
-              <h2 id="announcement-featured-title">{featured.title}</h2>
-              <strong className="announcement-featured__tagline">{featured.tagline}</strong>
-              <p>{featured.content}</p>
-              <TagList tags={featured.tags} />
-            </div>
-          </section>
-          </>
-        )}
 
         <section className="announcements-list" aria-label="All announcements">
           {visibleUpdates.map((update) => {

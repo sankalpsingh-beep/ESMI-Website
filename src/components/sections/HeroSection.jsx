@@ -1,4 +1,5 @@
 import heroImage from "../../assets/Home/Hero/1.webp";
+import AIGeneratedNote from "../ui/AIGeneratedNote";
 import "../../styles/hero.css";
 
 function HeroSection() {
@@ -20,6 +21,10 @@ function HeroSection() {
             fetchPriority="high"
           />
           <div className="hero-image-overlay" />
+          <AIGeneratedNote
+            overlay
+            className="ai-image-disclosure--bottom-left"
+          />
         </div>
 
         <div className="hero-content">

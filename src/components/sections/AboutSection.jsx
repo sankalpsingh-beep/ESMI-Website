@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import aboutBackground from "../../assets/Home/Hero/esmi-about-reception.webp";
+import esmiLogo from "../../assets/Home/Hero/ESMI Logo (2).png";
 import "../../styles/about.css";
 
 const statistics = [
@@ -59,7 +60,7 @@ function AboutSection() {
 
           <img
             src={aboutBackground}
-            alt="Illustrative reception interior with a sports medicine institute sign"
+            alt="Reception interior at Excelcare Sports Medicine Institute"
             className="about-background-image"
           />
 
@@ -74,7 +75,7 @@ function AboutSection() {
             </div>
 
             <div className="about-parent-brand" aria-label="Excelcare Hospital">
-              <img src="/images/services/core-surgery/esmi-excelcare-sports-medicine-logo.png" alt="Excelcare Hospital and ESMI logo" />
+              <img src={esmiLogo} alt="Excelcare Hospital and ESMI logo" />
               <span>Excelcare Hospital</span>
               <span className="about-nabh-mark">NABH Accredited</span>
             </div>

@@ -1,0 +1,42 @@
+.ai-image-disclosure {
+  display: block;
+  color: #5b6d6d;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ai-image-disclosure--overlay {
+  position: absolute;
+  z-index: 6;
+  right: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  background: rgba(13, 40, 43, 0.76);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+.ai-image-disclosure--caption {
+  margin-top: 5px;
+}
+
+.ai-image-disclosure--top-left {
+  top: 12px;
+  right: auto;
+  bottom: auto;
+  left: 12px;
+}
+
+.ai-image-disclosure--top-right {
+  top: 12px;
+  bottom: auto;
+}
+
+.ai-image-disclosure--bottom-left {
+  right: auto;
+  left: 12px;
+}

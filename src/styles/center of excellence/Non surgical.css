@@ -12,7 +12,7 @@
     linear-gradient(180deg, rgba(13, 129, 130, 0.09), transparent 19%),
     #f8fcfc;
   color: var(--ns-ink);
-  font-family: "Montserrat", sans-serif;
+  font-family: "DM Sans", sans-serif;
   line-height: 1.65;
   overflow: hidden;
 }
@@ -322,7 +322,7 @@
   background: linear-gradient(125deg,rgba(255,255,255,.94),rgba(235,248,247,.74));
   box-shadow: 0 10px 25px rgba(16,73,77,.07), inset 0 1px 0 #fff;
   color: #17474b;
-  font: 700 .92rem/1.4 "Montserrat", sans-serif;
+  font: 700 .92rem/1.4 "DM Sans", sans-serif;
   text-align: left;
   cursor: pointer;
   transition: transform .22s ease, background .22s ease, box-shadow .22s ease, color .22s ease;

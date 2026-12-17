@@ -9,7 +9,7 @@
   padding: clamp(40px, 6vw, 88px) 0;
   background: #f3f8f7;
   color: var(--about-ink);
-  font-family: "Montserrat", "Segoe UI", sans-serif;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
   line-height: 1.65;
   scroll-margin-top: 100px;
 }
@@ -154,7 +154,7 @@
   border-radius: 10px;
   background: var(--about-teal);
   color: #fff;
-  font: 700 .9rem/1.4 "Montserrat", "Segoe UI", sans-serif;
+  font: 700 .9rem/1.4 "DM Sans", "Segoe UI", sans-serif;
   text-align: center;
   text-decoration: none;
   cursor: pointer;

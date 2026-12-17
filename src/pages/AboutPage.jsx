@@ -16,6 +16,7 @@ import {
 
 const aboutImage = "/images/about.png";
 import "../styles/about-esmi.css";
+import AIGeneratedNote from "../components/ui/AIGeneratedNote";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 
@@ -143,6 +144,10 @@ function AboutESMI() {
                 <span>ESMI</span>
                 Excelcare Sports Medicine Institute
               </figcaption>
+              <AIGeneratedNote
+                overlay
+                className="ai-image-disclosure--top-left"
+              />
             </figure>
           </div>
         </section>

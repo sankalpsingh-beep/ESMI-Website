@@ -29,6 +29,9 @@ import ACLReconstruction from "./pages/core sports surgery/ACLReconstruction";
 import NotFoundPage from "./pages/NotFoundPage";
 import LegalPage from "./pages/LegalPage";
 import AnnouncementsPage from "./pages/AnnouncementsPage";
+import AdminLoginPage from "./pages/AdminLoginPage";
+import AdminLeadsPage from "./pages/AdminLeadsPage";
+import ProtectedAdminRoute from "./components/admin/ProtectedAdminRoute";
 import { doctors } from "./data/doctors";
 
 import "./styles/global.css";
@@ -296,6 +299,15 @@ function App() {
         />
         <Route path="/privacy-policy" element={<LegalPage type="privacy" />} />
         <Route path="/terms" element={<LegalPage type="terms" />} />
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route
+          path="/admin/leads"
+          element={
+            <ProtectedAdminRoute>
+              <AdminLeadsPage />
+            </ProtectedAdminRoute>
+          }
+        />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

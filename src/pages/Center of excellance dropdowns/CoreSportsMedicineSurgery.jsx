@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
+import AIGeneratedNote from "../../components/ui/AIGeneratedNote";
 import "../../styles/center of excellence/CoreSportsMedicineSurgery.css";
 const heroImage = "/images/core-sports-surgery-hero.png";
 const introPoints = [
@@ -173,6 +174,7 @@ export default function CoreSportsMedicineSurgery() {
               </div>
             </div>
           </div>
+          <AIGeneratedNote overlay />
         </section>
         <section className="core-surgery-intro" aria-labelledby="core-surgery-intro-title">
           <div className="core-surgery-shell">

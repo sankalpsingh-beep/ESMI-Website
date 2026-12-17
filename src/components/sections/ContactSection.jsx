@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { Mail, MapPin, MessageSquareText, Send } from "lucide-react";
+import { Clock, Mail, MapPin, MessageSquareText, Send } from "lucide-react";
 import { doctors } from "../../data/doctors";
 import { LOCATION_MAP_URL } from "../../data/navigation";
+import { supabase } from "../../lib/supabaseClient";
+import AIGeneratedNote from "../ui/AIGeneratedNote";
 import "../../styles/contact.css";
 
 const appointmentTimes = [
@@ -46,11 +48,13 @@ const initialFormState = {
   source: "",
   message: "",
   consent: false,
+  website: "",
 };
 
 function ContactSection() {
   const [formData, setFormData] = useState(initialFormState);
   const [submissionStatus, setSubmissionStatus] = useState("idle");
+  const [notificationFailed, setNotificationFailed] = useState(false);
 
   function handleChange(event) {
     const { name, value, checked, type } = event.target;
@@ -64,40 +68,70 @@ function ContactSection() {
     if (submissionStatus !== "idle") {
       setSubmissionStatus("idle");
     }
+    setNotificationFailed(false);
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-    if (!accessKey) {
-      setSubmissionStatus("error");
-      return;
-    }
-
     setSubmissionStatus("sending");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `New ESMI enquiry from ${formData.name}`,
-          from_name: formData.name,
-          ...formData,
-        }),
-      });
-      const result = await response.json();
+      if (formData.website.trim()) {
+        setSubmissionStatus("success");
+        setNotificationFailed(false);
+        setFormData(initialFormState);
+        return;
+      }
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Submission failed");
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+      const [leadResult, notificationResult] = await Promise.allSettled([
+        supabase.functions
+          .invoke("submit-appointment", { body: formData })
+          .then(({ data, error }) => {
+            if (error) throw error;
+            return data;
+          }),
+        (async () => {
+          if (!accessKey) throw new Error("Web3Forms access key is not configured.");
+
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              access_key: accessKey,
+              subject: `New ESMI enquiry from ${formData.name}`,
+              from_name: formData.name,
+              ...formData,
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok || !result.success) {
+            throw new Error(result.message || "Web3Forms submission failed.");
+          }
+        })(),
+      ]);
+
+      if (leadResult.status === "fulfilled" && leadResult.value?.ignored) {
+        setSubmissionStatus("success");
+        setNotificationFailed(false);
+        setFormData(initialFormState);
+        return;
+      }
+
+      const leadSaved =
+        leadResult.status === "fulfilled" && leadResult.value?.success;
+      const notificationSent = notificationResult.status === "fulfilled";
+
+      if (!leadSaved && !notificationSent) {
+        throw new Error("Both appointment submission services failed.");
       }
 
       setSubmissionStatus("success");
+      setNotificationFailed(!notificationSent);
       setFormData(initialFormState);
     } catch {
       setSubmissionStatus("error");
@@ -123,7 +157,7 @@ function ContactSection() {
                 <div className="contact-detail-icon">
                   <MapPin size={18} />
                 </div>
-                <div>
+                <div className="contact-detail-content">
                   <strong>Visit us</strong>
                   <span>
                     Excelcare Hospital, #3/2, 27th Cross, Monotype Road,
@@ -136,7 +170,7 @@ function ContactSection() {
                 <div className="contact-detail-icon">
                   <Mail size={18} />
                 </div>
-                <div>
+                <div className="contact-detail-content">
                   <strong>Email</strong>
                   <a href="mailto:esmi.excelcare@gmail.com">esmi.excelcare@gmail.com</a>
                 </div>
@@ -146,7 +180,7 @@ function ContactSection() {
                 <div className="contact-detail-icon">
                   <MessageSquareText size={18} />
                 </div>
-                <div>
+                <div className="contact-detail-content">
                   <strong>Call or WhatsApp</strong>
                   <span>
                     <a href="tel:+916362496493">+91 63624 96493</a>
@@ -160,9 +194,9 @@ function ContactSection() {
 
               <div className="contact-detail-item">
                 <div className="contact-detail-icon">
-                  <MapPin size={18} />
+                  <Clock size={18} />
                 </div>
-                <div>
+                <div className="contact-detail-content">
                   <strong>Opening hours</strong>
                   <span>Monday–Saturday 9:00 AM–5:00 PM; Sunday closed.</span>
                   <a href={LOCATION_MAP_URL} target="_blank" rel="noreferrer">
@@ -177,10 +211,23 @@ function ContactSection() {
               src="/images/services/core-surgery/physiotherapy-treatment-sports-recovery.png"
               alt="Illustrative physiotherapy session"
             />
+            <AIGeneratedNote className="ai-image-disclosure--caption" />
           </div>
 
           <div className="contact-form-panel">
             <form className="contact-form" onSubmit={handleSubmit}>
+              <label className="contact-honeypot" aria-hidden="true">
+                Website
+                <input
+                  name="website"
+                  type="text"
+                  value={formData.website}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </label>
+
               <div className="contact-field">
                 <label htmlFor="name" className="contact-label">
                   Your name <span className="contact-required">Required</span>
@@ -358,7 +405,9 @@ function ContactSection() {
                   role={submissionStatus === "error" ? "alert" : "status"}
                 >
                   {submissionStatus === "success"
-                    ? "Thank you. Your request has been sent. Our team will contact you by phone or WhatsApp."
+                    ? notificationFailed
+                      ? "Your request has been saved, but we couldn't notify the team automatically. Please call or WhatsApp us to follow up."
+                      : "Thank you. Your request has been sent. Our team will contact you by phone or WhatsApp."
                     : "We couldn't send your message. Please try again or contact us by email."}
                 </p>
               )}

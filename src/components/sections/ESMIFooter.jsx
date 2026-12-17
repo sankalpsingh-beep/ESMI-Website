@@ -1,5 +1,6 @@
 import "../../styles/esmi-footer.css";
 import { LOCATION_DIRECTIONS_URL } from "../../data/navigation";
+import esmiLogo from "../../assets/Home/Hero/ESMI Logo (2).png";
 
 const exploreLinks = [
   { label: "Home", href: "/" },
@@ -27,7 +28,7 @@ function ESMIFooter() {
       <div className="esmi-footer__inner">
         <div className="esmi-footer__brand">
           <div className="esmi-footer__parent-brand">
-            <img src="/images/services/core-surgery/esmi-excelcare-sports-medicine-logo.png" alt="Excelcare Hospital and ESMI logo" />
+            <img src={esmiLogo} alt="Excelcare Hospital and ESMI logo" />
             <strong>Excelcare Hospital</strong>
             <span className="esmi-footer__nabh-mark">NABH Accredited</span>
           </div>

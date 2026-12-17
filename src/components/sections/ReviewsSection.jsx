@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Quote, Star } from "lucide-react";
+import AIGeneratedNote from "../ui/AIGeneratedNote";
 import "../../styles/reviews.css";
 
 const reviews = [
@@ -97,6 +98,10 @@ function ReviewsSection() {
             />
 
             <div className="reviews-feature-shade" />
+            <AIGeneratedNote
+              overlay
+              className="ai-image-disclosure--top-right"
+            />
 
             <div className="reviews-feature-brand">
               <span>ESMI</span>

@@ -3,6 +3,7 @@ import { ArrowRight, ArrowLeft, Check, CheckCircle2, ChevronDown, MapPin, Calend
 import Navbar from "../../components/layout/Navbar";
 import CoreSurgeryOverviewCards from "../../components/sections/CoreSurgeryOverviewCards";
 import Footer from "../../components/layout/Footer";
+import AIGeneratedNote from "../../components/ui/AIGeneratedNote";
 import heroImage from "../../assets/Core sports surgery/shoulder-arthroscopy.png";
 import "../../styles/core sports surgery/Shoulderarthroscopylatarjet.css";
 
@@ -212,6 +213,7 @@ export default function ShoulderArthroscopyLatarjet() {
               </ul>
             </aside>
           </div>
+          <AIGeneratedNote overlay />
         </section>
 
         {/* OVERVIEW */}
@@ -323,6 +325,7 @@ export default function ShoulderArthroscopyLatarjet() {
               </a>
             </div>
           </div>
+          <AIGeneratedNote overlay />
         </section>
       </main>
 

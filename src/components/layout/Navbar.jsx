@@ -18,6 +18,7 @@ import {
   navigationItems,
   surgeryItems,
 } from "../../data/navigation";
+import esmiLogo from "../../assets/Home/Hero/ESMI Logo (2).png";
 import "../../styles/navbar.css";
 
 const centreOfExcellencePages = {
@@ -205,12 +206,6 @@ function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  function toggleDesktopDropdown(dropdownName) {
-    setDesktopDropdown((currentDropdown) =>
-      currentDropdown === dropdownName ? null : dropdownName
-    );
-  }
-
   function toggleMobileDropdown(dropdownName) {
     setMobileDropdown((currentDropdown) =>
       currentDropdown === dropdownName ? null : dropdownName
@@ -230,7 +225,7 @@ function Navbar() {
               aria-label="Go to ESMI homepage"
             >
               <img
-                src="/images/services/core-surgery/esmi-excelcare-sports-medicine-logo.png"
+                src={esmiLogo}
                 alt="ESMI - Excelcare Sports Medicine Institute"
                 className="esmi-logo"
               />
@@ -270,6 +265,18 @@ function Navbar() {
                           ? " esmi-navigation-item-about"
                           : ""
                       }`}
+                      onMouseEnter={() => {
+                        if (hasDropdown) {
+                          setDesktopDropdown(dropdownName);
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (hasDropdown) {
+                          setDesktopDropdown((currentDropdown) =>
+                            currentDropdown === dropdownName ? null : currentDropdown
+                          );
+                        }
+                      }}
                     >
                       {hasDropdown ? (
                         <>
@@ -277,19 +284,11 @@ function Navbar() {
                             to={getItemDestination(item)}
                             className={`esmi-navigation-link esmi-navigation-parent-link${isOpen ? " esmi-navigation-link-open" : ""}`}
                             onClick={closeNavigation}
-                          >
-                            <span>{item.label}</span>
-                          </Link>
-                          <button
-                            type="button"
-                            className={`esmi-navigation-link esmi-navigation-toggle ${isOpen ? "esmi-navigation-link-open" : ""}`}
-                            onClick={() =>
-                              toggleDesktopDropdown(dropdownName)
-                            }
                             aria-expanded={isOpen}
                             aria-haspopup="true"
                             aria-controls={`esmi-dropdown-${dropdownName}`}
                           >
+                            <span>{item.label}</span>
                             <ChevronDown
                               size={13}
                               strokeWidth={2}
@@ -297,7 +296,7 @@ function Navbar() {
                                 isOpen ? "esmi-chevron-open" : ""
                               }`}
                             />
-                          </button>
+                          </Link>
 
                           {isOpen && (
                             <div

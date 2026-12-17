@@ -1,0 +1,547 @@
+.esmi-admin-login-page,
+.esmi-admin-gate {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top right, rgba(3, 96, 103, 0.1), transparent 34%),
+    #fbf8f1;
+  color: #0f2438;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+}
+
+.esmi-admin-login-card,
+.esmi-admin-gate > div {
+  width: min(100%, 440px);
+  padding: 34px;
+  border: 1px solid rgba(3, 96, 103, 0.15);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(15, 36, 56, 0.1);
+}
+
+.esmi-admin-eyebrow {
+  color: #036067;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.esmi-admin-login-card h1,
+.esmi-admin-gate h1 {
+  margin: 10px 0;
+  color: #0f2438;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(2rem, 6vw, 2.7rem);
+}
+
+.esmi-admin-login-card > p,
+.esmi-admin-gate p {
+  margin: 0 0 24px;
+  color: #526273;
+  line-height: 1.65;
+}
+
+.esmi-admin-login-form {
+  display: grid;
+  gap: 18px;
+}
+
+.esmi-admin-login-form label {
+  display: grid;
+  gap: 8px;
+  color: #0f2438;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.esmi-admin-login-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid rgba(3, 96, 103, 0.2);
+  border-radius: 12px;
+  color: #0f2438;
+  font: inherit;
+}
+
+.esmi-admin-login-form input:focus,
+.esmi-admin-dashboard input:focus,
+.esmi-admin-dashboard select:focus,
+.esmi-admin-dashboard textarea:focus {
+  outline: 3px solid rgba(3, 96, 103, 0.14);
+  border-color: #036067;
+}
+
+.esmi-admin-login-form button,
+.esmi-admin-gate button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: #036067;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.esmi-admin-login-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.esmi-admin-back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #036067;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.esmi-admin-error,
+.esmi-admin-message--error {
+  color: #9d2929;
+}
+
+.esmi-admin-error {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.esmi-admin-dashboard {
+  min-height: 100vh;
+  background: #f7fbfb;
+  color: #1a1a1a;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+}
+
+.esmi-admin-dashboard-container {
+  width: min(1320px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.esmi-admin-dashboard-header {
+  padding: 42px 0 34px;
+  background: linear-gradient(135deg, #0f2438, #036067);
+  color: #fff;
+}
+
+.esmi-admin-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.esmi-admin-dashboard-header .esmi-admin-eyebrow {
+  color: #d7c18e;
+}
+
+.esmi-admin-dashboard-header h1 {
+  margin: 8px 0;
+  color: #fff;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.esmi-admin-dashboard-header p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.esmi-admin-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.esmi-admin-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.esmi-admin-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.esmi-admin-button--light {
+  background: #fff;
+  color: #036067;
+}
+
+.esmi-admin-button--gold {
+  background: #c9a44c;
+  color: #fff;
+}
+
+.esmi-admin-button--outline {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: #fff;
+}
+
+.esmi-admin-dashboard-body {
+  padding-top: 26px;
+  padding-bottom: 64px;
+}
+
+.esmi-admin-message {
+  margin: 0 0 16px;
+  padding: 13px 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.esmi-admin-message--error {
+  border-color: rgba(224, 82, 82, 0.22);
+  background: #fff5f5;
+}
+
+.esmi-admin-message--success {
+  border-color: rgba(13, 129, 130, 0.18);
+  background: #e8f5f3;
+  color: #036067;
+}
+
+.esmi-admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.esmi-admin-stat-card,
+.esmi-admin-filters,
+.esmi-admin-table-card {
+  border: 1px solid rgba(6, 96, 104, 0.13);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(1, 50, 56, 0.06);
+}
+
+.esmi-admin-stat-card {
+  padding: 20px;
+}
+
+.esmi-admin-stat-card strong {
+  display: block;
+  color: #036067;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.esmi-admin-stat-card span {
+  color: #4a6b67;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.esmi-admin-filters {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.5fr) repeat(3, minmax(140px, 0.8fr)) minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 14px;
+}
+
+.esmi-admin-search {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid rgba(6, 96, 104, 0.18);
+  border-radius: 12px;
+  color: #036067;
+}
+
+.esmi-admin-search input,
+.esmi-admin-filters select,
+.esmi-admin-date-filter input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid rgba(6, 96, 104, 0.18);
+  border-radius: 12px;
+  background: #fff;
+  color: #1a1a1a;
+  font: inherit;
+  font-size: 0.83rem;
+}
+
+.esmi-admin-search input {
+  padding: 0;
+  border: 0;
+}
+
+.esmi-admin-date-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4a6b67;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.esmi-admin-deleted-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #4a6b67;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.esmi-admin-deleted-toggle input {
+  accent-color: #036067;
+}
+
+.esmi-admin-table-card {
+  overflow: hidden;
+}
+
+.esmi-admin-table-scroll {
+  overflow-x: auto;
+}
+
+.esmi-admin-table-scroll table {
+  width: 100%;
+  min-width: 1320px;
+  border-collapse: collapse;
+}
+
+.esmi-admin-table-scroll th {
+  padding: 14px;
+  background: #e8f5f3;
+  color: #036067;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.esmi-admin-table-scroll td {
+  max-width: 300px;
+  padding: 14px;
+  border-top: 1px solid rgba(6, 96, 104, 0.12);
+  color: #243243;
+  font-size: 0.83rem;
+  vertical-align: top;
+}
+
+.esmi-admin-table-scroll td strong,
+.esmi-admin-table-scroll td span,
+.esmi-admin-table-scroll td small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.esmi-admin-table-scroll td strong {
+  color: #03383d;
+  line-height: 1.4;
+}
+
+.esmi-admin-table-scroll td span,
+.esmi-admin-table-scroll td small {
+  margin-top: 5px;
+  color: #4a6b67;
+  line-height: 1.4;
+}
+
+.esmi-admin-table-scroll td select,
+.esmi-admin-table-scroll td textarea {
+  width: 100%;
+  min-width: 120px;
+  padding: 9px;
+  border: 1px solid rgba(6, 96, 104, 0.2);
+  border-radius: 10px;
+  background: #fff;
+  color: #1a1a1a;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.esmi-admin-table-scroll td textarea {
+  min-width: 190px;
+  resize: vertical;
+}
+
+.esmi-admin-table-scroll details {
+  margin-top: 8px;
+  color: #036067;
+}
+
+.esmi-admin-table-scroll summary {
+  cursor: pointer;
+  font-size: 0.77rem;
+  font-weight: 800;
+}
+
+.esmi-admin-table-scroll details p {
+  max-width: 260px;
+  color: #4a6b67;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.esmi-admin-source {
+  width: fit-content;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #e8f5f3;
+  color: #036067 !important;
+  font-weight: 800;
+}
+
+.esmi-admin-small-button,
+.esmi-admin-record-button {
+  margin-top: 7px;
+  border: 0;
+  border-radius: 10px;
+  background: #036067;
+  color: #fff;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.esmi-admin-small-button {
+  padding: 8px 10px;
+}
+
+.esmi-admin-record-button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #fff5f5;
+  color: #9d2929;
+}
+
+.esmi-admin-record-button--restore {
+  background: #e8f5f3;
+  color: #036067;
+}
+
+.esmi-admin-small-button:disabled,
+.esmi-admin-record-button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.esmi-admin-status-label {
+  font-size: 0.7rem;
+  text-transform: capitalize;
+}
+
+.esmi-admin-row--deleted {
+  background: #fafafa;
+  opacity: 0.78;
+}
+
+.esmi-admin-empty {
+  padding: 34px !important;
+  color: #4a6b67 !important;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .esmi-admin-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .esmi-admin-search {
+    grid-column: span 2;
+  }
+
+  .esmi-admin-date-filter {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .esmi-admin-dashboard-container {
+    width: min(100% - 24px, 1320px);
+  }
+
+  .esmi-admin-header-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .esmi-admin-header-actions {
+    width: 100%;
+  }
+
+  .esmi-admin-header-actions .esmi-admin-button {
+    flex: 1 1 130px;
+  }
+
+  .esmi-admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .esmi-admin-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .esmi-admin-search,
+  .esmi-admin-date-filter {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .esmi-admin-login-card,
+  .esmi-admin-gate > div {
+    padding: 26px 20px;
+  }
+
+  .esmi-admin-dashboard-header {
+    padding: 30px 0 24px;
+  }
+
+  .esmi-admin-stats-grid,
+  .esmi-admin-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .esmi-admin-search,
+  .esmi-admin-date-filter {
+    grid-column: auto;
+  }
+
+  .esmi-admin-header-actions {
+    flex-direction: column;
+  }
+
+  .esmi-admin-header-actions .esmi-admin-button {
+    width: 100%;
+  }
+}

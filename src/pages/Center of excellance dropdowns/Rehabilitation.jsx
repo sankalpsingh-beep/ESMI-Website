@@ -17,6 +17,7 @@ import {
 
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
+import AIGeneratedNote from "../../components/ui/AIGeneratedNote";
 import "../../styles/center of excellence/Rehabilitation.css";
 
 const heroImage = "/images/esmi-rehabilitation.png";
@@ -223,6 +224,7 @@ function Rehabilitation() {
 
             
           </div>
+          <AIGeneratedNote overlay />
         </section>
 
         <section className="rehab-intro" aria-labelledby="rehab-intro-title">

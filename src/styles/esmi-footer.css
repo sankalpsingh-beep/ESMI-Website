@@ -42,6 +42,9 @@
   display: block;
   width: min(240px, 100%);
   height: auto;
+  aspect-ratio: 3.45 / 1;
+  object-fit: cover;
+  object-position: center;
   padding: 5px 8px;
   border-radius: 4px;
   background: #fff;
@@ -49,7 +52,7 @@
 
 .esmi-footer__parent-brand strong {
   color: #ffffff;
-  font-family: "Montserrat", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 1.1rem;
   font-weight: 500;
 }
@@ -59,7 +62,7 @@
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 4px;
   color: rgba(255, 255, 255, 0.9);
-  font-family: "Montserrat", monospace;
+  font-family: "DM Sans", monospace;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.04em;

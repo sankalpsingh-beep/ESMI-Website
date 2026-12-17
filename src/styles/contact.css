@@ -41,6 +41,10 @@
   object-position: center;
 }
 
+.contact-illustration + .ai-image-disclosure {
+  flex: 0 0 auto;
+}
+
 .contact-eyebrow {
   display: inline-block;
   margin-bottom: 18px;
@@ -86,11 +90,31 @@
 .contact-detail-icon {
   width: 42px;
   height: 42px;
+  flex: 0 0 42px;
   display: grid;
   place-items: center;
   border-radius: 12px;
   background: rgba(14, 146, 150, 0.12);
   color: #0d7d80;
+}
+
+.contact-detail-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-detail-content > span {
+  display: block;
+  line-height: 1.55;
+}
+
+.contact-detail-content > a {
+  display: block;
+  margin-top: 2px;
+}
+
+.contact-detail-content > span > a {
+  display: inline;
 }
 
 .contact-detail-item strong {
@@ -116,6 +140,14 @@
 .contact-form {
   display: grid;
   gap: 20px;
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .contact-emergency-note {

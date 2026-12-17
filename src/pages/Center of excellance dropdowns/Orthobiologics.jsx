@@ -14,6 +14,7 @@ import {
 
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
+import AIGeneratedNote from "../../components/ui/AIGeneratedNote";
 import "../../styles/center of excellence/Orthobiologics.css";
 
 const heroBackground = "/images/orthobiologics-hero.png";
@@ -170,6 +171,7 @@ function Orthobiologics() {
 
             
           </div>
+          <AIGeneratedNote overlay />
         </section>
 
         <section className="orthobio-intro" aria-labelledby="orthobio-intro-title">

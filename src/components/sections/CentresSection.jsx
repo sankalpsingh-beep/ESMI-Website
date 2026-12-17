@@ -1,5 +1,7 @@
 import "../../styles/centres.css";
 import { Link } from "react-router-dom";
+import AIGeneratedNote from "../ui/AIGeneratedNote";
+import consultationImage from "../../assets/Home/Hero/Teal-Tinted Sports Medicine Consultation.webp";
 
 const centres = [
   {
@@ -50,35 +52,47 @@ function CentresSection() {
             </p>
           </div>
 
-          <div className="centres-bento">
-            {centres.map((centre) => (
-              <article
-                className={`centre-card${
-                  centre.featured ? " centre-card--featured" : ""
-                }`}
-                key={centre.id}
-              >
-                <div className="centre-card-panel">
-                  <h3>
-                    {centre.shortTitle}
-                  </h3>
+          <div className="centres-layout">
+            <div className="centres-image">
+              <img
+                src={consultationImage}
+                alt="Sports medicine consultation with a doctor examining an athlete"
+                loading="lazy"
+              />
+              <AIGeneratedNote overlay />
+            </div>
 
-                  <Link
-                    to={centre.href}
-                    className="centre-card-explore"
-                    aria-label={`Explore ${centre.title}`}
-                  >
-                    Explore
-                  </Link>
-                </div>
-              </article>
-            ))}
+            <div className="centres-bento">
+              {centres.map((centre) => (
+                <article
+                  className={`centre-card${
+                    centre.featured ? " centre-card--featured" : ""
+                  }`}
+                  key={centre.id}
+                >
+                  <div className="centre-card-panel">
+                    <span className="centre-card-number">
+                      {String(centre.id).padStart(2, "0")}
+                    </span>
+                    <h3>{centre.shortTitle}</h3>
+
+                    <Link
+                      to={centre.href}
+                      className="centre-card-explore"
+                      aria-label={`Explore ${centre.title}`}
+                    >
+                      Explore
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
 
           <div className="centres-footer">
             <span />
             <p>
-              Five specialised centres. One multidisciplinary team.
+              Four integrated services. One multidisciplinary team.
               Complete sports medicine care.
             </p>
             <span />

@@ -1,6 +1,6 @@
 # ESMI Website
 
-Website project for **ExcelCare Sports Medicine Institute (ESMI)** at ExcelCare Hospital, Banashankari. The site introduces sports medicine, arthroscopy, joint preservation, rehabilitation, and appointment enquiries.
+Website project for **Excelcare Sports Medicine Institute (ESMI)** at Excelcare Hospital, Banashankari. The site introduces sports medicine, arthroscopy, joint preservation, rehabilitation, and appointment enquiries.
 
 Repository: [Chaithanya15/ESMI-Website](https://github.com/Chaithanya15/ESMI-Website)
 
@@ -44,7 +44,7 @@ The appointment button navigates to `/#appointment`; the homepage must provide a
 | `src/data/navigation` | Navigation data, inferred from the component's relative import |
 | `src/styles/navbar.css` | Navigation styles, inferred from the component's relative import |
 | `src/pages/AboutPage.jsx` | About page referenced by the component comment |
-| `/images/logo/esmi-logo.jpg` | Public logo URL used in the header |
+| `src/assets/Home/Hero/ESMI Logo (2).png` | Logo asset used in the header, About section and footers |
 
 Keep navigation labels and destinations in sync with the application's router. Preserve approved logos, brand colors, images, and clinical content when updating the site.
 
@@ -78,7 +78,7 @@ The supplied reference contains a navigation component, not the full repository 
 
 ## Contact form submissions
 
-The contact form sends submissions through Web3Forms. Copy `.env.example` to `.env.local`, set `VITE_WEB3FORMS_ACCESS_KEY` to the access key from your Web3Forms dashboard, then restart the Vite development server. `.env.local` is ignored by Git. Configure the notification recipient in the Web3Forms dashboard.
+The contact form sends appointment requests to the Supabase `submit-appointment` Edge Function for lead storage and to Web3Forms for email notification. These submissions are attempted independently, so an unavailable Supabase function does not prevent a Web3Forms notification. Copy `.env.example` to `.env.local` and configure `VITE_WEB3FORMS_ACCESS_KEY`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY`, then restart the Vite development server. `.env.local` is ignored by Git. Configure the notification recipient in the Web3Forms dashboard and deploy/configure the Supabase function as described in [supabase/ADMIN_PROVISIONING.md](./supabase/ADMIN_PROVISIONING.md).
 
 ## Updating the website
 
@@ -113,4 +113,4 @@ The supplied navigation component includes:
 - Telephone: `6362496493`
 - Email: `esmi.excelcare@gmail.com`
 
-Confirm these details with ExcelCare before publishing changes.
+Confirm these details with Excelcare before publishing changes.

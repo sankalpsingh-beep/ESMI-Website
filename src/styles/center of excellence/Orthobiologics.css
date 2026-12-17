@@ -7,7 +7,7 @@
   --ob-shadow: 0 18px 45px rgba(16, 73, 77, 0.11);
   background: linear-gradient(180deg, rgba(13,129,130,.09), transparent 19%), #f8fcfc;
   color: var(--ob-ink);
-  font-family: "Montserrat", sans-serif;
+  font-family: "DM Sans", sans-serif;
   line-height: 1.65;
   overflow: hidden;
 }
@@ -51,7 +51,7 @@
 .orthobio-section-heading h2 { max-width: 36ch; margin: 0; color: var(--ob-ink); font-size: clamp(1.65rem,2.8vw,2.25rem); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
 .orthobio-intro__experience { display: grid; grid-template-columns: minmax(260px,.77fr) minmax(0,1.23fr); gap: 22px; margin-top: 34px; align-items: stretch; }
 .orthobio-intro__tabs { display: flex; flex-direction: column; gap: 13px; }
-.orthobio-intro__tab { display: grid; grid-template-columns: 42px 1fr 22px; align-items: center; gap: 14px; width: 100%; min-height: 91px; padding: 17px 19px; border: 1px solid rgba(13,129,130,.15); border-radius: 18px; background: linear-gradient(125deg,rgba(255,255,255,.94),rgba(235,248,247,.74)); box-shadow: 0 10px 25px rgba(16,73,77,.07),inset 0 1px 0 #fff; color: #17474b; font: 700 .92rem/1.4 "Montserrat",sans-serif; text-align: left; cursor: pointer; transition: transform .22s ease,background .22s ease,box-shadow .22s ease,color .22s ease; }
+.orthobio-intro__tab { display: grid; grid-template-columns: 42px 1fr 22px; align-items: center; gap: 14px; width: 100%; min-height: 91px; padding: 17px 19px; border: 1px solid rgba(13,129,130,.15); border-radius: 18px; background: linear-gradient(125deg,rgba(255,255,255,.94),rgba(235,248,247,.74)); box-shadow: 0 10px 25px rgba(16,73,77,.07),inset 0 1px 0 #fff; color: #17474b; font: 700 .92rem/1.4 "DM Sans",sans-serif; text-align: left; cursor: pointer; transition: transform .22s ease,background .22s ease,box-shadow .22s ease,color .22s ease; }
 .orthobio-intro__tab-number { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(13,129,130,.11); color: var(--ob-teal); font-size: .82rem; }
 .orthobio-intro__tab>svg { justify-self: end; transition: transform .22s ease; }
 .orthobio-intro__tab:hover { transform: translateX(5px); box-shadow: 0 14px 30px rgba(16,73,77,.14); }

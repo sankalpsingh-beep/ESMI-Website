@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
+import AIGeneratedNote from "../../components/ui/AIGeneratedNote";
 import "../../styles/center of excellence/Non surgical.css";
 
 const heroImage = "/images/esmi-non-surgical.png";
@@ -136,6 +137,7 @@ export default function NonSurgical() {
 
            
           </div>
+          <AIGeneratedNote overlay />
         </section>
 
         <section
